@@ -61,4 +61,4 @@ python3 scripts/validate_skill.py .agents/skills/tenderlens-india
 
 ## Copyright & Licensing
 
-© 2026 KaryaPilot Labs. See [LICENSE](LICENSE) for repository licensing terms and individual product release folders for commercial distribution terms on MCP Market.
+© 2026 KaryaPilot Labs. **Private Repository — All Rights Reserved.** See [LICENSE](LICENSE) for proprietary commercial licensing terms governing KaryaPilot Labs' product factory and paid MCP Market skill distributions.

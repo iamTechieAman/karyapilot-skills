@@ -1,27 +1,31 @@
-Apache License
-Version 2.0, January 2004
-http://www.apache.org/licenses/
+KaryaPilot Labs — Proprietary Commercial License
+Copyright (c) 2026 KaryaPilot Labs. All Rights Reserved.
 
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+1. Repository & Product Factory IP
+This repository (`karyapilot-skills`) and its internal product-development workflows,
+documentation, validation scripts, and skill packages are the proprietary
+intellectual property of KaryaPilot Labs.
 
-1. Definitions.
-"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
-"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
-"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity.
-"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+2. Authorized Skill Distribution
+Paid AI Agent Skills (including TenderLens India and future KaryaPilot Labs
+products) are licensed—not sold—solely to authorized purchasers through
+sanctioned marketplaces (such as MCP Market) or direct written agreement
+with KaryaPilot Labs.
 
-Copyright 2026 KaryaPilot Labs
+3. Permitted Use (For Authorized Purchasers)
+An authorized purchaser is granted a non-exclusive, non-transferable license to
+install and use the purchased skill package within their compatible AI agent
+environments for their own internal business or consulting workflows.
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
+4. Restrictions
+Except as expressly authorized in writing by KaryaPilot Labs, you may NOT:
+- Redistribute, resell, sublicense, rent, or publish the skill files,
+  prompts, reference guides, or templates publicly or commercially.
+- Share purchased skill packages on public GitHub repositories, forums, or
+  competing marketplaces.
+- Remove or alter KaryaPilot Labs copyright or attribution notices.
 
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-
-Note: Individual commercial skill packages distributed via MCP Market may carry supplementary commercial end-user license terms specified in their respective release packages.
+5. Disclaimer
+All skills are provided "AS IS" without warranty of any kind. Outputs are
+decision-support only and do not constitute legal, tax, or official
+procurement advice.

@@ -2,16 +2,16 @@
 
 Follow these exact steps when ready to publish after owner review:
 
-## Step 1: Push to GitHub
-1. Ensure all changes in `karyapilot-skills` are committed on `main`.
-2. Create a clean GitHub repository (e.g., `github.com/<your-org>/karyapilot-skills`) and push `main`.
-3. Verify `.agents/skills/tenderlens-india/SKILL.md` is accessible at the expected path.
+## Step 1: Push to Private GitHub Repository
+1. Ensure all changes in `karyapilot-skills` are committed locally on `main`.
+2. Create a **PRIVATE** GitHub repository named `karyapilot-skills` (default branch: `main`).
+3. Push `main` to the private remote (do **not** make the repository public).
 
 ## Step 2: Add Skill to MCP Market (`https://mcpmarket.com/sell`)
 1. Sign in to your **MCP Market Seller Workspace** (`https://app.mcpmarket.com/`).
 2. Choose **Add / Sell Skill**:
-   - **Option A (GitHub Sync — Recommended):** Connect your GitHub repository and point to `.agents/skills/tenderlens-india/SKILL.md` so future `v1.x` updates sync automatically.
-   - **Option B (Standalone / ZIP Upload):** Upload `.agents/skills/tenderlens-india/SKILL.md` or `releases/tenderlens-india/tenderlens-india-v1.0.0.zip` if uploading manually.
+   - **Option A (Private GitHub Sync — Check Availability):** During GitHub authorization, verify whether your MCP Market Seller account supports syncing from a **private** repository (`.agents/skills/tenderlens-india/SKILL.md`).
+   - **Option B (Authorized Archive / Bundle Upload — Recommended if Private Sync Unavailable):** Upload `releases/tenderlens-india/tenderlens-india-v1.0.0.zip` (or ensure all `references/` and `assets/` files are included alongside `SKILL.md` so buyers receive the complete package without exposing your private factory repo).
 3. Paste the listing copy from `releases/tenderlens-india/v1.0.0/marketplace-listing.md`:
    - Name: `TenderLens India`
    - Tagline, Short Description, Full Description, Category, and Tags.

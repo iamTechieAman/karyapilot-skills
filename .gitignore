@@ -13,12 +13,23 @@ __pycache__/
 .venv/
 venv/
 
-# Secrets & Local Env
+# Node
+node_modules/
+
+# Secrets, Credentials & Certificates
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
 secrets/
+credentials.json
+
+# Customer / Sensitive Local Data
+customer-data/
+private-tenders/
 
 # Temporary / Scratch
 *.tmp
