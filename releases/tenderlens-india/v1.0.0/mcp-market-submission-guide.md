@@ -1,0 +1,20 @@
+# MCP Market Submission & GitHub Sync Guide — TenderLens India (`v1.0.0`)
+
+Follow these exact steps when ready to publish after owner review:
+
+## Step 1: Push to GitHub
+1. Ensure all changes in `karyapilot-skills` are committed on `main`.
+2. Create a clean GitHub repository (e.g., `github.com/<your-org>/karyapilot-skills`) and push `main`.
+3. Verify `.agents/skills/tenderlens-india/SKILL.md` is accessible at the expected path.
+
+## Step 2: Add Skill to MCP Market (`https://mcpmarket.com/sell`)
+1. Sign in to your **MCP Market Seller Workspace** (`https://app.mcpmarket.com/`).
+2. Choose **Add / Sell Skill**:
+   - **Option A (GitHub Sync — Recommended):** Connect your GitHub repository and point to `.agents/skills/tenderlens-india/SKILL.md` so future `v1.x` updates sync automatically.
+   - **Option B (Standalone / ZIP Upload):** Upload `.agents/skills/tenderlens-india/SKILL.md` or `releases/tenderlens-india/tenderlens-india-v1.0.0.zip` if uploading manually.
+3. Paste the listing copy from `releases/tenderlens-india/v1.0.0/marketplace-listing.md`:
+   - Name: `TenderLens India`
+   - Tagline, Short Description, Full Description, Category, and Tags.
+4. Set pricing to **\$24 USD** (or your chosen launch price) — **do not publish until you have reviewed all fields**.
+5. Upload preview cards created from the Listing Preview Image Brief.
+6. Click **Publish** to transition status from `READY TO PUBLISH` → `PUBLISHED`.

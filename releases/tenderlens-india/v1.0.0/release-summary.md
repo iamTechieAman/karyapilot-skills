@@ -1,0 +1,44 @@
+# Release Summary — TenderLens India (`v1.0.0`)
+
+- **Product:** TenderLens India — Government Tender Bid-Readiness Copilot
+- **Brand:** KaryaPilot Labs
+- **Version:** `1.0.0`
+- **Release Date:** 2026-12-02
+- **Release Readiness Status:** `READY FOR REVIEW`
+
+## 1. Created Files
+- Root & Factory: `README.md`, `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `.gitignore`, `docs/product-factory-playbook.md`, `docs/portfolio-roadmap.md`, `scripts/validate_skill.py`
+- Skill Package (`.agents/skills/tenderlens-india/`):
+  - `SKILL.md`, `README.md`
+  - `references/`: `workflow.md`, `evaluation-rules.md`, `output-schema.md`, `safety-guidelines.md`
+  - `assets/`: `compliance-matrix-template.csv`, `document-checklist.csv`, `sample-report.md`
+  - `tests/`: `test-cases.md`, `test-results.md`, and 5 synthetic fixtures in `tests/fixtures/`
+- Release Package (`releases/tenderlens-india/`):
+  - `v1.0.0/market-research-report.md`
+  - `v1.0.0/marketplace-listing.md`
+  - `v1.0.0/pricing-recommendation.md`
+  - `v1.0.0/security-compatibility-report.md`
+  - `v1.0.0/mcp-market-submission-guide.md`
+  - `v1.0.0/release-summary.md`
+  - `tenderlens-india-v1.0.0.zip`
+
+## 2. Implemented Capabilities
+- Full Indian tender analysis workflow (GeM, CPPP, PSU, State NITs)
+- Chronological corrigendum reconciliation & conflict detection
+- Deterministic 5-status evaluation (`PASS`, `FAIL`, `NEEDS EVIDENCE`, `VERIFY`, `NOT APPLICABLE`)
+- MSME/Startup exemption verification, EMD/PBG/turnover/experience checks, risk register, and pre-bid clarification drafting
+
+## 3. Tests Executed & Results
+- **Automated Validator (`scripts/validate_skill.py`):** Executed — `19` files scanned, `13` Markdown files verified, **0 errors**, **0 warnings** (`TC-01`, `TC-02`, `TC-03`, `TC-12`, `TC-13`, `TC-14` `PASS`).
+- **Instruction & Fixture Alignment:** Verified `TC-04` through `TC-11` against `SKILL.md`, `references/`, `assets/sample-report.md`, and `tests/fixtures/`.
+- **Failed Tests:** `0`.
+
+## 4. Known Limitations & External Integrations
+- Does not scrape or log into live GeM/CPPP portals (requires user-provided files or a separate authorized MCP server).
+- Binary PDF/DOCX extraction relies on the host agent's built-in document reader (with plain text/OCR fallback).
+- Live end-to-end execution across external third-party runtimes (Claude Code, Cursor, Codex) was not run in this local environment.
+
+## 5. Remaining Work Before `PUBLISHED`
+1. Owner review of `SKILL.md`, listing copy, and \$24 pricing.
+2. Create visual preview cards from the image brief in `marketplace-listing.md`.
+3. Push to GitHub and submit on `https://mcpmarket.com/sell` (only after explicit owner approval).

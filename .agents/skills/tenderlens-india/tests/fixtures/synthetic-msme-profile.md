@@ -1,0 +1,11 @@
+# SYNTHETIC MSME BIDDER PROFILE (FOR QA TESTING ONLY)
+- **Company Name:** BharatTech AV Solutions Pvt. Ltd. (Fictional)
+- **MSME Status:** Udyam Registered — **Micro Enterprise** (NIC 4651: Wholesale of computers & peripheral equipment)
+- **Annual Turnover (CA-certified with UDIN):**
+  - FY 2023-24: INR 36,00,000
+  - FY 2024-25: INR 42,00,000
+  - FY 2025-26: INR 48,00,000
+  - 3-Year Average: INR 42,00,000
+- **Prior Experience:** 2.5 years in IT/AV supply. Completed 1 order worth INR 26,00,000 for State Polytechnic (CRAC attached).
+- **OEM Authorization:** Holds a generic annual distributor letter (does NOT mention `GEM/2026/B/9001234`).
+- **Certifications:** ISO 9001:2015 valid; BIS CRS certificate available for quoted panel model.
