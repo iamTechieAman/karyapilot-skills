@@ -17,6 +17,7 @@ Use ONLY these five exact status strings:
 - **Never assume automatic exemption**: Always check the exact tender/ATC wording.
 - In GeM / CPPP tenders, MSE (Micro and Small Enterprises — note: Medium enterprises are generally *excluded* from MSE Public Procurement Policy benefits unless explicitly stated) may receive:
   - **EMD Exemption**: Usually granted to Micro & Small Enterprises with valid Udyam Registration for the relevant product/service category, or DPIIT-recognized Startups.
+  - **Udyam Category Verification Rule**: If an Udyam certificate is provided but its NIC/product category alignment with the tendered item/service is not verified, mark `VERIFY` (not `PASS`). If the Udyam certificate itself is missing, mark `NEEDS EVIDENCE`.
   - **Turnover / Prior Experience Relaxation**: Subject to buyer discretion. Many tenders state *"Relaxation for MSE/Startup: Yes/No"* in the GeM Bid Table, and ATC may override or restrict it for quality/safety-critical items.
 - If the GeM Bid Table says `Yes` but ATC says `No relaxation for experience`, mark `VERIFY` and draft a pre-bid clarification question!
 

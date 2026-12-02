@@ -5,7 +5,7 @@
 3. **SEO Short Description (≤160 chars):**
    Analyse Indian GeM/CPPP tender PDFs, reconcile corrigenda, check MSME eligibility, and generate source-linked compliance matrices inside your AI agent.
 4. **Complete Product Description:**
-   Stop losing hours—or getting disqualified—over missed ATC clauses and unread corrigenda. **TenderLens India** by **KaryaPilot Labs** is a professional, privacy-first AI Agent Skill built to the Agent Skills open specification (`SKILL.md`). Drop in your downloaded GeM, CPPP, PSU, or State tender documents alongside your company profile, and TenderLens India extracts every eligibility, financial, technical, EMD, and documentation requirement with exact document, page, and clause citations. Every requirement is evaluated using five strict, non-hallucinating statuses (`PASS`, `FAIL`, `NEEDS EVIDENCE`, `VERIFY`, `NOT APPLICABLE`), accompanied by a mandatory document checklist, commercial risk register, and copy-paste pre-bid clarification questions.
+   Stop losing hours—or getting disqualified—over missed ATC clauses and unread corrigenda. **TenderLens India** by **KaryaPilot Labs** is a professional AI Agent Skill built to the Agent Skills open specification (`SKILL.md`). Drop in your downloaded GeM, CPPP, PSU, or State tender documents alongside your company profile, and TenderLens India extracts every eligibility, financial, technical, EMD, and documentation requirement with exact document, page, and clause citations. Every requirement is evaluated using five strict, non-hallucinating statuses (`PASS`, `FAIL`, `NEEDS EVIDENCE`, `VERIFY`, `NOT APPLICABLE`), accompanied by a mandatory document checklist, commercial risk register, and copy-paste pre-bid clarification questions. TenderLens India makes no hidden network calls of its own; document processing depends on your connected AI agent and its model provider.
 5. **Target Customer Profile:**
    - Indian MSMEs and Udyam-registered Micro/Small enterprises bidding on GeM and CPPP.
    - Manufacturers, OEMs, and authorized distributors preparing technical bids.
@@ -21,9 +21,10 @@
    - Ready-to-submit pre-bid clarification questions.
    - Reusable CSV templates (`compliance-matrix-template.csv`, `document-checklist.csv`).
 7. **Requirements & Compatibility:**
-   - Compatible with Google Antigravity, Claude Code, Cursor, OpenAI Codex, ChatGPT, and any Agent Skills (`SKILL.md`) runtime.
+   - Live-tested in Google Antigravity (`agy 1.4.2`).
+   - Specification-verified against the Agent Skills (`SKILL.md`) open standard for Claude Code, Cursor, OpenAI Codex, and ChatGPT (not live-executed in those third-party runtimes).
    - Requires PDF/DOCX reading capability in the host agent (or plain text / OCR fallback).
-   - Zero external API keys, databases, or GeM login credentials required.
+   - Zero external API keys, databases, or GeM login credentials required; processing depends on the connected AI agent and its model provider.
 8. **Installation Guide:**
    - **Option A (MCP Market / CLI Sync):** Install directly from MCP Market into your `.agents/skills/` or agent skills directory.
    - **Option B (Manual / GitHub):** Copy `.agents/skills/tenderlens-india/` into your workspace `.agents/skills/` folder or upload `SKILL.md` to your agent's custom skills settings.

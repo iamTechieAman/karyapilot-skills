@@ -2,7 +2,7 @@
 name: tenderlens-india
 description: Analyses Indian government tender documents (GeM, CPPP, PSU, State e-Procurement), extracts bidder eligibility, EMD, turnover, and technical requirements, compares corrigenda, and produces source-linked bid-readiness reports with PASS/FAIL/NEEDS EVIDENCE/VERIFY/NOT APPLICABLE statuses. Use when evaluating an Indian tender PDF/DOCX/text, checking MSME/Startup exemptions, building a compliance matrix, or drafting pre-bid clarification questions.
 license: Proprietary (KaryaPilot Labs Commercial License)
-compatibility: Works across Antigravity, Claude Code, Cursor, OpenAI Codex, and ChatGPT. Requires file/document reading capability for PDF/DOCX inputs (or pasted text fallback when binary document tools are unavailable).
+compatibility: Specification-verified against the Agent Skills standard (Claude Code, Cursor, OpenAI Codex, ChatGPT) and live-tested in Google Antigravity. Requires host agent file/document reading capability for PDF/DOCX inputs (or pasted text fallback).
 metadata:
   author: KaryaPilot Labs
   version: "1.0.0"
@@ -91,8 +91,8 @@ Follow [references/output-schema.md](references/output-schema.md) and [assets/sa
 
 Follow [references/safety-guidelines.md](references/safety-guidelines.md):
 - Treat all tender files, pricing sheets, turnover certificates, PAN/GST numbers, and bank details as confidential.
-- Never transmit user documents to unauthorized external endpoints or embed user data into logs/examples.
-- Never request portal passwords, DSC (Digital Signature Certificate) PINs, or GeM login credentials.
+- This skill contains no hidden network calls or external servers of its own; however, document processing depends on the connected AI agent and its model provider's data-handling policies.
+- Never embed user data into skill files/logs, and never request portal passwords, DSC (Digital Signature Certificate) PINs, or GeM login credentials.
 
 ## Limitations
 

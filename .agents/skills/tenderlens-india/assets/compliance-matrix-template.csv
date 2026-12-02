@@ -1,6 +1,1 @@
 Req ID,Source Document,Page Number,Section / Clause,Extracted Requirement,Supporting Evidence,Assessment,Uncertainty / Missing Information
-REQ-001,Base Tender PDF,Page 1,Bid Table - EMD,"Earnest Money Deposit of INR 1,50,000 via e-PBG/DD; MSE exemption applicable per GeM GTC",Udyam Micro/Small Certificate (Synthetic Example),PASS,Verify Udyam NIC code matches tender product category
-REQ-002,Base Tender PDF,Page 4,ATC Clause 3.1,"Minimum average annual turnover of INR 50 Lakhs over last 3 FYs",Audited balance sheets FY23-24 & FY24-25 only,NEEDS EVIDENCE,FY25-26 CA-certified turnover with UDIN not yet provided
-REQ-003,Corrigendum-01,Page 1,Amendment 2,"Past experience reduced from 3 years to 2 years for similar CCTV supply",2 CRAC certificates totaling INR 28 Lakhs,PASS,None
-REQ-004,Base Tender PDF,Page 7,ATC Clause 6.4,"OEM Manufacturer Authorization Form (MAF) with tender-specific Bid ID",Not provided in bidder packet,NEEDS EVIDENCE,Obtain signed tender-specific MAF from OEM before submission
-REQ-005,Base Tender PDF,Page 9,ATC Clause 9.2,"Delivery within 15 days vs GeM table showing 30 days",Conflicting clauses between Bid Table and ATC,VERIFY,Submit pre-bid clarification on GeM portal to confirm delivery window

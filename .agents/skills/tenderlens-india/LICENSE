@@ -1,0 +1,31 @@
+KaryaPilot Labs — Proprietary Commercial License
+Copyright (c) 2026 KaryaPilot Labs. All Rights Reserved.
+
+1. Repository & Product Factory IP
+This repository (`karyapilot-skills`) and its internal product-development workflows,
+documentation, validation scripts, and skill packages are the proprietary
+intellectual property of KaryaPilot Labs.
+
+2. Authorized Skill Distribution
+Paid AI Agent Skills (including TenderLens India and future KaryaPilot Labs
+products) are licensed—not sold—solely to authorized purchasers through
+sanctioned marketplaces (such as MCP Market) or direct written agreement
+with KaryaPilot Labs.
+
+3. Permitted Use (For Authorized Purchasers)
+An authorized purchaser is granted a non-exclusive, non-transferable license to
+install and use the purchased skill package within their compatible AI agent
+environments for their own internal business or consulting workflows.
+
+4. Restrictions
+Except as expressly authorized in writing by KaryaPilot Labs, you may NOT:
+- Redistribute, resell, sublicense, rent, or publish the skill files,
+  prompts, reference guides, or templates publicly or commercially.
+- Share purchased skill packages on public GitHub repositories, forums, or
+  competing marketplaces.
+- Remove or alter KaryaPilot Labs copyright or attribution notices.
+
+5. Disclaimer
+All skills are provided "AS IS" without warranty of any kind. Outputs are
+decision-support only and do not constitute legal, tax, or official
+procurement advice.

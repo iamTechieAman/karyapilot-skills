@@ -11,23 +11,26 @@ TenderLens India is a portable, evidence-grounded AI Agent Skill for Indian MSME
 - **Corrigendum Reconciliation**: Chronologically tracks amendments and flags contradictions.
 - **MSME & Startup Aware**: Checks Udyam / DPIIT Startup exemptions carefully (never assuming exemption where the tender restricts it).
 - **Ready-to-Use Templates**: Includes CSV templates for compliance matrices and document checklists, plus a complete sample report.
-- **Privacy-First**: Operates locally on user-provided files; never requires GeM/CPPP credentials or portal scraping.
+- **No Built-In External Servers**: Contains no hidden network calls or portal scrapers; document processing depends on the connected AI agent and its model provider's data-handling policies.
 
 ## Package Contents
 
 - `SKILL.md` — Core skill instructions and Agent Skills specification metadata.
+- `LICENSE` — KaryaPilot Labs Proprietary Commercial License.
 - `references/workflow.md` — Detailed 6-step execution workflow.
 - `references/evaluation-rules.md` — Deterministic status assignment and MSME/turnover/experience rules.
 - `references/output-schema.md` — Standard report structure and table schemas.
 - `references/safety-guidelines.md` — Confidentiality, compliance, and anti-hallucination guardrails.
-- `assets/compliance-matrix-template.csv` — Reusable CSV compliance matrix.
-- `assets/document-checklist.csv` — Reusable CSV document checklist.
+- `assets/compliance-matrix-template.csv` — Blank, reusable CSV compliance matrix template.
+- `assets/document-checklist.csv` — Blank, reusable CSV document checklist template.
+- `assets/examples/` — Fictional demonstration CSVs (`sample-compliance-matrix.csv`, `sample-document-checklist.csv`).
 - `assets/sample-report.md` — Example output report on a synthetic GeM tender.
 - `tests/` — 12+ QA test scenarios, synthetic fixtures, and verification results.
 
 ## Compatibility
 
-Works with any AI agent supporting the Agent Skills open specification (`SKILL.md`), including Google Antigravity, Claude Code, Cursor, OpenAI Codex, and ChatGPT. For binary PDF/DOCX files, ensure your agent has document/PDF reading tools enabled (or paste extracted text).
+- **Live-Tested:** Google Antigravity (`agy 1.4.2`) using synthetic Markdown tender fixtures.
+- **Specification-Verified (Not Live-Executed):** Claude Code (`SKILL.md` standard), Cursor, OpenAI Codex, and ChatGPT. For binary PDF/DOCX files, document reading depends on the host agent's built-in file tools (or plain-text/OCR fallback).
 
 ## Version
 

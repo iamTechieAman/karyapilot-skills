@@ -41,7 +41,7 @@
 
 | Req ID | Source Doc | Page | Section / Clause | Extracted Requirement | Supporting Evidence | Assessment | Uncertainty / Missing Info |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `REQ-01` | `DOC-1` | Text | Section 2 (EMD) | EMD INR 1,20,000; MSE exemption allowed | `DOC-3`: Valid Udyam Micro Enterprise (NIC 4651) | `PASS` | Verify Udyam NIC code aligns with GeM category at upload |
+| `REQ-01` | `DOC-1` | Text | Section 2 (EMD) | EMD INR 1,20,000; MSE exemption allowed | `DOC-3`: Valid Udyam Micro Enterprise (NIC 4651) | `VERIFY` | Verify Udyam NIC 4651 aligns with GeM bid category at upload |
 | `REQ-02` | `DOC-1` | Text | Clause 3.1 | Min. Avg. Annual Turnover INR 30 Lakhs (last 3 FYs) | `DOC-3`: Avg. INR 42 Lakhs across FY23-24, FY24-25, FY25-26 | `PASS` | Ensure CA certificate carries valid UDIN |
 | `REQ-03` | `DOC-2` | Text | Item 2 (amends 3.2) | Min. 2 years similar supply experience + 1 order ≥ INR 24L | `DOC-3`: 2.5 years experience; 1 CRAC order of INR 26L | `PASS` | None |
 | `REQ-04` | `DOC-1` | Text | Clause 4.1 | Tender-specific OEM MAF required | `DOC-3`: Generic distributor letter only | `NEEDS EVIDENCE` | Must obtain bid-specific MAF naming `GEM/2026/B/9001234` |

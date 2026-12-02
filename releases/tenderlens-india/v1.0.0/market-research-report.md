@@ -35,5 +35,5 @@
 ## 3. Identified Market Gap (Hypothesis + Evidence)
 
 - **Verified Fact:** Existing MCP Market offerings focus on *portal crawling/data retrieval* (`GeM MCP Server`), while Indian SaaS platforms charge ₹9,999–₹29,999/year primarily for *tender discovery* and capped cloud analyses.
-- **Market Gap:** There is no lightweight, privacy-first, **Agent Skills open-spec (`SKILL.md`)** product that runs directly inside a buyer's existing AI workspace (Antigravity, Claude Code, Cursor, Codex, ChatGPT) to turn downloaded tender PDFs + corrigenda + company profile into a **strict, source-linked, 5-status compliance matrix** without cloud lock-in or portal credentials.
+- **Market Gap:** There is no lightweight **Agent Skills open-spec (`SKILL.md`)** product that runs inside a buyer's connected AI workspace (live-tested in Antigravity; spec-verified for Claude Code, Cursor, Codex, and ChatGPT) to turn downloaded tender PDFs + corrigenda + company profile into a **strict, source-linked, 5-status compliance matrix** without SaaS lock-in or portal credentials.
 - **Hypothesis (Unverified until launch):** Tender consultants and MSMEs already using AI assistants will pay a modest one-time fee (\$19–\$29) for a deterministic, hallucination-resistant skill that saves hours of manual ATC/PQC reading and prevents costly disqualifications.

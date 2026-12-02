@@ -9,9 +9,9 @@
 ## 1. Created Files
 - Root & Factory: `README.md`, `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `.gitignore`, `docs/product-factory-playbook.md`, `docs/portfolio-roadmap.md`, `scripts/validate_skill.py`
 - Skill Package (`.agents/skills/tenderlens-india/`):
-  - `SKILL.md`, `README.md`
+  - `SKILL.md`, `README.md`, `LICENSE` (KaryaPilot Labs Proprietary Commercial License)
   - `references/`: `workflow.md`, `evaluation-rules.md`, `output-schema.md`, `safety-guidelines.md`
-  - `assets/`: `compliance-matrix-template.csv`, `document-checklist.csv`, `sample-report.md`
+  - `assets/`: blank templates (`compliance-matrix-template.csv`, `document-checklist.csv`), `sample-report.md`, and `assets/examples/` (`sample-compliance-matrix.csv`, `sample-document-checklist.csv`)
   - `tests/`: `test-cases.md`, `test-results.md`, and 5 synthetic fixtures in `tests/fixtures/`
 - Release Package (`releases/tenderlens-india/`):
   - `v1.0.0/market-research-report.md`
@@ -29,7 +29,7 @@
 - MSME/Startup exemption verification, EMD/PBG/turnover/experience checks, risk register, and pre-bid clarification drafting
 
 ## 3. Tests Executed & Results
-- **Automated Validator (`scripts/validate_skill.py`):** Executed — `19` files scanned, `13` Markdown files verified, **0 errors**, **0 warnings** (`TC-01`, `TC-02`, `TC-03`, `TC-12`, `TC-13`, `TC-14` `PASS`).
+- **Automated Validator (`scripts/validate_skill.py`):** Executed on both workspace and clean-installed ZIP — `24` entries (`19` files, `14` Markdown files) verified, **0 errors**, **0 warnings**.
 - **Instruction & Fixture Alignment:** Verified `TC-04` through `TC-11` against `SKILL.md`, `references/`, `assets/sample-report.md`, and `tests/fixtures/`.
 - **Failed Tests:** `0`.
 

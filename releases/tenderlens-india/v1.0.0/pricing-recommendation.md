@@ -10,7 +10,7 @@
 - **Tender Managers:** ₹9,999 – ₹29,999/year (~$\$120 - \$360$/yr) with 3–30 bid analyses/month caps.
 - **BidAssist:** ₹299/document download; ₹499 – ₹14,000 plans.
 - **GeM AI Extensions:** ~₹2,500/month (~$\$30$/month).
-- **TenderLens India:** At \$19 intro / \$29 standard one-time, buyers pay less than a single month of a SaaS AI extension for unlimited local runs in their own AI agent, with zero recurring lock-in. *(No demand or sales volume is fabricated or projected.)*
+- **TenderLens India:** At \$19 intro / \$29 standard one-time, buyers pay less than a single month of a SaaS AI extension for unlimited runs inside their own AI agent, with zero recurring lock-in (subject to their connected AI agent and model provider's usage/data policies). *(No demand or sales volume is fabricated or projected.)*
 
 ## 3. Free vs. Premium Feature Boundary
 - **Current Release (`v1.0.0`):** Single complete **Premium** skill package (no artificial feature-crippling).
@@ -21,4 +21,4 @@
 ## 4. Target Customer Segments & Positioning
 - **Primary:** Indian MSMEs (Micro & Small Udyam enterprises), GeM sellers, and OEM distributors.
 - **Secondary:** Independent tender consultants & bid managers handling multi-client RFPs.
-- **Positioning:** *"The privacy-first, source-linked Indian tender bid-readiness copilot that runs inside your existing AI agent—catching disqualifying ATC clauses and corrigenda before you bid."*
+- **Positioning:** *"The source-linked Indian tender bid-readiness copilot that runs inside your connected AI agent—catching disqualifying ATC clauses and corrigenda before you bid, without portal credentials or recurring SaaS lock-in."*
