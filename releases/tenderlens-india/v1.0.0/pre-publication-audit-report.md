@@ -2,7 +2,7 @@
 
 **Audit Date:** 2026-12-02
 **Auditor:** KaryaPilot Labs Independent Pre-Publication Review
-**Final Status:** `READY FOR REVIEW` *(transitions to `READY TO PUBLISH` only upon explicit owner approval of pricing and listing)*
+**Final Status:** `READY TO PUBLISH` *(Owner approved \$19 USD intro / \$29 USD standard pricing and marketplace listing copy on 2026-12-02. External publication remains strictly blocked until separate explicit owner authorization.)*
 
 ---
 
@@ -32,6 +32,7 @@ Executed two live, isolated Antigravity `research` subagent runs against `SKILL.
 - Semantic version `1.0.0` verified across `SKILL.md`, `CHANGELOG.md`, `README.md`, and release folder.
 - Rebuilt `releases/tenderlens-india/tenderlens-india-v1.0.0.zip` after audit edits, verified ZIP extraction & installation into a clean temp directory, and re-ran `python3 scripts/validate_skill.py` (`PASS`, 0 errors).
 
-## Phase 6 — Publication Preparation: `READY FOR REVIEW`
+## Phase 6 — Publication Preparation: `READY TO PUBLISH`
 - Complete MCP Market Seller listing and submission guide ready in `marketplace-listing.md` and `mcp-market-submission-guide.md`.
-- **No external publishing, account connection, or price changes executed.**
+- Owner approval recorded (2026-12-02): \$19 USD introductory / \$29 USD standard pricing and listing copy approved.
+- **No external publishing, account connection, or live storefront changes executed.**

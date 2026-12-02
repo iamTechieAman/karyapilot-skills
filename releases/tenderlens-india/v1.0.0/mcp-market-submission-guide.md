@@ -15,6 +15,6 @@ Follow these exact steps when ready to publish after owner review:
 3. Paste the listing copy from `releases/tenderlens-india/v1.0.0/marketplace-listing.md`:
    - Name: `TenderLens India`
    - Tagline, Short Description, Full Description, Category, and Tags.
-4. Set pricing to **\$24 USD** (or your chosen launch price) — **do not publish until you have reviewed all fields**.
+4. Set pricing to **\$19 USD** (introductory launch) / **\$29 USD** (standard) — **do not publish without explicit separate owner authorization for external publication**.
 5. Upload preview cards created from the Listing Preview Image Brief.
 6. Click **Publish** to transition status from `READY TO PUBLISH` → `PUBLISHED`.

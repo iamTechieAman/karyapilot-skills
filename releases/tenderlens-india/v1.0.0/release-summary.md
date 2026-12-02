@@ -4,7 +4,7 @@
 - **Brand:** KaryaPilot Labs
 - **Version:** `1.0.0`
 - **Release Date:** 2026-12-02
-- **Release Readiness Status:** `READY FOR REVIEW`
+- **Release Readiness Status:** `READY TO PUBLISH` *(Owner approved pricing and listing copy on 2026-12-02; awaiting separate explicit authorization before external publication)*
 
 ## 1. Created Files
 - Root & Factory: `README.md`, `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `.gitignore`, `docs/product-factory-playbook.md`, `docs/portfolio-roadmap.md`, `scripts/validate_skill.py`
@@ -38,7 +38,11 @@
 - Binary PDF/DOCX extraction relies on the host agent's built-in document reader (with plain text/OCR fallback).
 - Live end-to-end execution across external third-party runtimes (Claude Code, Cursor, Codex) was not run in this local environment.
 
-## 5. Remaining Work Before `PUBLISHED`
-1. Owner review of `SKILL.md`, listing copy, and \$24 pricing.
-2. Create visual preview cards from the image brief in `marketplace-listing.md`.
-3. Push to GitHub and submit on `https://mcpmarket.com/sell` (only after explicit owner approval).
+## 5. Owner Approval & Remaining Work Before `PUBLISHED`
+- **Owner Approval Recorded (2026-12-02):**
+  - Introductory price: **\$19 USD**
+  - Standard price: **\$29 USD**
+  - Marketplace listing copy: **Approved**
+- **Remaining Work (Requires Separate Explicit Publication Authorization):**
+  1. Create visual preview cards from the image brief in `marketplace-listing.md`.
+  2. Push `main` to GitHub and submit on `https://mcpmarket.com/sell` only after explicit owner authorization to publish externally.

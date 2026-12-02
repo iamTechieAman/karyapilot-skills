@@ -20,7 +20,7 @@ Every skill is engineered to the [Agent Skills open specification](https://agent
 
 | Product | Category | Version | Status | Path |
 | :--- | :--- | :--- | :--- | :--- |
-| **TenderLens India** | Business Automation | `1.0.0` | `READY FOR REVIEW` | [`.agents/skills/tenderlens-india`](.agents/skills/tenderlens-india/SKILL.md) |
+| **TenderLens India** | Business Automation | `1.0.0` | `READY TO PUBLISH` | [`.agents/skills/tenderlens-india`](.agents/skills/tenderlens-india/SKILL.md) |
 
 See [docs/portfolio-roadmap.md](docs/portfolio-roadmap.md) for the multi-category product roadmap (Categories A–E).
 

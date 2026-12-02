@@ -46,7 +46,7 @@
     - `v1.0.0` (2026-12-02): Initial commercial release with full `SKILL.md`, 4 reference guides, 2 CSV templates, sample report, and 14 QA test cases.
 14. **Suggested Category:** Business Automation / Procurement & Legal Compliance
 15. **Relevant Search Tags:** `indian-tenders`, `gem-india`, `cppp`, `msme`, `rfp-analysis`, `compliance-matrix`, `bid-management`, `procurement`, `business-automation`, `tenderlens`
-16. **Suggested Pricing:** \$24 one-time (or ₹1,999 INR equivalent) — see `pricing-recommendation.md`.
+16. **Approved Pricing:** \$19 USD Introductory Launch Price / \$29 USD Standard Price (One-Time / Per-Install) — owner-approved 2026-12-02 (see `pricing-recommendation.md`).
 17. **Listing Preview Assets / Image Brief:**
     - **Card 1 (Hero):** Clean dark-slate & saffron/teal KaryaPilot Labs banner showing "TenderLens India — Government Tender Bid-Readiness Copilot" with a visual flow: `Tender PDF + Corrigendum + MSME Profile → Source-Linked Compliance Matrix (PASS / FAIL / VERIFY)`.
     - **Card 2 (Matrix Preview):** Crisp screenshot/mockup of the 8-column Compliance Matrix table and `CONDITIONAL GO` summary badge (using synthetic data from `assets/sample-report.md`).
