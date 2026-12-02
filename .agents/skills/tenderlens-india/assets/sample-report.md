@@ -46,6 +46,7 @@
 | `REQ-03` | `DOC-2` | Text | Item 2 (amends Clause 3.2) | Min. 2 years supply & installation experience of IT/AV equipment + 1 order ≥ INR 24L | `DOC-3`: 2.5 years IT/AV supply; 1 CRAC order of INR 26L | `NEEDS EVIDENCE` | Profile states "supply" only; lacks explicit proof of **installation** scope |
 | `REQ-04` | `DOC-1` | Text | Clause 4.1 | Tender-specific OEM MAF required | `DOC-3`: Generic distributor letter only | `NEEDS EVIDENCE` | Must obtain bid-specific MAF naming `GEM/2026/B/9001234` |
 | `REQ-05` | `DOC-1` | Text | Clause 5.3 vs Sec 1 | Delivery period: Sec 1 says 45 days; Clause 5.3 says 21 days | Conflicting terms in base document | `VERIFY` | Seek buyer clarification before bidding |
+| `REQ-06` | `DOC-1` | Text | Section 2 (PBG) | 5% PBG, valid 60 days beyond 3-year warranty | Submission timing not specified in `DOC-1` | `VERIFY` | Submission timing unspecified (bid-stage vs. post-award); seek pre-bid clarification (`Q2`) |
 
 ---
 
@@ -61,3 +62,4 @@
 ## 5. Pre-Bid Clarification Questions
 
 1. **Q1 (`DOC-1`, Section 1 vs Clause 5.3)**: Section 1 specifies a 45-day delivery period, whereas ATC Clause 5.3 states 21 days from PO date. Kindly confirm that 45 days from contract placement governs delivery.
+2. **Q2 (`DOC-1`, Section 2 — PBG)**: Section 2 specifies a 5% Performance Bank Guarantee valid for 60 days beyond the 3-year warranty without stating submission timing. Kindly confirm whether the PBG is due only post-award (after LOA/contract placement) and is not required at bid submission.
