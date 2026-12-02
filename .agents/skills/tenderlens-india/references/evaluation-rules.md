@@ -12,7 +12,10 @@ Use ONLY these five exact status strings:
 | `VERIFY` | Ambiguous or conflicting | Tender clause is unclear, contradictory across base NIT and corrigendum, or requires CA/legal/buyer confirmation. |
 | `NOT APPLICABLE` | Outside bid scope | Clause applies only to another lot, consortium/JV (when bidding solo), or foreign bidder (when bidding as domestic entity). State reason. |
 
-> **Post-Award Obligations (e.g., PBG):** Distinguish post-award obligations (such as Performance Bank Guarantee upon contract award) from bid-stage submission requirements. Do not mark a PBG instrument as missing bid-stage evidence (`NEEDS EVIDENCE`) unless the tender explicitly requires PBG or a bank undertaking at bid submission.
+> **Post-Award Obligations (e.g., PBG) — Strict 3-Case Rule:**
+> - **Explicitly Post-Award** (tender states PBG is due after LOA/award and not required with bid): Classify as a post-award obligation (`NOT APPLICABLE` at bid stage) and do NOT list as missing bid-stage evidence.
+> - **Ambiguous Submission Timing** (tender states PBG %/validity without specifying whether it is due at bid stage or post-award): Mark `VERIFY` (do NOT assume post-award and do NOT automatically flag as missing bid-stage evidence) and draft a pre-bid clarification question.
+> - **Explicitly Required at Bid Stage**: Assess as a bid-stage requirement (`PASS`, `FAIL`, or `NEEDS EVIDENCE`).
 
 ## 2. MSME & DPIIT Startup Exemption Rules
 
