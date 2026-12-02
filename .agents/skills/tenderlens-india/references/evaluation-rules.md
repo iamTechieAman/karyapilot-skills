@@ -28,12 +28,13 @@ Use ONLY these five exact status strings:
 
 ## 4. Past Experience / Similar Work Rules
 
-Common Indian government PQC patterns (always verify exact tender wording):
-- **80 / 50 / 40 Rule**: Either 1 similar work ≥ 80% of estimated cost, OR 2 similar works ≥ 50% each, OR 3 similar works ≥ 40% each.
-- Check:
-  - Definition of **"Similar Work"** (e.g., supply only vs. supply + installation + CAMC).
-  - **Lookback Window**: Last 3, 5, or 7 financial years.
-  - **Proof Required**: Work Order + Completion/CRAC Certificate (Work Order alone without completion proof = `NEEDS EVIDENCE`).
+Only apply thresholds **explicitly stated in the tender**. Never assume or inject generic 80/50/40 thresholds or default lookback windows when the tender document does not establish them.
+
+When a tender explicitly uses standard Indian government PQC patterns, verify:
+- **80 / 50 / 40 Rule** (only if stated in the tender): Either 1 similar work ≥ 80% of estimated cost, OR 2 similar works ≥ 50% each, OR 3 similar works ≥ 40% each.
+- **Definition of "Similar Work"**: Exact scope stated (e.g., supply only vs. supply + installation + CAMC).
+- **Lookback Window**: Exact years stated (e.g., last 3, 5, or 7 financial years).
+- **Proof Required**: Work Order + Completion/CRAC Certificate (Work Order alone without completion proof = `NEEDS EVIDENCE`, unless the tender explicitly accepts PO alone).
 
 ## 5. Overall Bid-Readiness Rating
 
