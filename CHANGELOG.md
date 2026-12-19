@@ -7,6 +7,9 @@ The format follows Keep a Changelog and Semantic Versioning where applicable.
 ## [Unreleased] — Global open-source transition
 
 ### Changed
+- Added a fieldwise library of 112 original prompt templates across 28 domains and a registry of 112 proposed skill blueprints; these are explicitly not represented as 100,000 or as shipped/validated skills.
+- Added Claude Skills installation guidance, AI intelligence playbook, and an explicit test/runtime matrix for all 13 workspace agents.
+- Mapped all workspace agents to relevant existing skill packages and added automated static configuration and catalog integrity tests to CI.
 - Replaced the proprietary commercial license with the MIT License across the repository and bundled skills.
 - Made the entire portfolio free to use, copy, modify, fork and redistribute; removed per-install pricing and paid-only feature boundaries.
 - Repositioned KaryaPilot as a global, multi-domain and technology-neutral community project. TenderLens India remains an explicitly regional pack.
