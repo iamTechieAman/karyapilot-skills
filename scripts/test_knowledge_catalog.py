@@ -2,6 +2,7 @@
 """Integrity and originality-hygiene tests for the fieldwise prompt/skill catalogs."""
 from __future__ import annotations
 import json
+import re
 import unittest
 from collections import Counter
 from pathlib import Path
