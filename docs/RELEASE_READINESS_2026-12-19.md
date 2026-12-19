@@ -2,11 +2,17 @@
 
 | Product | Static/package checks | Helper behavior | Skill/agent behavior | Release status |
 |---|---|---|---|---|
-| TenderLens India 1.0.0 | Historical repository checks reported on 2026-12-02 | Historical synthetic Antigravity tests recorded in repository | Runtime claims require refresh before new release | Re-audit before new release; marketplace status unconfirmed |
-| ProofLoop 0.1.0 | Pending expanded-branch CI | Not applicable | 21 scenarios documented, NOT RUN | UNDER DEVELOPMENT |
-| EvidenceBrief 0.1.0 | Pending expanded-branch CI | Not applicable | 18 scenarios documented, NOT RUN | UNDER DEVELOPMENT |
-| InvoiceBridge AP 0.1.1 | Pending expanded-branch CI | 20 deterministic helper tests pending CI | Skill-level AP behavior NOT RUN | UNDER DEVELOPMENT |
-| SupplyChain Signal 0.1.0 | Pending expanded-branch CI | 19 deterministic helper tests pending CI | 25 skill behavior scenarios NOT RUN | UNDER DEVELOPMENT |
+| TenderLens India 1.0.0 | Current repo-wide static validation PASS; historical dedicated functional suite from 2026-12-02 recorded separately | Historical synthetic Antigravity tests recorded in repository | Refresh runtime claims before a new release | Re-audit before new release; marketplace status unconfirmed |
+| ProofLoop 0.1.0 | PASS in quality workflow | Not applicable | 21 scenarios documented, NOT RUN | UNDER DEVELOPMENT |
+| EvidenceBrief 0.1.0 | PASS in quality workflow | Not applicable | 18 scenarios documented, NOT RUN | UNDER DEVELOPMENT |
+| InvoiceBridge AP 0.1.1 | PASS in quality workflow | 19 deterministic helper tests PASS | Skill-level AP behavior NOT RUN | UNDER DEVELOPMENT |
+| SupplyChain Signal 0.1.0 | PASS in quality workflow | 20 deterministic helper tests PASS | 25 skill behavior scenarios NOT RUN | UNDER DEVELOPMENT |
+
+## CI evidence
+
+- KaryaPilot Skill Quality: [PASS](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738864)
+- CodeQL analysis workflow: [PASS](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738816)
+- Quality run includes 5 skill packages, 13 workspace agents, 12 factory tests, 19 InvoiceBridge helper tests, 20 SupplyChain helper tests, and four installable skill ZIPs with checksums.
 
 ## Before publication
 
@@ -19,4 +25,4 @@
 7. Produce reproducible demos using synthetic/consented data.
 8. Obtain owner approval before marketplace submission or publication.
 
-Static parsing, helper unit tests and CI do not prove AI agent behavior, data accuracy, formal certification or market demand.
+Static parsing, helper unit tests, CodeQL analysis and CI do not prove AI agent behavior, data accuracy, formal certification or market demand.

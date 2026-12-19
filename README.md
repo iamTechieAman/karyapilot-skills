@@ -10,11 +10,11 @@ KaryaPilot Labs builds portable Agent Skills for repeatable real-world work acro
 
 | Product | Category | Version | Status | Path |
 |---|---|---:|---|---|
-| TenderLens India | Procurement | 1.0.0 | Existing package; marketplace publication must be independently confirmed | .agents/skills/tenderlens-india/ |
-| ProofLoop | AI agent reliability | 0.1.0 | Development; behavioral scenarios documented, runtime tests not run | .agents/skills/proofloop-agent-auditor/ |
-| EvidenceBrief | Research verification | 0.1.0 | Development; behavioral scenarios documented, runtime tests not run | .agents/skills/evidencebrief/ |
-| InvoiceBridge AP | Finance operations | 0.1.1 | Development; deterministic helper suite pending CI for this revision | .agents/skills/invoicebridge-ap/ |
-| SupplyChain Signal | Procurement and logistics operations | 0.1.0 | Development; deterministic helper suite pending CI | .agents/skills/supplychain-signal/ |
+| TenderLens India | Procurement | 1.0.0 | Existing package; historical synthetic QA recorded; marketplace publication must be independently confirmed | .agents/skills/tenderlens-india/ |
+| ProofLoop | AI agent reliability | 0.1.0 | Development; static package checks pass; 21 behavioral scenarios NOT RUN | .agents/skills/proofloop-agent-auditor/ |
+| EvidenceBrief | Research verification | 0.1.0 | Development; static package checks pass; 18 behavioral scenarios NOT RUN | .agents/skills/evidencebrief/ |
+| InvoiceBridge AP | Finance operations | 0.1.1 | Development; 19 deterministic helper tests PASS; skill-level behavior NOT RUN | .agents/skills/invoicebridge-ap/ |
+| SupplyChain Signal | Procurement and logistics operations | 0.1.0 | Development; 20 deterministic helper tests PASS; skill-level behavior NOT RUN | .agents/skills/supplychain-signal/ |
 
 ## Quality engineering
 
@@ -28,6 +28,28 @@ KaryaPilot Labs builds portable Agent Skills for repeatable real-world work acro
 - docs/FACTORY_QUALITY_GATES.md — product lifecycle and release blockers.
 - docs/GITHUB_BRANCH_PROTECTION_AND_SECURITY.md — desired main-branch controls and current permission limitation.
 
+## Verified CI snapshot
+
+On 19 December 2026, the KaryaPilot Skill Quality workflow passed for implementation commit `7ffa0fe7ff55e13059757c1ae05b83cdf8a67dcb`:
+- 5 skill packages and 13 workspace agents: 0 errors, 0 warnings.
+- Factory QA: 12 tests passed.
+- InvoiceBridge AP helper: 19 tests passed.
+- SupplyChain Signal helper: 20 tests passed.
+- Four new skill ZIPs passed package integrity checks; SHA-256 manifests were uploaded.
+
+[View successful quality workflow](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738864) · [View successful CodeQL workflow](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738816)
+
+These checks do not prove model behavior, customer demand, formal security certification or live runtime compatibility.
+
+## Downloadable skill packages
+
+The four new ZIP packages and their SHA-256 files are available in the `karyapilot-skill-packages` workflow artifact for 30 days from the run:
+[Download from GitHub Actions](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738864)
+
+Package an individual skill locally:
+
+    python3 scripts/package_skill.py .agents/skills/supplychain-signal --out dist
+
 ## Local validation
 
     python3 -m pip install -r requirements-dev.txt
@@ -36,15 +58,9 @@ KaryaPilot Labs builds portable Agent Skills for repeatable real-world work acro
     python3 -m unittest discover -s .agents/skills/invoicebridge-ap/tests -p "test_*.py"
     python3 -m unittest discover -s .agents/skills/supplychain-signal/tests -p "test_*.py"
 
-Package an individual skill:
-
-    python3 scripts/package_skill.py .agents/skills/supplychain-signal --out dist
-
-No external integrations or production systems are invoked by these checks.
-
 ## Important limitations
 
-Static validation does not prove model behavior, security certification, factual accuracy, runtime compatibility or customer demand. Behavioral tests must run separately in each advertised agent host. Critical/high unresolved risks block release. No product is described as certified or guaranteed safe.
+Static validation and deterministic helper tests do not prove model behavior, security certification, factual accuracy, runtime compatibility or customer demand. Behavioral tests must run separately in each advertised agent host. Critical/high unresolved risks block release. No product is described as certified or guaranteed safe.
 
 ## Contributing and licensing
 

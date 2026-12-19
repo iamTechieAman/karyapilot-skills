@@ -152,7 +152,7 @@ class SupplyChainSignalTests(unittest.TestCase):
         self.assertEqual(result["summary"]["on_time_in_full_due_order_count"], 0)
         self.assertIsNone(result["summary"]["otif_percent_of_due_orders"])
 
-    def test_duplicate_event_id_is_flagged(self):
+        def test_duplicate_event_id_is_flagged(self):
         data = self.data()
         data["shipments"][0]["milestones"].append(copy.deepcopy(data["shipments"][0]["milestones"][0]))
         result = signal.analyze(data)
