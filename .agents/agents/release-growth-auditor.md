@@ -1,6 +1,9 @@
 ---
 name: release-growth-auditor
 description: Reviews KaryaPilot release packaging, marketplace listings, README conversion, demo assets, discoverability, licensing statements, and ethical distribution claims.
+skills:
+  - ../skills/evidencebrief
+  - ../skills/agent-interop
 model: inherit
 mainAgent: false
 subagent: true
