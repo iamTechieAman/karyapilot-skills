@@ -46,7 +46,7 @@ All packages are free and open. Development status means the package is availabl
 
 ## Latest CI verification
 
-<badge color="success">Quality CI passed</badge> <badge color="success">CodeQL passed</badge>
+**Quality CI: PASS** · **CodeQL Security Analysis: PASS**
 
 Validated on commit `7908f84cc4872bb4fdb3e65366c840a219577ac2` on 19 December 2026:
 - Repository validator and packager checks passed.
