@@ -1,6 +1,8 @@
 ---
 name: customer-discovery
 description: Designs customer discovery and validates problem urgency, workflow frequency, buyer identity, switching barriers, and measurable outcomes without inventing interviews or demand.
+skills:
+  - ../skills/evidencebrief
 model: inherit
 mainAgent: false
 subagent: true
