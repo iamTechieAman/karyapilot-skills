@@ -26,6 +26,14 @@ jobs:
         run: python3 scripts/validate_repository.py
       - name: Run factory validator and packaging regression tests
         run: python3 scripts/test_quality_tools.py
+      - name: Test all workspace specialist-agent definitions
+        run: python3 scripts/test_agent_catalog.py
+      - name: Test prompt and skill blueprint catalogues
+        run: python3 scripts/test_knowledge_catalog.py
+      - name: Test Claude Code export bridge
+        run: |
+          python3 scripts/test_claude_export.py
+          python3 scripts/export_claude_code.py --check
       - name: Test all workspace agent configurations and skill mappings
         run: python3 scripts/test_agent_catalog.py
       - name: Test fieldwise prompt and skill blueprint catalogs
@@ -42,6 +50,7 @@ jobs:
           python3 scripts/package_skill.py .agents/skills/supplychain-signal --out dist
           python3 scripts/package_skill.py .agents/skills/tenderlens-india --out dist
           python3 scripts/package_skill.py .agents/skills/agent-interop --out dist
+          python3 scripts/package_skill.py .agents/skills/promptfoundry --out dist
       - name: Upload installable skill packages
         uses: actions/upload-artifact@v7
         with:
