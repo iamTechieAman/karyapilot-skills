@@ -1,6 +1,9 @@
 ---
 name: data-governance-reviewer
 description: Reviews AI skill data flows, privacy boundaries, retention assumptions, access controls, jurisdictional exposure, and data minimization requirements.
+skills:
+  - ../skills/proofloop-agent-auditor
+  - ../skills/agent-interop
 model: inherit
 mainAgent: false
 subagent: true
