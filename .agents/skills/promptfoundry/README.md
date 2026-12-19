@@ -23,8 +23,8 @@ PromptFoundry is KaryaPilot's prompt-engineering skill. It creates original, hum
 
 ## Related catalogues
 
-- [112 prompt templates across 28 domains](../../../prompt-library/README.md).
-- [112 skill blueprints across 28 domains](../../../catalog/README.md).
+- [112 prompt templates across 28 domains](https://github.com/iamTechieAman/karyapilot-skills/blob/main/prompt-library/README.md).
+- [112 skill blueprints across 28 domains](https://github.com/iamTechieAman/karyapilot-skills/blob/main/catalog/README.md).
 
 The catalogue entries are templates and blueprints, not 224 deployed products. PromptFoundry does not claim universal runtime support, guaranteed quality or plagiarism certification.
 
