@@ -8,19 +8,21 @@
 | InvoiceBridge AP 0.1.1 | Validator and package passed; helper suite 26/26 passed | AI skill behavior NOT RUN | UNDER DEVELOPMENT |
 | SupplyChain Signal 0.1.0 | Validator and package passed; helper suite 27/27 passed | AI skill behavior NOT RUN | UNDER DEVELOPMENT |
 | Agent Interop 0.1.0 | Validator and package passed | 15 scenarios documented, NOT RUN | UNDER DEVELOPMENT |
+| PromptFoundry 0.1.0 | Validator and package passed; Claude export static tests passed | 15 scenarios documented, NOT RUN | UNDER DEVELOPMENT |
 
 ## Latest verification — merged main release
 
-- Main commit: `5f38af8c79192f33e722d504be7217e035f2f6c0`.
+- Current main commit: `f7adbf95ff0a51f2b53b07b740c62a1d479047ee`.
 - PR #1 (global/open-source expansion) and PR #3 (PromptFoundry/Claude export) are merged.
 - Quality CI: **SUCCESS** — [PR #3 head run #31](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159906).
 - CodeQL: **SUCCESS** — [PR #3 head run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159908).
-- Main push quality: **SUCCESS** — [run 50486300255](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300255).
-- Main push CodeQL: [run 50486300314](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300314); check live status before calling it complete.
+- Current main push Quality CI: **SUCCESS** — [run #34](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486546424).
+- Current main push CodeQL: **SUCCESS** — [run #32](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486546441).
 - Validator: 7 skills, 13 agents, 0 errors, 0 warnings.
 - Factory: 16 passed; agent configs: 4 passed; catalogue: 9 passed; Claude export: 6 passed.
 - InvoiceBridge: 26 helper tests passed; SupplyChain: 27 helper tests passed.
-- All seven package ZIPs built; artifact ID `17309102634`, expires 18 January 2027.
+- All seven package ZIPs built on the fully inspected PR run; artifact ID `17309102634`, expires 18 January 2027.
+- Current main-push artifact: ID `17308673239`, digest `sha256:c6cbabb3f04f2d40cc8a013c78b447b4e2b5cc8644b35d00410e4ffa478f36b9`, expires 18 January 2027.
 
 ## CI evidence
 

@@ -57,24 +57,25 @@ A successful CodeQL workflow is not a security certification or a proof that all
 
 ## Follow-up CI verification — current head
 
-Verified PR head: `3f5586b69ddf57029f88678c32de79aaae38692d`
+Verified PR head: `49db32308887bf6b629ee1d99fed124e16e417cc`
 
-- Quality CI: PASS — [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005009).
-- CodeQL workflow: PASS — [run #27](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005038).
+- Quality CI: PASS — [run #31](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159906).
+- CodeQL workflow: PASS — [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159908).
 - Repository validator: 7 skills, 13 agents, 0 errors, 0 warnings.
 - Factory: 16 passed; agent configuration suite: 4 passed; prompt/blueprint integrity suite: 9 passed; Claude export suite: 6 passed.
 - InvoiceBridge helper: 26 passed; SupplyChain helper: 27 passed.
-- Seven ZIPs and SHA-256 sidecars built; artifact ID `17308693937`, expires 18 January 2027.
+- Seven ZIPs and SHA-256 sidecars built; artifact ID `17309102634`, expires 18 January 2027.
 - Claude exporter confirmed a static export plan for 7 skills and 13 subagents; no Claude runtime was launched.
 
 ## Final merged delivery status
 
-- Main commit: `5f38af8c79192f33e722d504be7217e035f2f6c0`.
+- Current main commit: `f7adbf95ff0a51f2b53b07b740c62a1d479047ee`.
 - PR #1 and PR #3 are MERGED.
 - Follow-up Quality CI: [run #31](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159906) — SUCCESS.
 - Follow-up CodeQL: [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159908) — SUCCESS.
-- Main push Quality CI: [run 50486300255](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300255) — SUCCESS.
-- Main push CodeQL: [run 50486300314](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300314) — verify live status.
+- Main push Quality CI: [run #34](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486546424) — SUCCESS.
+- Main push CodeQL: [run #32](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486546441) — SUCCESS.
+- The main-run artifact ID is `17308673239`, digest `sha256:c6cbabb3f04f2d40cc8a013c78b447b4e2b5cc8644b35d00410e4ffa478f36b9`, expires 18 January 2027.
 - Validator: 7 skills / 13 agents / 0 errors / 0 warnings.
 - Factory 16; agent config 4; prompt/blueprint 9; Claude exporter 6; InvoiceBridge 26; SupplyChain 27 tests passed.
 - Seven-package artifact ID `17309102634`, expires 18 January 2027.

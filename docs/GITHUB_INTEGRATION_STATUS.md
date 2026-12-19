@@ -2,7 +2,7 @@
 
 **Repository:** `iamTechieAman/karyapilot-skills`  
 **Default branch:** `main`  
-**Current main commit:** `5f38af8c79192f33e722d504be7217e035f2f6c0`  
+**Current main commit:** `f7adbf95ff0a51f2b53b07b740c62a1d479047ee`  
 **Review date:** 19 December 2026
 
 ## Main-branch delivery status
@@ -11,7 +11,8 @@ The global/open-source expansion is merged to `main`.
 
 - [PR #1 — global open-source expansion](https://github.com/iamTechieAman/karyapilot-skills/pull/1): MERGED.
 - [PR #3 — PromptFoundry and Claude Code export](https://github.com/iamTechieAman/karyapilot-skills/pull/3): MERGED.
-- Main commit: `5f38af8c79192f33e722d504be7217e035f2f6c0`.
+- [PR #4 — post-merge governance synchronization](https://github.com/iamTechieAman/karyapilot-skills/pull/4): MERGED.
+- Current main commit: `f7adbf95ff0a51f2b53b07b740c62a1d479047ee`.
 
 ## Current catalogue inventory
 
@@ -41,7 +42,7 @@ Verified on PR #3 head `49db32308887bf6b629ee1d99fed124e16e417cc`, merged unchan
 
 Artifact: `karyapilot-free-open-skill-packages`, ID `17309102634`, digest `sha256:ec06cb757110eb6e1d67f96692ef82e5d47676c7456ea47410e30d40c3aa99ef`, expires **18 January 2027**.
 
-The main-branch push also triggered fresh CI: Quality run [50486300255](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300255) is SUCCESS. CodeQL run [50486300314](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300314) was still in progress at the time of this review; see its live status.
+Current `main` commit `f7adbf95ff0a51f2b53b07b740c62a1d479047ee` has fresh push checks: Quality CI **SUCCESS** [run #34](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486546424) and CodeQL **SUCCESS** [run #32](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486546441). The `static-quality` and `CodeQL analysis` jobs completed with every reported step successful. The main-run seven-package artifact is ID `17308673239`, digest `sha256:c6cbabb3f04f2d40cc8a013c78b447b4e2b5cc8644b35d00410e4ffa478f36b9`, expires **18 January 2027**.
 
 ## Runtime behavior and product-readiness boundaries
 

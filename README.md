@@ -4,6 +4,10 @@
 [![CodeQL](https://github.com/iamTechieAman/karyapilot-skills/actions/workflows/codeql.yml/badge.svg)](https://github.com/iamTechieAman/karyapilot-skills/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/Sponsor-KaryaPilot-pink.svg)](https://github.com/sponsors/iamTechieAman)
+![Skill folders](https://img.shields.io/badge/Skill_Folders-7-blue)
+![Prompt templates](https://img.shields.io/badge/Prompt_Templates-112-blue)
+![Skill blueprints](https://img.shields.io/badge/Skill_Blueprints-112-blue)
+![Runtime coverage](https://img.shields.io/badge/Runtime_coverage-not_universally_tested-orange)
 
 **Free to use. Open to improve. Built for people, every industry, every technology, and a changing AI ecosystem.**
 
@@ -73,20 +77,21 @@ All packages are free and open. Development status means the package is availabl
 
 ## Latest completed CI verification
 
-**Verified PR head:** `3f5586b69ddf57029f88678c32de79aaae38692d` · **19 December 2026**
+**Current main commit:** `f7adbf95ff0a51f2b53b07b740c62a1d479047ee` · **19 December 2026**
 
-- **Quality CI: PASS** — [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005009).
-- **CodeQL workflow: PASS** — [run #27](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005038).
-- Repository validator: **7 skills, 13 agents, 0 errors, 0 warnings**.
-- Factory regression tests: **16 passed**.
-- Agent catalog configuration tests: **4 tests passed**, covering all 13 definitions and their skill mappings.
-- Prompt/blueprint integrity tests: **9 passed**, covering 112 prompts and 112 blueprints across 28 domains, unique IDs and near-duplicate hygiene.
-- Claude Code export tests: **6 passed**; static export check confirmed **7 skills and 13 subagents**. No files were installed and no live Claude Code runtime was launched.
-- InvoiceBridge AP helper tests: **26 passed**; SupplyChain Signal helper tests: **27 passed**.
-- All **7 skill ZIPs** and SHA-256 sidecars were built and uploaded.
-- Artifact: `karyapilot-free-open-skill-packages`, ID `17308693937`, digest `sha256:55992430e42d59d01938cac389eaa62b73fd760cd5fe04807ebe41a246615e00`, expires **18 January 2027**.
+- **Main-push Quality CI: PASS** — [run #34](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486546424).
+- **Main-push CodeQL analysis: PASS** — [run #32](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486546441).
+- The exact main-branch jobs `static-quality` and `CodeQL analysis` completed successfully; every reported job step succeeded.
+- The current main run built and uploaded all **7 skill ZIP packages**. Artifact: `karyapilot-free-open-skill-packages`, ID `17308673239`, digest `sha256:c6cbabb3f04f2d40cc8a013c78b447b4e2b5cc8644b35d00410e4ffa478f36b9`, expires **18 January 2027**.
+- Detailed suite counts were independently inspected on the fully tested PromptFoundry PR head `49db32308887bf6b629ee1d99fed124e16e417cc`, merged into main unchanged as product code:
+  - Repository validator: **7 skills, 13 agents, 0 errors, 0 warnings**.
+  - Factory regression: **16 passed**; agent configuration: **4 passed**.
+  - Prompt/blueprint integrity: **9 passed**; Claude export: **6 passed**.
+  - InvoiceBridge AP deterministic helpers: **26 passed**; SupplyChain Signal deterministic helpers: **27 passed**.
+  - All **7 skill ZIPs** and SHA-256 sidecars were generated.
+- The main-branch push above reran Quality CI and CodeQL successfully after the documentation-only merge.
 
-A successful CodeQL workflow is not a security certification and does not prove that the repository has zero open alerts. Review GitHub Security alerts separately. ProofLoop, EvidenceBrief, Agent Interop and PromptFoundry behavior evaluation, InvoiceBridge/SupplyChain AI-agent behavior, named-runtime compatibility, customer pilots and professional sign-off remain untested.
+A successful CodeQL workflow is not a security certification and does not prove zero open alerts. Review GitHub Security alerts separately. ProofLoop, EvidenceBrief, Agent Interop and PromptFoundry behavior evaluation; InvoiceBridge/SupplyChain AI-agent behavior; and live LLM/client compatibility remain untested. Static export validation is not a live Claude Code test.
 
 See [agent validation matrix](docs/AGENT_VALIDATION_MATRIX.md), [release readiness](docs/RELEASE_READINESS_2026-12-19.md) and [repository map](docs/REPOSITORY_MAP.md).
 
