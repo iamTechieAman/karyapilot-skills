@@ -1,6 +1,8 @@
 ---
 name: accessibility-reviewer
 description: Checks skill workflows and generated artifacts for accessibility, inclusive language, localization barriers, readable outputs, and assistive-technology usability.
+skills:
+  - ../skills/agent-interop
 model: inherit
 mainAgent: false
 subagent: true
