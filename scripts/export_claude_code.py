@@ -180,10 +180,14 @@ def install(outputs: dict[str, bytes], target_root: Path, force: bool = False) -
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--install", action="store_true", help="write output into <target>/.claude/")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="validate the export plan without writing files (default)")
+    mode.add_argument("--install", action="store_true", help="write output into <target>/.claude/")
     parser.add_argument("--target", type=Path, default=ROOT, help="workspace root; defaults to this repo")
     parser.add_argument("--force", action="store_true", help="overwrite differing generated KaryaPilot files")
     args = parser.parse_args()
+    if args.force and not args.install:
+        parser.error("--force can only be used together with --install")
     try:
         outputs = build_export(ROOT)
         skill_count = sum(1 for p in outputs if p.startswith(".claude/skills/") and p.endswith("/SKILL.md"))
