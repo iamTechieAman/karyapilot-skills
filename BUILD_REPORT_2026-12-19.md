@@ -3,7 +3,8 @@
 **Report date:** 19 December 2026  
 **Repository:** iamTechieAman/karyapilot-skills  
 **Review branch:** feat/karyapilot-foundry-expansion  
-**Verified commit:** 7908f84cc4872bb4fdb3e65366c840a219577ac2  
+**Latest verified PR head:** a7a422c57f0d7b471d06e1965292e55a55d154d5
+**Implementation test baseline:** 7908f84cc4872bb4fdb3e65366c840a219577ac2  
 **Status:** Open-source/global migration staged; current CI and CodeQL successful; owner review still required.
 
 ## Scope of this revision
@@ -16,6 +17,17 @@
 - Add Agent Interop for runtime capability and portability evidence.
 - Harden InvoiceBridge and SupplyChain identity reconciliation.
 - Update package validator, safe packager, six-skill CI workflow and free community release documents.
+
+## Latest CI verification — current PR head
+
+- Quality CI: SUCCESS — [run #13](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779209).
+- CodeQL workflow: SUCCESS — [run #11](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779228).
+- Exact PR head: `a7a422c57f0d7b471d06e1965292e55a55d154d5`.
+- Validator: 6 skills, 13 agents, 0 errors, 0 warnings.
+- Factory regression: 16 passed; InvoiceBridge AP: 26 passed; SupplyChain Signal: 27 passed.
+- Artifact: `karyapilot-free-open-skill-packages`, ID `17308100698`, expires 18 January 2027.
+
+A successful CodeQL workflow is not a security certification or proof of zero open alerts. The latest Security alert inventory remains for maintainer review.
 
 ## Latest CI verification
 
