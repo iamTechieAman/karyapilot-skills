@@ -1,64 +1,49 @@
-# KaryaPilot Labs — AI Agent Skills
+# KaryaPilot Labs — Evidence-First AI Agent Skills
 
-**KaryaPilot Labs** builds professional, evidence-grounded, cross-agent AI Skills for business automation, developer productivity, research intelligence, personal productivity, and AI agent engineering.
+**Problem-led AI workflows. Traceable evidence. Independent quality gates.**
 
-Every skill is engineered to the [Agent Skills open specification](https://agentskills.io) (`SKILL.md` standard) and packaged for distribution on **MCP Market** (`https://mcpmarket.com`) and compatible AI agent runtimes (Google Antigravity, Claude Code, Cursor, OpenAI Codex, and ChatGPT).
+KaryaPilot Labs builds portable Agent Skills for real work across procurement, AI agent reliability, research intelligence and business operations. Each product aims to deliver a repeatable workflow—not a generic prompt wrapper.
 
----
-
-## Brand Principles
-
-1. **Real Utility Over Generic Prompts** — Structured workflows, deterministic evaluation rules, and reusable templates.
-2. **Evidence-Grounded Outputs** — Every finding links to a source document, page/section, and explicit verification status.
-3. **Cross-Agent Portability** — Works with standard file/document tools and degrades gracefully when optional integrations are unavailable.
-4. **Security & Privacy by Design** — Zero hardcoded credentials, zero hidden network calls, and strict handling of confidential business documents.
-5. **QA-Verified Releases** — Automated validation, synthetic test fixtures, and honest test reporting before release.
-
----
+> Repository visibility: Public. Product licensing: Proprietary; see `LICENSE`. Public source visibility does not grant permission to redistribute commercial skill packages.
 
 ## Portfolio
 
 | Product | Category | Version | Status | Path |
-| :--- | :--- | :--- | :--- | :--- |
-| **TenderLens India** | Business Automation | `1.0.0` | `READY TO PUBLISH` | [`.agents/skills/tenderlens-india`](.agents/skills/tenderlens-india/SKILL.md) |
+|---|---|---:|---|---|
+| TenderLens India | Business automation / procurement | 1.0.0 | Existing package; marketplace publication must be independently confirmed | `.agents/skills/tenderlens-india/` |
+| ProofLoop | AI agent engineering / reliability audit | 0.1.0 | Development; behavioral tests not yet run | `.agents/skills/proofloop-agent-auditor/` |
+| EvidenceBrief | Research intelligence / claim verification | 0.1.0 | Development; behavioral tests not yet run | `.agents/skills/evidencebrief/` |
+| InvoiceBridge AP | Finance operations / AP controls | 0.1.0 | Development; 9 deterministic helper tests pass; skill behavior not yet run | `.agents/skills/invoicebridge-ap/` |
 
-See [docs/portfolio-roadmap.md](docs/portfolio-roadmap.md) for the multi-category product roadmap (Categories A–E).
+See `docs/PORTFOLIO_ROADMAP_2026-12-19.md` for future problem areas and `docs/MARKET_RESEARCH_UPDATE_2026-12-19.md` for dated research signals and open validation questions. `BUILD_REPORT_2026-12-19.md` records exactly what was verified and what remains untested.
 
----
+## Quality system
 
-## Repository Structure
+- `.agents/agents/` — optional Antigravity workspace agent definitions; the Agent Skills in `.agents/skills/` remain separate portable packages.
+- `scripts/validate_repository.py` — repository-wide static skill checks.
+- `scripts/test_quality_tools.py` — unit tests for validator, Antigravity agent schema and reproducible packaging.
+- `scripts/package_skill.py` — safe ZIP packaging with SHA-256 checksum.
+- `.github/workflows/skill-quality.yml` — CI for static checks, tooling tests and package validation.
+- `docs/FACTORY_QUALITY_GATES.md` — product lifecycle and release blockers.
+- `docs/ANTIGRAVITY_AGENT_COMPATIBILITY.md` — current custom-agent discovery, tools and execution-policy notes.
 
-```text
-karyapilot-skills/
-├── README.md
-├── LICENSE
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── .gitignore
-├── docs/
-│   ├── product-factory-playbook.md   # 10-stage Skill Product Factory SOP
-│   └── portfolio-roadmap.md          # Category A-E product roadmap
-├── scripts/
-│   └── validate_skill.py             # Automated spec, link & security QA validator
-├── .agents/
-│   └── skills/
-│       └── <skill-name>/             # Production skill packages (SKILL.md + references + assets + tests)
-└── releases/
-    └── <skill-name>/                 # Market research, listing copy, QA reports & release ZIPs
-```
-
----
-
-## Quick Validation
-
-Run the automated skill validator across any skill directory:
+## Local validation
 
 ```bash
-python3 scripts/validate_skill.py .agents/skills/tenderlens-india
+python3 scripts/validate_repository.py
+python3 scripts/test_quality_tools.py
+python3 scripts/package_skill.py .agents/skills/proofloop-agent-auditor --out dist
+python3 scripts/package_skill.py .agents/skills/evidencebrief --out dist
+python3 scripts/package_skill.py .agents/skills/invoicebridge-ap --out dist
+python3 -m unittest discover -s .agents/skills/invoicebridge-ap/tests -p "test_*.py"
 ```
 
----
+No external integrations or production systems are invoked by these checks.
 
-## Copyright & Licensing
+## Important limitations
 
-© 2026 KaryaPilot Labs. **Private Repository — All Rights Reserved.** See [LICENSE](LICENSE) for proprietary commercial licensing terms governing KaryaPilot Labs' product factory and paid MCP Market skill distributions.
+Static validation does not prove model behavior, security, factual accuracy or live runtime compatibility. Behavioral tests must be executed separately in each supported agent host and reported honestly. Critical/high unresolved risks block release. No product is described as certified or guaranteed safe.
+
+## Contributing
+
+Read `CONTRIBUTING.md` and `docs/FACTORY_QUALITY_GATES.md`. Use synthetic fixtures only. Do not include credentials, personal data or customer documents. The repository's proprietary license remains in force; contributions and reuse are subject to its terms.

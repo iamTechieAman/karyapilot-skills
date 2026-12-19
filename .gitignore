@@ -16,7 +16,7 @@ venv/
 # Node
 node_modules/
 
-# Secrets, Credentials & Certificates
+# Secrets, credentials and certificates
 .env
 .env.*
 !.env.example
@@ -27,11 +27,17 @@ node_modules/
 secrets/
 credentials.json
 
-# Customer / Sensitive Local Data
+# Customer / sensitive local data
 customer-data/
 private-tenders/
 
-# Temporary / Scratch
+# Temporary files
 *.tmp
 *.log
 temp/
+
+# Generated build and test outputs
+dist/
+coverage/
+.pytest_cache/
+.mypy_cache/
