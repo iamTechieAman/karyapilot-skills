@@ -48,6 +48,19 @@ class FactoryValidatorTests(unittest.TestCase):
             errors, _ = validator.validate_skill(folder)
             self.assertTrue(any("broken relative link" in error for error in errors))
 
+    def test_backticked_legacy_test_ids_are_counted(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            folder = Path(temp_dir) / "legacy-skill"
+            (folder / "tests").mkdir(parents=True)
+            headings = "\\n".join(validator.REQUIRED)
+            skill_text = "---\\nname: legacy-skill\\ndescription: a sufficiently long description for the legacy fixture.\\n---\\n" + headings
+            (folder / "SKILL.md").write_text(skill_text, encoding="utf-8")
+            tick = chr(96)
+            rows = "\\n".join("| " + tick + f"TC-{i:02d}" + tick + " | synthetic legacy case | expected result |" for i in range(1, 11))
+            (folder / "tests" / "test-cases.md").write_text(rows, encoding="utf-8")
+            errors, warnings = validator.validate_skill(folder)
+            self.assertEqual(errors, [])
+            self.assertFalse(any("fewer than 8" in warning for warning in warnings))
     def test_agent_unknown_tool_rejected(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             agent_dir = Path(temp_dir) / ".agents" / "agents"

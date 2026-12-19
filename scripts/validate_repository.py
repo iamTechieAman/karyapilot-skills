@@ -61,7 +61,7 @@ def validate_skill(folder):
                 errors.append(f"{md}: broken relative link {target!r}")
     cases = folder/"tests"/"test-cases.md"
     if not cases.exists(): warnings.append(f"{folder}: no documented test cases")
-    elif len(re.findall(r"^\|\s*(?:[A-Z]{2,}-)?\d{2,3}\s*\|", cases.read_text(encoding="utf-8"), re.M)) < 8:
+    elif len(re.findall(r"^\|\s*`?(?:[A-Z]{2,}-)?\d{2,3}`?\s*\|", cases.read_text(encoding="utf-8"), re.M)) < 8:
         warnings.append(f"{folder}: fewer than 8 documented test cases")
     return errors, warnings
 

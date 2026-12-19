@@ -133,25 +133,26 @@ class SupplyChainSignalTests(unittest.TestCase):
         self.assertEqual(result["purchase_orders"][0]["status"], "OVERDUE")
         self.assertEqual(result["summary"]["closed_order_count"], 0)
 
-    def test_carrier_delivery_with_partial_grn_is_not_fully_accepted(self):
+    def test_carrier_delivery_with_partial_grn_before_due_is_not_closed(self):
         data = self.data()
-        data["as_of"] = "2026-12-21T12:00:00+05:30"
+        data["as_of"] = "2026-12-20T12:00:00+05:30"
         data["shipments"][0]["milestones"].append({
             "event_id": "EV-SYN-02", "code": "DELIVERED",
-            "occurred_at": "2026-12-20T14:00:00+05:30", "source": "Synthetic carrier event"
+            "occurred_at": "2026-12-20T09:00:00+05:30", "source": "Synthetic carrier event"
         })
         data["receipts"] = [{
             "receipt_id": "GRN-SYN-PARTIAL", "po_number": "PO-SYN-1001",
-            "shipment_id": "SHP-SYN-01", "accepted_at": "2026-12-20T15:00:00+05:30",
+            "shipment_id": "SHP-SYN-01", "accepted_at": "2026-12-20T10:00:00+05:30",
             "lines": [{"po_line_id": "10", "accepted_quantity": 10, "unit": "EA"}]
         }]
         result = signal.analyze(data)
         self.assertEqual(result["shipments"][0]["status"], "DELIVERED ON TIME")
         self.assertEqual(result["purchase_orders"][0]["status"], "DELIVERED / ACCEPTANCE PARTIAL")
-        self.assertEqual(result["summary"]["eligible_due_order_count"], 1)
+        self.assertEqual(result["summary"]["eligible_due_order_count"], 0)
         self.assertEqual(result["summary"]["on_time_in_full_due_order_count"], 0)
+        self.assertIsNone(result["summary"]["otif_percent_of_due_orders"])
 
-    def test_duplicate_event_id_is_flagged(self):
+        def test_duplicate_event_id_is_flagged(self):
         data = self.data()
         data["shipments"][0]["milestones"].append(copy.deepcopy(data["shipments"][0]["milestones"][0]))
         result = signal.analyze(data)
