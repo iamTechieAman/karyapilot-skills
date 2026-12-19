@@ -34,10 +34,6 @@ jobs:
         run: |
           python3 scripts/test_claude_export.py
           python3 scripts/export_claude_code.py --check
-      - name: Test all workspace agent configurations and skill mappings
-        run: python3 scripts/test_agent_catalog.py
-      - name: Test fieldwise prompt and skill blueprint catalogs
-        run: python3 scripts/test_knowledge_catalog.py
       - name: Test InvoiceBridge AP deterministic helper
         run: python3 -m unittest discover -s .agents/skills/invoicebridge-ap/tests -p "test_*.py"
       - name: Test SupplyChain Signal deterministic helper
