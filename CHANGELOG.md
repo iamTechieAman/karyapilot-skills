@@ -7,6 +7,9 @@ The format follows Keep a Changelog and Semantic Versioning where applicable.
 ## [Unreleased] — Global open-source transition
 
 ### Changed
+- Added PromptFoundry, a seventh skill for original, human-centred prompt design, evaluation and safety.
+- Added a Claude Code export bridge that converts canonical skills and workspace-agent definitions into local `.claude/` files; the bridge is static export tooling, not live runtime validation.
+- Expanded CI to validate agent mappings, prompt and blueprint catalogues, near-duplicate hygiene, Claude export structure and the PromptFoundry package.
 - Added a fieldwise library of 112 original prompt templates across 28 domains and a registry of 112 proposed skill blueprints; these are explicitly not represented as 100,000 or as shipped/validated skills.
 - Added Claude Skills installation guidance, AI intelligence playbook, and an explicit test/runtime matrix for all 13 workspace agents.
 - Mapped all workspace agents to relevant existing skill packages and added automated static configuration and catalog integrity tests to CI.

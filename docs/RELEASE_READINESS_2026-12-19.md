@@ -9,17 +9,19 @@
 | SupplyChain Signal 0.1.0 | Validator and package passed; helper suite 27/27 passed | AI skill behavior NOT RUN | UNDER DEVELOPMENT |
 | Agent Interop 0.1.0 | Validator and package passed | 15 scenarios documented, NOT RUN | UNDER DEVELOPMENT |
 
-## Latest verification — current PR head
+## Latest verification — current follow-up PR head
 
-Current head: `a7a422c57f0d7b471d06e1965292e55a55d154d5`
+Current head: `3f5586b69ddf57029f88678c32de79aaae38692d`
 
-- Quality CI: **SUCCESS** — [run #13](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779209).
-- CodeQL workflow: **SUCCESS** — [run #11](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779228).
-- Repository validator: 6 skills, 13 agents, 0 errors, 0 warnings.
-- Factory: 16 tests passed; InvoiceBridge: 26 helper tests passed; SupplyChain: 27 helper tests passed.
-- All six packages and SHA-256 manifests generated; artifact ID `17308100698`, expires 18 January 2027.
+- Quality CI: **SUCCESS** — [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005009).
+- CodeQL workflow: **SUCCESS** — [run #27](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005038).
+- Repository validator: 7 skills, 13 agents, 0 errors, 0 warnings.
+- Factory: 16 passed; agent configs: 4 passed; catalog integrity: 9 passed; Claude export: 6 passed.
+- InvoiceBridge: 26 helper tests passed; SupplyChain: 27 helper tests passed.
+- All seven packages built; artifact ID `17308693937`, expires 18 January 2027.
+- PromptFoundry behavior and live Claude runtime execution remain NOT RUN.
 
-A successful CodeQL workflow does not certify absence of security alerts. The maintainer must review the current Security alert inventory; a historical clear-text logging review thread is marked resolved/outdated.
+A successful CodeQL workflow does not certify absence of security alerts. Review the current Security alert inventory separately.
 
 ## CI evidence
 
@@ -28,8 +30,12 @@ A successful CodeQL workflow does not certify absence of security alerts. The ma
 - Factory regression: 16 passed.
 - InvoiceBridge AP helper: 26 passed.
 - SupplyChain Signal helper: 27 passed.
-- All six standalone skill ZIPs built with their own MIT LICENSE files and SHA-256 sidecars.
+- Six initial standalone skill ZIPs were built with their own MIT LICENSE files and SHA-256 sidecars. PromptFoundry was added after that artifact.
 - Combined CI artifact: `karyapilot-free-open-skill-packages`, expires 18 January 2027.
+
+## PromptFoundry — follow-up release candidate
+
+PromptFoundry adds original, human-centred prompt design and evaluation workflows. It is a seventh skill in the follow-up branch. Its documented 15 behavioral scenarios are **NOT RUN**. Claude Code export and configuration checks are static validation only, not live Claude Code execution.
 
 ## Free and open-source policy
 

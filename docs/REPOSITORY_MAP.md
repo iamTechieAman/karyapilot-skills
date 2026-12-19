@@ -11,15 +11,16 @@ This document is the maintainer and contributor index for the repository. It exp
 | Path | Responsibility | Change policy |
 |---|---|---|
 | `.agents/skills/` | Portable, independently installable AI skills | Every skill keeps a clear contract, tests, license and limitations |
+| `.claude/skills/` and `.claude/agents/` | Generated local Claude Code exports | Regenerate from canonical sources; not committed or live-tested by default |
 | `.agents/agents/` | Optional workspace specialist-agent definitions | Keep orchestration and reviewer roles scoped; do not confuse these with portable skills |
 | `.github/workflows/` | CI and CodeQL automation | Changes require careful review; use least-privilege workflow permissions |
 | `.github/ISSUE_TEMPLATE/` | Structured bug and product discovery intake | Use repository labels that actually exist |
 | `.github/CODEOWNERS` | Default owner-review routing | Does not itself enforce branch protection |
 | `.github/FUNDING.yml` | Optional GitHub Sponsors destination | Sponsor button also requires default-branch presence and account/repository setup |
-| `scripts/` | Repository validation, safe packaging and regression tests | Add tests for every validator/packager security rule |
+| `scripts/` | Repository validation, safe packaging, Claude export and regression tests | Add tests for every validator/packager/export security rule |
 | `docs/` | Product system, governance, domain taxonomy, runtime evidence and roadmaps | Date external facts and distinguish plans from verified behavior |
 | `catalog/` | Global skill blueprint registry | Blueprints are not shipped skills; implement and test before release |
-| `prompt-library/` | Original fieldwise prompt templates | Review, adapt, cite facts and test outputs before high-impact use |
+| `prompt-library/` | 112 original fieldwise prompt templates across 28 domains | Review, adapt, cite facts and test outputs before high-impact use |
 | `releases/` | Versioned release notes and publication material | Do not label a package published without destination evidence |
 | `requirements-dev.txt` | Development-only Python dependencies | Update through reviewed Dependabot PRs |
 | `README.md` | Public project landing page | Keep the entry point concise and link to authoritative details |
@@ -36,6 +37,7 @@ This document is the maintainer and contributor index for the repository. It exp
 | `supplychain-signal` | Procurement, manufacturing and logistics | Document/event reconciliation; no live carrier or ERP writes |
 | `tenderlens-india` | Indian public procurement | India-specific regional pack; not a global procurement rule engine |
 | `agent-interop` | AI runtime interoperability | Capability mapping; format support is not proof of live runtime compatibility |
+| `promptfoundry` | Prompt engineering | Original, human-centred prompt design and evaluation; runtime behaviour not yet tested |
 
 A package can be useful for evaluation without being production-certified. Per-skill README, SKILL.md and test-results are the source of truth for each package's scope and evidence.
 
@@ -71,7 +73,7 @@ Not every package needs every folder. Do not add complexity or executable code m
 9. Resolve feedback and confirm checks on the final PR head.
 10. Merge only after the repository's actual branch rules and review requirements are satisfied.
 
-Full policy: [CONTRIBUTING.md](../CONTRIBUTING.md).
+Full policy: [CONTRIBUTING.md](../CONTRIBUTING.md). See [Prompt and Skill Catalogue Strategy](PROMPT_AND_SKILL_CATALOG_STRATEGY.md) and [Claude Code export guide](CLAUDE_SKILLS_GUIDE.md).
 
 ## 5. Quality and release gates
 

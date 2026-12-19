@@ -12,7 +12,7 @@ A common SKILL.md structure is a portability aid—not a certification or guaran
 |---|---|
 | Agent Skills open format | Used as the portable package structure |
 | Google Antigravity | Workspace specialist-agent definitions included; TenderLens has historical synthetic live-test evidence; new skills not live-tested here |
-| Claude Code | Skill-install guide added; this portfolio not live-tested in Claude Code |
+| Claude Code | Static export tooling covers all canonical skill packages and 13 workspace agents; CI checks export structure. Live workflow execution NOT TESTED |
 | Cursor | Not live-tested for this portfolio |
 | OpenAI Codex | Not live-tested for this portfolio |
 | ChatGPT | Not live-tested for this portfolio |
@@ -24,6 +24,18 @@ A common SKILL.md structure is a portability aid—not a certification or guaran
 For Claude Code, Anthropic documents project-level custom skills in `.claude/skills/` and personal skills in `~/.claude/skills/`. claude.ai supports custom skill ZIP uploads on eligible plans with code execution enabled; Claude API skills use API-managed skill IDs and the documented execution container. These are different product surfaces with different setup requirements.
 
 KaryaPilot's [Claude Skills Guide](CLAUDE_SKILLS_GUIDE.md) explains the installation process. Documentation coverage is not live compatibility evidence: a KaryaPilot skill/client pair remains NOT LIVE-TESTED until that exact workflow is run and recorded.
+
+## Claude Code project export
+
+Run from the repository root:
+
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 scripts/export_claude_code.py --check
+python3 scripts/export_claude_code.py --install
+```
+
+The exporter creates local `.claude/skills/` and `.claude/agents/` files from canonical `.agents/` sources. It does not upload skills to claude.ai or the Claude API, and it does not launch a live Claude runtime. See [Claude Skills Guide](CLAUDE_SKILLS_GUIDE.md).
 
 ## Portable-core rules
 
