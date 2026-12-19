@@ -17,6 +17,9 @@ The format follows Keep a Changelog and Semantic Versioning where applicable.
 - GitHub Sponsors funding configuration added for the maintainer; account approval and repository Sponsor-button activation remain separate steps.
 - Contributions are welcome under the MIT License. Sponsorship is optional and does not change access, priority or roadmap influence.
 
+- Repository navigation, branch-protection runbook and GitHub integration evidence refreshed against the latest PR head.
+- Corrected issue-form defaults to use labels that exist in the repository.
+
 ### Verification note
 - Previous helper and CI results are historical evidence for the exact commits and environments recorded in prior reports. Changes in this release candidate must pass fresh CI before they are described as verified.
 - No new runtime compatibility or customer-demand claims are made by this policy change.
