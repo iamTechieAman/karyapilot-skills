@@ -5,7 +5,7 @@
 **Review branch:** feat/karyapilot-foundry-expansion  
 **Latest fully CI-verified snapshot:** a7a422c57f0d7b471d06e1965292e55a55d154d5
 **Implementation test baseline:** 7908f84cc4872bb4fdb3e65366c840a219577ac2  
-**Status:** Open-source/global migration staged; current CI and CodeQL successful; owner review still required.
+**Status:** Global/open-source project and PromptFoundry follow-up merged to main; runtime behavior tests and governance controls remain outstanding.
 
 ## Scope of this revision
 
@@ -66,6 +66,18 @@ Verified PR head: `3f5586b69ddf57029f88678c32de79aaae38692d`
 - InvoiceBridge helper: 26 passed; SupplyChain helper: 27 passed.
 - Seven ZIPs and SHA-256 sidecars built; artifact ID `17308693937`, expires 18 January 2027.
 - Claude exporter confirmed a static export plan for 7 skills and 13 subagents; no Claude runtime was launched.
+
+## Final merged delivery status
+
+- Main commit: `5f38af8c79192f33e722d504be7217e035f2f6c0`.
+- PR #1 and PR #3 are MERGED.
+- Follow-up Quality CI: [run #31](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159906) — SUCCESS.
+- Follow-up CodeQL: [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159908) — SUCCESS.
+- Main push Quality CI: [run 50486300255](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300255) — SUCCESS.
+- Main push CodeQL: [run 50486300314](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300314) — verify live status.
+- Validator: 7 skills / 13 agents / 0 errors / 0 warnings.
+- Factory 16; agent config 4; prompt/blueprint 9; Claude exporter 6; InvoiceBridge 26; SupplyChain 27 tests passed.
+- Seven-package artifact ID `17309102634`, expires 18 January 2027.
 
 ## Outstanding evidence
 
