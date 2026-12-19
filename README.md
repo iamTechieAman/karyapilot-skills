@@ -39,10 +39,25 @@ All packages are free and open. Development status means the package is availabl
 |---|---|---|---|
 | [ProofLoop](.agents/skills/proofloop-agent-auditor/) | AI engineering and safety | Evidence, prompt injection, tool permissions, privacy, reliability and regression audit | Development; behavioral suite not yet executed |
 | [EvidenceBrief](.agents/skills/evidencebrief/) | Research and knowledge work | Claims, sources, dates, contradictions and uncertainty | Development; behavioral suite not yet executed |
-| [InvoiceBridge AP](.agents/skills/invoicebridge-ap/) | Finance operations | Invoice/PO/receipt/payment evidence reconciliation; no payment execution | Development; historical helper tests recorded |
-| [SupplyChain Signal](.agents/skills/supplychain-signal/) | Procurement, manufacturing and logistics | PO/ASN/shipment/GRN reconciliation; no live carrier tracking or ERP writes | Development; historical helper tests recorded |
+| [InvoiceBridge AP](.agents/skills/invoicebridge-ap/) | Finance operations | Invoice/PO/receipt/payment evidence reconciliation; no payment execution | Development; 26 deterministic helper tests passed; AI behavior not run |
+| [SupplyChain Signal](.agents/skills/supplychain-signal/) | Procurement, manufacturing and logistics | PO/ASN/shipment/GRN reconciliation; no live carrier tracking or ERP writes | Development; 27 deterministic helper tests passed; AI behavior not run |
 | [TenderLens India](.agents/skills/tenderlens-india/) | Public procurement — India region pack | Indian tender, corrigendum, bid evidence and eligibility analysis | Regional skill; historical Antigravity test evidence dated 2026-12-02 |
-| [Agent Interop](.agents/skills/agent-interop/) | AI tooling and interoperability | Skill portability, runtime capability mapping, adapter design and compatibility evidence | New development skill |
+| [Agent Interop](.agents/skills/agent-interop/) | AI tooling and interoperability | Skill portability, runtime capability mapping, adapter design and compatibility evidence | Development; behavioral suite not yet executed |
+
+## Latest CI verification
+
+<badge color="success">Quality CI passed</badge> <badge color="success">CodeQL passed</badge>
+
+Validated on commit `7908f84cc4872bb4fdb3e65366c840a219577ac2` on 19 December 2026:
+- Repository validator and packager checks passed.
+- Factory tests: 16 passed.
+- InvoiceBridge AP helper tests: 26 passed.
+- SupplyChain Signal helper tests: 27 passed.
+- All six standalone skill ZIPs were built and included their own MIT LICENSE.
+- Combined free package artifact: [GitHub Actions run #11](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274906).
+- CodeQL: [successful run #9](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274918).
+
+These are static/helper tests. ProofLoop, EvidenceBrief and Agent Interop behavioral evaluation, AI-agent behavior for InvoiceBridge/SupplyChain, live runtime compatibility and production/domain sign-off remain untested.
 
 ## Global domain coverage
 

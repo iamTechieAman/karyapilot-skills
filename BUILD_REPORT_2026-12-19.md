@@ -2,35 +2,51 @@
 
 **Report date:** 19 December 2026  
 **Repository:** iamTechieAman/karyapilot-skills  
-**Current review branch:** feat/karyapilot-foundry-expansion  
-**Status:** Free/open-source global portfolio migration staged; fresh CI required.
+**Review branch:** feat/karyapilot-foundry-expansion  
+**Verified commit:** 7908f84cc4872bb4fdb3e65366c840a219577ac2  
+**Status:** Open-source/global migration staged; current CI and CodeQL successful; owner review still required.
 
 ## Scope of this revision
 
-- Replace the proprietary commercial license with MIT across the root repository and all skill packages.
+- Replace the proprietary commercial license with MIT across the root repository and all six independently distributed skill packages.
 - Make every skill free to use, fork, modify, redistribute and contribute to; no paid tier, per-install fee or sponsor gate.
 - Configure optional GitHub Sponsors support. Account-level approval and default-branch settings remain separate.
 - Expand KaryaPilot's scope globally across industries, professions, programming languages, technology stacks, AI runtimes and model providers.
 - Keep TenderLens India as a dated India-specific regional pack, not as the global product scope.
 - Add Agent Interop for runtime capability and portability evidence.
-- Harden InvoiceBridge and SupplyChain identity reconciliation; new helper tests require fresh execution.
+- Harden InvoiceBridge and SupplyChain identity reconciliation.
 - Update package validator, safe packager, six-skill CI workflow and free community release documents.
 
-## Current verification
+## Latest CI verification
 
-No fresh CI result is claimed for the staged revision. Older CI results only cover earlier commits and earlier helper logic. The new CI must report exact commit, test counts and artifact details before a PASS statement is added.
+| Check | Result | Evidence |
+|---|---|---|
+| Repository validation | PASS | Quality CI run #11 |
+| Factory regression tests | PASS — 16 tests | Quality CI run #11 |
+| InvoiceBridge AP helper | PASS — 26 tests | Quality CI run #11 |
+| SupplyChain Signal helper | PASS — 27 tests | Quality CI run #11 |
+| Package creation | PASS — 6 standalone ZIPs | Quality CI run #11 |
+| Standalone license inclusion | PASS — 6/6 ZIPs include MIT LICENSE | Artifact inspected |
+| ZIP checksum creation | PASS — SHA-256 sidecars generated | Quality CI run #11 |
+| CodeQL Security Analysis workflow | SUCCESS | CodeQL run #9 |
+
+Quality run: https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274906  
+CodeQL run: https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274918  
+Combined artifact ID: 17308055033, `karyapilot-free-open-skill-packages`, expires 18 January 2027.
+
+A successful CodeQL workflow is not a security certification or a proof that all possible findings are absent.
 
 ## Outstanding evidence
 
 - ProofLoop 21 behavioral scenarios: NOT RUN.
 - EvidenceBrief 18 behavioral scenarios: NOT RUN.
-- InvoiceBridge AI skill behavior: NOT RUN.
-- SupplyChain Signal AI skill behavior: NOT RUN.
-- Agent Interop 15 behavior scenarios: NOT RUN.
+- Agent Interop 15 behavioral scenarios: NOT RUN.
+- InvoiceBridge AI skill behavior: NOT RUN; only its deterministic helper tests passed.
+- SupplyChain Signal AI skill behavior: NOT RUN; only its deterministic helper tests passed.
 - Live runtime compatibility for each named client/version: NOT RUN except the historical TenderLens Antigravity review dated 2 December 2026.
 - Customer interviews, observed pilots, professional sign-off and marketplace publication: NOT performed.
 - Native main-branch protection: NOT CONFIRMED due the connected GitHub App Administration permission limitation documented in the branch-protection runbook.
 
 ## Sponsorship
 
-\`.github/FUNDING.yml\` configures a GitHub Sponsors destination. The Sponsor button will only appear after the PR is merged to the default branch, the repository Sponsorship feature is enabled, and the maintainer's GitHub Sponsors profile is approved. No account-level enrollment is claimed.
+`.github/FUNDING.yml` is configured for GitHub Sponsors. The Sponsor button will only appear after the PR is merged to the default branch, the repository Sponsorship feature is enabled, and the maintainer's GitHub Sponsors profile is approved/onboarded. No account-level enrollment is claimed.

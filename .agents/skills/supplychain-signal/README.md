@@ -27,7 +27,7 @@ Reconciles user-provided purchase orders, supplier ASNs/dispatch notes, shipment
 - references/ — matching rules and event model.
 - assets/ — synthetic input and exception register template.
 - scripts/reconcile_shipments.py — deterministic local JSON helper.
-- tests/ — 33 documented synthetic scenarios and 27 helper tests (current revision awaiting CI).
+- tests/ — 33 documented synthetic scenarios and 27 helper tests (all passing in the latest CI run).
 
 Sample GRNs require receipt ID, exact PO number, supplier ID, accepted time, and line PO IDs/units. If shipment_id is supplied, it must match a unique validated shipment for that PO.
 
@@ -35,7 +35,7 @@ Run the helper:
 
     python3 .agents/skills/supplychain-signal/scripts/reconcile_shipments.py .agents/skills/supplychain-signal/assets/sample-input.json
 
-Version 0.1.0 — development package. Current updated helper tests are NOT RUN until new CI completes.
+Version 0.1.0 — development package. 27 deterministic helper tests passed in CI; AI-agent behavior, live carrier integration and runtime compatibility have not been tested.
 
 ## License
 

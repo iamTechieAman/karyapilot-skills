@@ -16,7 +16,7 @@ A free, open-source three-way invoice matching and accounts-payable exception wo
 - references/ — matching rules and input/output contract.
 - assets/ — synthetic input and exception template.
 - scripts/match_documents.py — deterministic local JSON helper.
-- tests/ — 25 documented synthetic scenarios and 26 helper tests (current revision awaiting CI).
+- tests/ — 25 documented synthetic scenarios and 26 passing helper tests in the latest CI run.
 
 The sample input requires invoice.purchase_order_number and receipts with a unique receipt_id, exact po_number, exact supplier_id, and line-level po_line_id, unit and accepted_quantity.
 
@@ -26,7 +26,7 @@ Run the helper:
 
 No network access, OCR, ERP write, bank access or payment execution occurs. Negative credit notes/refunds require a separate workflow. Tax law and invoice authenticity require human review.
 
-Version 0.1.1 — development package. Current updated helper tests are NOT RUN until the new CI completes; older test results do not prove the new code.
+Version 0.1.1 — development package. 26 deterministic helper tests passed in CI; AI-agent behavior and runtime compatibility have not been tested.
 
 ## License
 

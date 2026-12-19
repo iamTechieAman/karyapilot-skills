@@ -1,7 +1,10 @@
 # SupplyChain Signal Test Results — v0.1.0
 
-**Current code revision:** pending fresh CI  
-**Deterministic helper tests:** NOT RUN for this revision  
-**Historical evidence:** 20 helper tests passed on an earlier implementation; the current identity and ambiguous-line controls were added afterward.
+**Verified commit:** 7908f84cc4872bb4fdb3e65366c840a219577ac2  
+**CI date:** 19 December 2026  
+**Deterministic helper tests:** PASS — 27 tests  
+**Workflow:** [KaryaPilot Skill Quality run #11](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274906)
 
-The current 27-test helper suite must pass on the current commit before this helper is described as verified. AI skill-level behavior and cross-runtime compatibility remain NOT RUN.
+The repository validator, helper test suite, all six skill packages and SHA-256 generation also passed in the same workflow.
+
+**Not tested:** AI-agent behavior in a live runtime, real ERP/warehouse integration, carrier network connectivity, live tracking, forecasting, supplier certification, logistics/legal compliance, or production data. Historical 20-test results are superseded by the 27-test run above.
