@@ -1,6 +1,8 @@
 ---
 name: problem-miner
 description: Finds repeated, costly user workflows across industries and converts observed pain into testable customer problem statements and discovery plans.
+skills:
+  - ../skills/evidencebrief
 model: inherit
 mainAgent: false
 subagent: true
