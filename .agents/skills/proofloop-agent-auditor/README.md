@@ -22,3 +22,7 @@ It checks the areas that usually get missed by prompt-only reviews:
 ## Current test status
 
 The test cases are authored, but this starter pack does not claim they have been executed. See `tests/test-results.md`. Run the package through the repository validator and target runtime before release.
+
+## License and access
+
+MIT License. Free to use, modify, fork and redistribute. Behavioral test cases remain NOT RUN until executed in a named runtime.

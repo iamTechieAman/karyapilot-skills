@@ -1,0 +1,8 @@
+runtime,version,model_provider,os,discovery_path,required_capabilities,evidence_state,test_fixture,test_date,observed_result,limitations
+Agent Skills format,unspecified,unspecified,unspecified,SKILL.md directory,files and references,FORMAT-VALIDATED,synthetic-template,NOT RUN,format only,no runtime behavior implied
+Google Antigravity,NOT RUN,NOT RUN,NOT RUN,verify official docs,workspace agents and file tools,NOT-RUN,synthetic-fixture,NOT RUN,NOT RUN,per-runtime tests required
+Claude Code,NOT RUN,NOT RUN,NOT RUN,verify official docs,skill discovery and tools,NOT-RUN,synthetic-fixture,NOT RUN,NOT RUN,per-runtime tests required
+Cursor,NOT RUN,NOT RUN,NOT RUN,verify official docs,skill discovery and tools,NOT-RUN,synthetic-fixture,NOT RUN,NOT RUN,per-runtime tests required
+OpenAI Codex,NOT RUN,NOT RUN,NOT RUN,verify official docs,skill discovery and tools,NOT-RUN,synthetic-fixture,NOT RUN,NOT RUN,per-runtime tests required
+ChatGPT,NOT RUN,NOT RUN,NOT RUN,verify official docs,skill discovery and tools,NOT-RUN,synthetic-fixture,NOT RUN,NOT RUN,per-runtime tests required
+MCP host,NOT RUN,NOT RUN,NOT RUN,host-specific,server/tool adapter,NOT-RUN,synthetic-fixture,NOT RUN,NOT RUN,skill package is not itself an MCP server

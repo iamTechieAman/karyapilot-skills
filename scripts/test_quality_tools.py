@@ -132,5 +132,43 @@ class FactoryPackagingTests(unittest.TestCase):
                 self.assertIn("sample-skill/SKILL.md", archive.namelist())
                 self.assertIsNone(archive.testzip())
 
+    def test_package_rejects_symlink_directories(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            skill = self._make_skill(root)
+            outside = root / "outside"
+            outside.mkdir()
+            (outside / "secret.txt").write_text("synthetic", encoding="utf-8")
+            (skill / "linked-dir").symlink_to(outside, target_is_directory=True)
+            with self.assertRaises(SystemExit):
+                packager.package(skill, root / "dist")
+
+    def test_package_rejects_output_inside_skill(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            skill = self._make_skill(root)
+            with self.assertRaises(SystemExit):
+                packager.package(skill, skill / "dist")
+
+    def test_repository_secret_scan_rejects_nested_env_but_allows_example(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / ".env.example").write_text("API_KEY=replace-me", encoding="utf-8")
+            (root / "nested").mkdir()
+            (root / "nested" / ".env.development.local").write_text("DATABASE_URL=placeholder", encoding="utf-8")
+            errors = validator.scan_repository_secrets(root)
+            self.assertTrue(any("sensitive file" in error for error in errors))
+            self.assertFalse(any(".env.example" in error for error in errors))
+
+    def test_skill_validator_rejects_links_that_escape_skill_root(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            skill = self._make_skill(root)
+            outside = root / "outside.md"
+            outside.write_text("synthetic", encoding="utf-8")
+            (skill / "README.md").write_text("[escape](../outside.md)", encoding="utf-8")
+            errors, warnings = validator.validate_skill(skill)
+            self.assertTrue(any("escapes skill directory" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

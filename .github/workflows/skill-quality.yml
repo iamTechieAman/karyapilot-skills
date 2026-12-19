@@ -30,16 +30,18 @@ jobs:
         run: python3 -m unittest discover -s .agents/skills/invoicebridge-ap/tests -p "test_*.py"
       - name: Test SupplyChain Signal deterministic helper
         run: python3 -m unittest discover -s .agents/skills/supplychain-signal/tests -p "test_*.py"
-      - name: Package and verify all non-legacy skills
+      - name: Package and verify all skills
         run: |
           python3 scripts/package_skill.py .agents/skills/proofloop-agent-auditor --out dist
           python3 scripts/package_skill.py .agents/skills/evidencebrief --out dist
           python3 scripts/package_skill.py .agents/skills/invoicebridge-ap --out dist
           python3 scripts/package_skill.py .agents/skills/supplychain-signal --out dist
+          python3 scripts/package_skill.py .agents/skills/tenderlens-india --out dist
+          python3 scripts/package_skill.py .agents/skills/agent-interop --out dist
       - name: Upload installable skill packages
         uses: actions/upload-artifact@v7
         with:
-          name: karyapilot-skill-packages
+          name: karyapilot-free-open-skill-packages
           path: |
             dist/*.zip
             dist/*.sha256

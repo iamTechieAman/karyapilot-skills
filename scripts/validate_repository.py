@@ -57,8 +57,16 @@ def validate_skill(folder):
         source = md.read_text(encoding="utf-8")
         for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", source):
             target = target.split("#",1)[0].split("?",1)[0].strip()
-            if target and not target.startswith(("http://","https://","mailto:","file://")) and not (md.parent/target).resolve().exists():
-                errors.append(f"{md}: broken relative link {target!r}")
+            if not target or target.startswith(("http://","https://","mailto:","file://")):
+                continue
+            resolved = (md.parent / target).resolve()
+            try:
+                resolved.relative_to(folder.resolve())
+            except ValueError:
+                errors.append(f"{md}: relative link escapes skill directory")
+                continue
+            if not resolved.exists():
+                errors.append(f"{md}: broken relative link")
     cases = folder/"tests"/"test-cases.md"
     if not cases.exists(): warnings.append(f"{folder}: no documented test cases")
     elif len(re.findall(r"^\|\s*`?(?:[A-Z]{2,}-)?\d{2,3}`?\s*\|", cases.read_text(encoding="utf-8"), re.M)) < 8:
@@ -92,17 +100,29 @@ def validate_agents(root):
         if not isinstance(skills,list) or not all(isinstance(x,str) for x in skills): errors.append(f"{file}: skills must be a list of relative paths")
         else:
             for skill in skills:
-                if skill.startswith(("/", "http://", "https://")) or not (file.parent/skill).resolve().is_dir():
-                    errors.append(f"{file}: unresolved relative skill path {skill!r}")
+                resolved = (file.parent / skill).resolve()
+                try:
+                    resolved.relative_to((root / ".agents" / "skills").resolve())
+                    inside_skill_root = True
+                except ValueError:
+                    inside_skill_root = False
+                if skill.startswith(("/", "http://", "https://")) or not inside_skill_root or not (resolved / "SKILL.md").is_file():
+                    errors.append(f"{file}: unresolved or out-of-scope relative skill path")
     if main_count != 1: errors.append(f"exactly one agent must have mainAgent: true; found {main_count}")
     return errors
 
 def scan_repository_secrets(root):
     errors = []
     for path in root.rglob("*"):
-        if not path.is_file() or any(part in EXCLUDED_DIRS for part in path.parts): continue
+        if any(part in EXCLUDED_DIRS for part in path.relative_to(root).parts):
+            continue
         rel = path.relative_to(root)
-        if path.name in {".env",".env.local",".env.production","credentials.json"}:
+        if path.is_symlink():
+            errors.append(f"{rel}: symlinks are not allowed in repository content")
+            continue
+        if not path.is_file():
+            continue
+        if (path.name.startswith(".env") and path.name != ".env.example") or path.name in {"credentials.json","credentials.yml","credentials.yaml"}:
             errors.append(f"{rel}: sensitive file must not be committed")
             continue
         if path.suffix.lower() in {".pem",".key",".p12",".pfx"}:
@@ -133,6 +153,8 @@ def main():
     errors.extend(scan_repository_secrets(root))
     for required in ("README.md","LICENSE","CHANGELOG.md","CONTRIBUTING.md"):
         if not (root/required).is_file(): errors.append(f"missing repository file {required}")
+    if (root / "LICENSE").is_file() and not (root / "LICENSE").read_text(encoding="utf-8").startswith("MIT License"):
+        errors.append("root license is not MIT")
     agent_count=len(list((root/".agents"/"agents").glob("*.md")))
     print(f"\nSkills: {len(skills)} | Agents: {agent_count} | Errors: {len(errors)} | Warnings: {len(warnings)}")
     if warnings:

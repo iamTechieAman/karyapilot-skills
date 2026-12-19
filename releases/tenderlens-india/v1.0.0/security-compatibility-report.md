@@ -1,20 +1,29 @@
-# Security & Compatibility Report — TenderLens India (`v1.0.0`)
+# Archived Security and Compatibility Review — TenderLens India v1.0.0
 
-**Audit Date:** 2026-12-02
-**Status:** `PASS`
+**Historical audit date:** 2 December 2026  
+**Current status:** Historical evidence only; not a current security certification.
 
-## 1. Security Review
-- **Credentials & Secrets:** Automated regex scan (`scripts/validate_skill.py`) across all 20 files in `.agents/skills/tenderlens-india/` found **0** API keys, tokens, or private keys.
-- **Network & Processing Dependency:** Zero hidden network requests, zero telemetry, and zero external API calls inside the skill itself. Document processing and data retention depend on the connected AI agent and its model provider's policies.
-- **Portal & Credential Boundaries:** `SKILL.md` and `references/safety-guidelines.md` explicitly prohibit requesting GeM/CPPP passwords, OTPs, or DSC PINs, and prohibit impersonating government bodies.
-- **Data Privacy:** All QA fixtures in `tests/fixtures/` and `assets/sample-report.md` use clearly labeled **synthetic, fictional** data. No real customer documents are included.
+## Historical security review
+- The 2 December 2026 audit recorded a scan of the then-current TenderLens skill files for common token/private-key patterns.
+- It recorded no hidden network request or telemetry in the then-reviewed skill code.
+- The synthetic fixtures were described as fictional.
+- This was a limited static and workflow review, not a penetration test or formal security assessment.
 
-## 2. Agent Compatibility Matrix
+## Historical runtime evidence
 
-| Agent / Platform | Verification Level | Result | Notes & Capability Dependencies |
-| :--- | :--- | :--- | :--- |
-| **Google Antigravity** (`agy 1.4.2`) | **Live Tested** (2 subagent runs: `c3b5d047`, `742ba69f`) | `PASS` | Native `.agents/skills/` discovery & file tools verified on synthetic Markdown fixtures |
-| **Claude Code** (`2.1.80` installed) | **Spec-Verified** (not live-executed) | `Compatible (Unverified Live)` | Compliant with `SKILL.md` YAML frontmatter & progressive disclosure |
-| **Cursor** | **Spec-Verified** (not installed locally) | `Compatible (Unverified Live)` | Compliant with Agent Skills open spec |
-| **OpenAI Codex** | **Spec-Verified** (not installed locally) | `Compatible (Unverified Live)` | Compliant with `SKILL.md` standard |
-| **ChatGPT** | **Spec-Verified** (not installed locally) | `Conditional` | Binary PDF/DOCX reading depends on host file-reader; plain text fallback documented |
+| Runtime | Evidence |
+|---|---|
+| Google Antigravity agy 1.4.2 | Two historical synthetic subagent runs recorded on 2 December 2026 |
+| Claude Code | Not live-tested |
+| Cursor | Not live-tested |
+| OpenAI Codex | Not live-tested |
+| ChatGPT | Not live-tested |
+
+## Current requirements
+
+- Use the current repository LICENSE (MIT), not a historical package notice.
+- Re-run current CI and code scanning for the exact commit.
+- Execute skill-level behavior tests in each runtime being advertised.
+- Use synthetic/consented data and least-privilege tools.
+- Review source documents for prompt injection and confidential data.
+- Do not claim “secure”, certified or universally compatible from this historical document.

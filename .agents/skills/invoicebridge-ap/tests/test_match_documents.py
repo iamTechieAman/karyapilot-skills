@@ -31,11 +31,12 @@ class APMatchTests(unittest.TestCase):
         self.assertEqual(result["overall_status"], "EXCEPTIONS FOUND")
         self.assertTrue(any(row["category"] == "quantity_overage" for row in result["exceptions"]))
 
-    def test_currency_mismatch_is_reported(self):
+    def test_currency_mismatch_is_reported_and_po_price_check_is_skipped(self):
         data = self.data()
         data["invoice"]["currency"] = "EUR"
         result = matcher.match_bundle(data)
         self.assertTrue(any(row["category"] == "currency_mismatch" for row in result["exceptions"]))
+        self.assertTrue(any("currency" in note.lower() and "comparison" in note.lower() for note in result["line_checks"][0]["checks"]))
 
     def test_pending_payment_not_counted(self):
         data = self.data()
@@ -132,6 +133,57 @@ class APMatchTests(unittest.TestCase):
         data["invoice"]["total"] = 221
         result = matcher.match_bundle(data)
         self.assertTrue(any("Sum of line tax amounts" in row["message"] for row in result["exceptions"]))
+
+
+    def test_invoice_po_number_mismatch_disables_line_match(self):
+        data = self.data()
+        data["invoice"]["purchase_order_number"] = "PO-WRONG"
+        result = matcher.match_bundle(data)
+        self.assertEqual(result["header_checks"]["purchase_order_number"], "VARIANCE")
+        self.assertEqual(result["line_checks"][0]["status"], "MISSING EVIDENCE")
+        self.assertNotEqual(result["overall_status"], "MATCHED")
+
+    def test_wrong_supplier_receipt_excluded(self):
+        data = self.data()
+        data["receipts"][0]["supplier_id"] = "SUP-OTHER"
+        result = matcher.match_bundle(data)
+        self.assertEqual(result["payment_summary"]["settled_amount"], "100.00")
+        self.assertTrue(any(x["category"] == "receipt_reference" for x in result["exceptions"]))
+
+    def test_wrong_po_receipt_excluded(self):
+        data = self.data()
+        data["receipts"][0]["po_number"] = "PO-OTHER"
+        result = matcher.match_bundle(data)
+        self.assertEqual(result["receipt_summary"]["accepted_receipt_count"], 0)
+        self.assertTrue(any(x["category"] == "receipt_reference" for x in result["exceptions"]))
+
+    def test_duplicate_receipt_id_excludes_all_copies(self):
+        data = self.data()
+        data["receipts"].append(copy.deepcopy(data["receipts"][0]))
+        result = matcher.match_bundle(data)
+        self.assertEqual(result["receipt_summary"]["accepted_receipt_count"], 0)
+        self.assertTrue(any(x["category"] == "duplicate_receipt" for x in result["exceptions"]))
+
+    def test_duplicate_payment_reference_excludes_all_copies(self):
+        data = self.data()
+        data["payments"].append(copy.deepcopy(data["payments"][0]))
+        result = matcher.match_bundle(data)
+        self.assertEqual(result["payment_summary"]["settled_amount"], "0.00")
+        self.assertEqual(result["payment_summary"]["excluded_duplicate_reference_records"], 2)
+
+    def test_missing_payment_reference_is_excluded(self):
+        data = self.data()
+        data["payments"][0].pop("reference")
+        result = matcher.match_bundle(data)
+        self.assertEqual(result["payment_summary"]["settled_amount"], "0.00")
+        self.assertEqual(result["payment_summary"]["excluded_missing_reference_records"], 1)
+
+    def test_non_positive_settled_payment_is_excluded(self):
+        data = self.data()
+        data["payments"][0]["amount"] = -10
+        result = matcher.match_bundle(data)
+        self.assertEqual(result["payment_summary"]["settled_amount"], "0.00")
+        self.assertTrue(any(x["category"] == "payment_amount_invalid" for x in result["exceptions"]))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

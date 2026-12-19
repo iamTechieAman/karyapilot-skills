@@ -1,87 +1,59 @@
-# KaryaPilot — Trust-Led Growth and Distribution Plan
+# KaryaPilot Labs — Open-Source Growth and Community Plan
 
 ## Positioning
 
-**KaryaPilot Labs builds evidence-first AI skills for work that cannot afford guesswork.**
+**Free, open AI skills that make real work more reliable—across countries, industries and technologies.**
 
-Do not position the brand as “the world's biggest skill collection.” Position it around measurable workflows, traceability, independent QA, and safe human control.
+Growth comes from repeatable usefulness, clear documentation, working examples, contributors, downstream adoption and trust—not artificial virality.
 
-## Repository conversion checklist
+## Discovery and adoption
 
-- Keep public repository visibility distinct from proprietary license terms.
-- Explain in plain language that public visibility does not mean open-source permission.
-- Add a short “Start here” path with installation, supported runtimes, tested capabilities, sample output, and limitations.
-- Show one end-to-end demo for every flagship skill: sanitized input → process → evidence-linked output → known limitations.
-- Separate `Live tested`, `Spec reviewed`, and `Not tested` in every compatibility matrix.
-- Add `SECURITY.md`, `CODE_OF_CONDUCT.md`, GitHub issue templates, and a support route.
-- Add version tags and native GitHub Releases after package verification.
-- Include checksums for downloadable release archives.
-- Keep a portfolio table with product status and links to tests/demo/report.
+- GitHub: canonical source, issues, pull requests, tags, releases and security reporting.
+- Agent ecosystems: publish portable skill folders and provide accurate, tested installation instructions for each runtime.
+- Technical communities: share reproducible examples, answer questions, and invite expert review without spamming.
+- Domain communities: invite accountants, engineers, healthcare administrators, educators, researchers, logisticians, procurement specialists, translators and accessibility reviewers.
+- Events and education: workshops and tutorials that show successful paths and known failures.
+- Ecosystem collaboration: upstream fixes to specifications, open-source libraries and runtime adapters.
 
-## Launch assets per product
+## Contribution flywheel
 
-1. One 60–90 second screen recording using synthetic or consented data.
-2. One sanitized before/after example.
-3. One architecture/workflow diagram.
-4. One sample output users can inspect without installing.
-5. One “what it does not do” section.
-6. One reproducible installation path.
-7. One changelog entry explaining user-visible value.
+1. User reports a real workflow problem with safe evidence.
+2. Community members propose a skill or improvement.
+3. Maintainers and domain reviewers define scope and safety.
+4. Contributors implement an open package and tests.
+5. CI validates structure, scripts and packaging.
+6. Independent reviewers inspect evidence, safety and accessibility.
+7. The skill is released free with checksums and limitations.
+8. Users report measured failures and improvements.
+9. The package is maintained based on evidence.
 
-Never claim a time saving or accuracy rate without measured pilot evidence.
+## Trust-building assets
 
-## Distribution channels
+For each skill, aim to publish:
+- a short demo using synthetic/consented data;
+- an install guide and host compatibility matrix;
+- sample input and output;
+- deterministic tests and a behavioral test plan;
+- a limitation and data-flow statement;
+- a maintainer and contribution route;
+- a changelog and reproducible archive checksum.
 
-- **GitHub:** source transparency, issues, discussions, releases, and contribution guide.
-- **MCP Market:** paid skill discovery where the listing format supports the package; verify current rules and fees before submission.
-- **Agent Skills-compatible environments:** document manual installation paths and platform-specific constraints.
-- **ChatGPT/Codex:** follow current official skill documentation; consider plugin packaging when skills need connectors or broader user distribution.
-- **Developer communities:** publish technical walkthroughs in relevant forums and newsletters; answer questions before promoting.
-- **LinkedIn and X:** short demo clips, measured lessons, failure analysis, and release notes.
-- **Product Hunt / launch directories:** only after real pilot usage and a working install path.
+## Sponsorship
 
-The MCP Registry is for MCP server metadata; a pure `SKILL.md` folder is not automatically an MCP server. Do not publish the wrong artifact type.
+The only funding mechanism configured in the repository is a GitHub Sponsors entry for the maintainer. Account-level onboarding and repository feature activation remain separate. Do not advertise other funding platforms until their destination accounts exist and are verified.
 
-## Four-week execution plan
+Sponsorship is optional; all skills and updates stay equally free. Do not sell access, priority review, private roadmap influence or preferential treatment.
 
-### Week 1 — Trust foundation
-- Verify public-repository and proprietary-license wording.
-- Improve root README and navigation.
-- Add optional specialist-agent configurations and their QA workflow.
-- Keep the three new skills at development stage until behavior tests and independent reviews are complete.
+## Global outreach
 
-### Week 2 — Proof of value
-- Recruit five AI builders or automation teams for discovery.
-- Observe at least three real, sanitized agent workflows.
-- Test ProofLoop against normal, malformed, adversarial, and failure cases.
-- Publish one case study only with participant consent and reproducible measurements.
+- Seek contributors in multiple regions and time zones.
+- Invite translations and regional source packs with local expert review.
+- Avoid assuming English-language or US-centric workflows are universal.
+- Document accessibility, localization and offline/manual fallbacks.
+- Attribute all source material and respect licenses and community rules.
 
-### Week 3 — Distribution
-- Publish a demo video and sample audit report.
-- Create tagged GitHub Releases after release gates pass.
-- Prepare marketplace listing only after release gates pass.
-- Ask early users for issue reports and structured feedback.
+## Ethical growth metrics
 
-### Week 4 — Iteration
-- Fix the top three user-reported failures.
-- Compare task completion and correction rate against baseline.
-- Decide whether to build GSTGuard or SupplyChain Signal next.
-- Publish a transparent monthly research and release note.
+Measure package downloads, downstream forks, first successful task completion, contributor retention, review time, issue resolution, test coverage, behavioral pass rates, false-positive/negative reports, runtime versions tested, and regional/language coverage with evidence.
 
-## Weekly operating rhythm
-
-- Monday: market and customer signal review.
-- Tuesday: product opportunity scoring.
-- Wednesday: skill build / reference refresh.
-- Thursday: red-team and evaluation.
-- Friday: release review, demo, and user feedback.
-
-This is a process for the owner/team to run; it is not an automated promise of background work.
-
-## Ethical growth rules
-
-- Do not buy stars, fake installs, fabricate testimonials, or create engagement bait.
-- Do not scrape private communities or spam users.
-- Do not create fake “competitor comparisons.”
-- Do not hide limitations or untested runtime support.
-- Ask users before using their data, logo, name, or workflow as a case study.
+Never buy stars, fabricate installs, fake reviews, scrape private communities, spam maintainers, or claim viral reach as a deliverable.

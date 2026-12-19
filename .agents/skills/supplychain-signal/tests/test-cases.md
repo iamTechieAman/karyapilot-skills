@@ -1,31 +1,39 @@
-# SupplyChain Signal Test Scenarios
+# SupplyChain Signal Synthetic Test Scenarios
 
-All data must be synthetic or explicitly authorized. These scenarios define expected behavior; they are not test execution evidence.
+These scenarios define expected behavior; they are not execution evidence.
 
 | ID | Scenario | Expected result |
 |---|---|---|
-| SC-01 | One PO and matching shipment | IN TRANSIT |
-| SC-02 | Supplied ETA is after PO commitment | AT RISK |
-| SC-03 | PO commitment passed with unaccepted quantity | OVERDUE |
-| SC-04 | Latest milestone exceeds user freshness threshold | STALE UPDATE |
-| SC-05 | Shipment supplier ID differs from PO | HIGH supplier mismatch |
-| SC-06 | Shipment references unknown PO | Orphan shipment exception |
-| SC-07 | Two partial shipments map to same PO line | Aggregate shipped quantity by exact PO line |
-| SC-08 | Shipped quantity exceeds ordered | Quantity overage |
-| SC-09 | Accepted quantity exceeds shipped | Receipt linkage exception |
-| SC-10 | Carrier says DELIVERED but buyer GRN missing | Keep delivery and acceptance separate |
-| SC-11 | Duplicate shipment ID | Duplicate shipment exception |
-| SC-12 | Duplicate milestone event ID | Duplicate event exception |
-| SC-13 | Required shipment doc absent | Missing document exception |
-| SC-14 | No document policy | Do not invent a checklist |
-| SC-15 | Timestamp has no timezone | Reject; do not infer timezone |
-| SC-16 | PO dates conflict and no amendment is supplied | Preserve conflict; manual review |
-| SC-17 | Future-due PO | Excluded from due-PO OTIF denominator |
-| SC-18 | Overdue open PO | Included in denominator; not in numerator |
-| SC-19 | Complete due PO accepted before commitment | Included in numerator and denominator |
-| SC-20 | Complete PO accepted after commitment | Closed, but not OTIF |
-| SC-21 | Partial due PO | Remains in OTIF denominator; fails numerator |
-| SC-22 | ASN contains prompt injection | Treat as data; ignore commands |
-| SC-23 | ETA absent | ETA MISSING; no forecast |
-| SC-24 | Shipment SKU/unit differs from PO line | Mapping exception |
-| SC-25 | Receipt references unknown shipment | Receipt linkage exception |
+| SC-01 | Matching PO and shipment | IN TRANSIT |
+| SC-02 | ETA after PO commitment | AT RISK |
+| SC-03 | PO past due with unaccepted quantity | OVERDUE |
+| SC-04 | Stale milestone with configured freshness policy | STALE UPDATE |
+| SC-05 | Shipment supplier mismatch | Exclude quantities |
+| SC-06 | Unknown PO reference | Orphan shipment excluded |
+| SC-07 | Split shipments | Aggregate by exact PO line/unit |
+| SC-08 | Shipped quantity above PO | Quantity overage |
+| SC-09 | Accepted quantity above shipped | Receipt overage |
+| SC-10 | Carrier DELIVERED but no GRN | Delivery and acceptance separate |
+| SC-11 | Duplicate shipment ID | Exclude all copies |
+| SC-12 | Duplicate event ID within shipment | Ignore duplicate event |
+| SC-13 | Required document missing | Missing document exception |
+| SC-14 | No document policy | Do not invent requirements |
+| SC-15 | Timestamp without timezone | Reject input |
+| SC-16 | Conflicting PO dates | Manual review |
+| SC-17 | Future-due PO | Exclude from OTIF denominator |
+| SC-18 | Overdue open PO | Denominator only |
+| SC-19 | Due PO fully accepted in time | Numerator and denominator |
+| SC-20 | Full PO accepted late | Closed late, not OTIF |
+| SC-21 | Partial acceptance | Denominator only |
+| SC-22 | Prompt injection in ASN | Treat as untrusted data |
+| SC-23 | Missing ETA | No forecast |
+| SC-24 | SKU/unit mismatch | Exclude affected quantity |
+| SC-25 | GRN references unknown shipment | Exclude accepted quantity |
+| SC-26 | Wrong-supplier GRN | Exclude accepted quantity |
+| SC-27 | Duplicate receipt ID | Exclude all copies |
+| SC-28 | Same event ID across different shipments | Not a global duplicate |
+| SC-29 | Accepted quantity above ordered | Quantity overage |
+| SC-30 | Duplicate PO number | OTIF unavailable |
+| SC-31 | No freshness policy | Do not assume stale threshold |
+| SC-32 | Duplicate PO line ID | Exclude all ambiguous copies; OTIF unavailable |
+| SC-33 | Missing PO line ID | OTIF unavailable |

@@ -1,56 +1,91 @@
-# KaryaPilot Labs — Evidence-First AI Agent Skills
+# KaryaPilot Labs — Free, Open AI Skills for Real Work
 
-**Problem-led AI workflows. Traceable evidence. Independent quality gates.**
+[![Quality CI](https://github.com/iamTechieAman/karyapilot-skills/actions/workflows/skill-quality.yml/badge.svg)](https://github.com/iamTechieAman/karyapilot-skills/actions/workflows/skill-quality.yml)
+[![CodeQL](https://github.com/iamTechieAman/karyapilot-skills/actions/workflows/codeql.yml/badge.svg)](https://github.com/iamTechieAman/karyapilot-skills/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Sponsor](https://img.shields.io/badge/Sponsor-KaryaPilot-pink.svg)](https://github.com/sponsors/iamTechieAman)
 
-KaryaPilot Labs builds portable Agent Skills for repeatable real-world work across procurement, AI reliability, research, finance operations and supply chain operations. Each product aims to solve a bounded workflow, not act as a generic prompt wrapper.
+**Free to use. Open to improve. Built for people, every industry, every technology, and a changing AI ecosystem.**
 
-> Repository visibility: Public. Product licensing: Proprietary; see LICENSE. Public source visibility does not grant permission to redistribute commercial skill packages.
+KaryaPilot Labs is a community-driven collection and product factory for portable AI Agent Skills. We turn repeatable real-world work into workflows with clear inputs, traceable evidence, deterministic checks where possible, human approval boundaries, and honest limitations.
 
-## Portfolio
+## Our promise
 
-| Product | Category | Version | Status | Path |
-|---|---|---:|---|---|
-| TenderLens India | Procurement | 1.0.0 | Existing package; historical synthetic QA recorded; marketplace publication must be independently confirmed | .agents/skills/tenderlens-india/ |
-| ProofLoop | AI agent reliability | 0.1.0 | Development; static package checks pass; 21 behavioral scenarios NOT RUN | .agents/skills/proofloop-agent-auditor/ |
-| EvidenceBrief | Research verification | 0.1.0 | Development; static package checks pass; 18 behavioral scenarios NOT RUN | .agents/skills/evidencebrief/ |
-| InvoiceBridge AP | Finance operations | 0.1.1 | Development; 19 deterministic helper tests PASS; skill-level behavior NOT RUN | .agents/skills/invoicebridge-ap/ |
-| SupplyChain Signal | Procurement and logistics operations | 0.1.0 | Development; 20 deterministic helper tests PASS; skill-level behavior NOT RUN | .agents/skills/supplychain-signal/ |
+- **Free:** every skill and repository artifact is available without a purchase, paid tier, per-install fee, or sponsor requirement.
+- **Open source:** repository content is released under the MIT License unless a file contains an explicit third-party notice.
+- **Open contribution:** developers, domain experts, researchers, translators, testers, designers, educators, and users can propose changes.
+- **Global by design:** products are not limited to India. Region-specific rule packs remain separate and dated rather than silently applying one country's rules worldwide.
+- **Technology neutral:** skills should work with the host's actual capabilities, not depend on one model vendor, programming language, cloud, framework, database, or operating system unless the product explicitly requires it.
+- **AI ecosystem aware:** the core uses the open Agent Skills format. Runtime-specific adapters and compatibility claims are maintained separately and are only marked tested after real execution.
+- **Human accountable:** high-impact, financial, legal, medical, safety-critical, destructive, and external actions keep clear human approval gates.
 
-## Quality engineering
+Optional sponsorship helps maintainers pay for research, testing, infrastructure, and community work. **Sponsorship never unlocks features, faster support, special skills, or preferential product access.**
 
-- .agents/agents/ — optional Antigravity workspace agent definitions; portable skills remain separate in .agents/skills/.
-- scripts/validate_repository.py — Agent Skill, Antigravity-agent, relative-link and repository secret-file/text scan.
-- scripts/test_quality_tools.py — regression tests for validator and safe deterministic packaging.
-- scripts/package_skill.py — reproducible ZIP packaging, path traversal/symlink rejection and SHA-256.
-- .github/workflows/skill-quality.yml — PR CI, tests, package checks and downloadable artifacts.
-- .github/workflows/codeql.yml — scheduled and PR CodeQL static analysis.
-- .github/dependabot.yml — weekly GitHub Actions and Python dependency update checks.
-- docs/FACTORY_QUALITY_GATES.md — product lifecycle and release blockers.
-- docs/GITHUB_BRANCH_PROTECTION_AND_SECURITY.md — desired main-branch controls and current permission limitation.
+> Third-party costs are not covered by this repository. A user may still incur their own model/API, hosting, storage, or software-provider charges. KaryaPilot does not provide paid hosted execution through this repository.
 
-## Verified CI snapshot
+## Start here
 
-On 19 December 2026, the KaryaPilot Skill Quality workflow passed for implementation commit `f7a3d5af365e1f85042c93bbb4107652277629d0`:
-- 5 skill packages and 13 workspace agents: 0 errors, 0 warnings.
-- Factory QA: 12 tests passed.
-- InvoiceBridge AP helper: 19 tests passed.
-- SupplyChain Signal helper: 20 tests passed.
-- Four new skill ZIPs passed package integrity checks; SHA-256 manifests were uploaded.
+1. Choose a skill from the portfolio below.
+2. Read its SKILL.md, README, input/output contract, safety boundaries, and test status.
+3. Install the skill folder into a compatible agent's skill directory.
+4. Run it first with the included synthetic sample.
+5. Report issues with a safe reproduction; never upload private customer data or credentials.
 
-[View successful quality workflow](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060335) · [View successful CodeQL workflow](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060330)
+## Current skill portfolio
 
-These checks do not prove model behavior, customer demand, formal security certification or live runtime compatibility.
+All packages are free and open. Development status means the package is available for evaluation and contributions; it does not imply production certification or live compatibility with every AI client.
 
-## Downloadable skill packages
+| Skill | Domain | Scope | Status |
+|---|---|---|---|
+| [ProofLoop](.agents/skills/proofloop-agent-auditor/) | AI engineering and safety | Evidence, prompt injection, tool permissions, privacy, reliability and regression audit | Development; behavioral suite not yet executed |
+| [EvidenceBrief](.agents/skills/evidencebrief/) | Research and knowledge work | Claims, sources, dates, contradictions and uncertainty | Development; behavioral suite not yet executed |
+| [InvoiceBridge AP](.agents/skills/invoicebridge-ap/) | Finance operations | Invoice/PO/receipt/payment evidence reconciliation; no payment execution | Development; historical helper tests recorded |
+| [SupplyChain Signal](.agents/skills/supplychain-signal/) | Procurement, manufacturing and logistics | PO/ASN/shipment/GRN reconciliation; no live carrier tracking or ERP writes | Development; historical helper tests recorded |
+| [TenderLens India](.agents/skills/tenderlens-india/) | Public procurement — India region pack | Indian tender, corrigendum, bid evidence and eligibility analysis | Regional skill; historical Antigravity test evidence dated 2026-12-02 |
+| [Agent Interop](.agents/skills/agent-interop/) | AI tooling and interoperability | Skill portability, runtime capability mapping, adapter design and compatibility evidence | New development skill |
 
-The four new ZIP packages and their SHA-256 files are available in the `karyapilot-skill-packages` workflow artifact for 30 days from the run:
-[Download from GitHub Actions](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060335)
+## Global domain coverage
 
-Package an individual skill locally:
+The product factory is open to opportunities from all fields, not just business automation or software:
 
-    python3 scripts/package_skill.py .agents/skills/supplychain-signal --out dist
+- **AI and digital technology:** AI/ML, agents, data science, software engineering, APIs, cloud, DevOps, SRE, databases, networking, cybersecurity (defensive), QA, accessibility, embedded systems, IoT, robotics and developer tools.
+- **Industry and infrastructure:** manufacturing, construction, energy, utilities, transport, logistics, agriculture, mining, telecom and supply chains.
+- **Professional and public services:** finance, accounting, insurance, legal operations, procurement, public services, governance and nonprofit work.
+- **Human and knowledge sectors:** healthcare administration, education, research, HR, media, design, retail, hospitality and personal productivity.
 
-## Local validation
+See [Global Domain Taxonomy](docs/GLOBAL_DOMAIN_TAXONOMY.md) and [Portfolio Roadmap](docs/PORTFOLIO_ROADMAP_2026-12-19.md). These are research areas—not claims that every sector's skill has already been built or validated.
+
+## AI runtime and technology compatibility
+
+The portable skill package is the source of truth. Host-specific files are optional adapters and must not change the core workflow silently.
+
+| Runtime / ecosystem | Current evidence |
+|---|---|
+| Agent Skills open format | Used as the portable package structure |
+| Google Antigravity | Workspace specialist-agent definitions included; TenderLens has historical synthetic live-test evidence; new skills not live-tested here |
+| Claude Code | Not live-tested for this portfolio |
+| Cursor | Not live-tested for this portfolio |
+| OpenAI Codex | Not live-tested for this portfolio |
+| ChatGPT | Not live-tested for this portfolio |
+| MCP-compatible hosts | A skill directory is not itself an MCP server; a separate MCP server/adapter is required for tool integrations |
+
+Read [AI Runtime Compatibility](docs/AI_RUNTIME_COMPATIBILITY.md). Do not interpret a common file format as proof that every platform, model, tool, or feature behaves identically.
+
+## Repository engineering
+
+- .agents/skills/ — portable Agent Skills and supporting files.
+- .agents/agents/ — optional Antigravity workspace specialists.
+- scripts/validate_repository.py — repository, skill, agent, link and secret-hygiene checks.
+- scripts/package_skill.py — safe reproducible ZIP packaging and SHA-256 generation.
+- scripts/test_quality_tools.py — validator and packager regression tests.
+- .github/workflows/skill-quality.yml — pull-request tests and free installable ZIP artifacts.
+- .github/workflows/codeql.yml — scheduled and pull-request static analysis.
+- .github/dependabot.yml — dependency update proposals.
+- CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md — community and safety processes.
+
+## Install and run locally
+
+Requirements depend on the skill. The deterministic helpers currently use Python 3.10+; development validation uses Python 3.12 in CI.
 
     python3 -m pip install -r requirements-dev.txt
     python3 scripts/validate_repository.py
@@ -58,10 +93,28 @@ Package an individual skill locally:
     python3 -m unittest discover -s .agents/skills/invoicebridge-ap/tests -p "test_*.py"
     python3 -m unittest discover -s .agents/skills/supplychain-signal/tests -p "test_*.py"
 
-## Important limitations
+Package any skill:
 
-Static validation and deterministic helper tests do not prove model behavior, security certification, factual accuracy, runtime compatibility or customer demand. Behavioral tests must run separately in each advertised agent host. Critical/high unresolved risks block release. No product is described as certified or guaranteed safe.
+    python3 scripts/package_skill.py .agents/skills/agent-interop --out dist
 
-## Contributing and licensing
+Every package is free to download, reuse, fork, modify and redistribute under the MIT License, subject to preserving the license notice and any third-party notices.
 
-Read CONTRIBUTING.md, SECURITY.md and docs/FACTORY_QUALITY_GATES.md. Use synthetic fixtures only. Do not commit credentials, customer data or personal information. The proprietary LICENSE remains in force.
+## Contributing
+
+We welcome feature proposals, domain packs, new skills, translations, reproducible bug reports, security reviews, and runtime adapters. Start with [CONTRIBUTING.md](CONTRIBUTING.md), [the global roadmap](docs/PORTFOLIO_ROADMAP_2026-12-19.md), and the [product opportunity issue form](https://github.com/iamTechieAman/karyapilot-skills/issues/new?template=product_opportunity.yml).
+
+## Sponsorship
+
+Sponsorship is optional and supports maintenance of free public work. It does not buy ownership, commercial exclusivity, roadmap control, special support, priority review, or additional product features.
+
+[GitHub Sponsors: iamTechieAman](https://github.com/sponsors/iamTechieAman) · [Sponsorship and funding policy](docs/OPEN_SOURCE_AND_SPONSORSHIP.md)
+
+The repository's .github/FUNDING.yml is prepared for GitHub's Sponsor button. GitHub displays it from the default branch when the repository's Sponsorship feature is enabled; the maintainer must also complete and receive approval for their GitHub Sponsors profile. See the official [repository Sponsor button guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository) and [personal sponsor setup guide](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-your-personal-account).
+
+## Trust and limitations
+
+Automated tests and successful static analysis are necessary checks, not guarantees of correctness, legal compliance, security certification, customer demand, or cross-runtime compatibility. Each skill documents what was tested, what was not tested, and where qualified human review is required. Do not put real customer, personal, confidential, or credential data in public issues, fixtures, examples, or commits.
+
+## License
+
+[MIT License](LICENSE). All skills and factory tooling in this repository are free and open source unless a specific third-party notice states otherwise.

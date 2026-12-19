@@ -18,6 +18,7 @@ class SupplyChainSignalTests(unittest.TestCase):
         data["receipts"] = [{
             "receipt_id": "GRN-SYN-01",
             "po_number": "PO-SYN-1001",
+            "supplier_id": "SUP-SYN-01",
             "shipment_id": "SHP-SYN-01",
             "accepted_at": accepted_at,
             "lines": [
@@ -80,7 +81,7 @@ class SupplyChainSignalTests(unittest.TestCase):
         data["as_of"] = "2026-12-21T12:00:00+05:30"
         data["receipts"] = [{
             "receipt_id": "GRN-SYN-01", "po_number": "PO-SYN-1001",
-            "shipment_id": "SHP-SYN-01", "accepted_at": "2026-12-20T12:00:00+05:30",
+            "supplier_id": "SUP-SYN-01", "shipment_id": "SHP-SYN-01", "accepted_at": "2026-12-20T12:00:00+05:30",
             "lines": [{"po_line_id": "10", "accepted_quantity": 12, "unit": "EA"}]
         }]
         result = signal.analyze(data)
@@ -142,7 +143,7 @@ class SupplyChainSignalTests(unittest.TestCase):
         })
         data["receipts"] = [{
             "receipt_id": "GRN-SYN-PARTIAL", "po_number": "PO-SYN-1001",
-            "shipment_id": "SHP-SYN-01", "accepted_at": "2026-12-20T10:00:00+05:30",
+            "supplier_id": "SUP-SYN-01", "shipment_id": "SHP-SYN-01", "accepted_at": "2026-12-20T10:00:00+05:30",
             "lines": [{"po_line_id": "10", "accepted_quantity": 10, "unit": "EA"}]
         }]
         result = signal.analyze(data)
@@ -174,7 +175,7 @@ class SupplyChainSignalTests(unittest.TestCase):
         data = self.data()
         data["receipts"] = [{
             "receipt_id": "GRN-SYN-02", "po_number": "PO-SYN-1001",
-            "shipment_id": "SHP-UNKNOWN", "accepted_at": "2026-12-20T12:00:00+05:30",
+            "supplier_id": "SUP-SYN-01", "shipment_id": "SHP-UNKNOWN", "accepted_at": "2026-12-20T12:00:00+05:30",
             "lines": [{"po_line_id": "10", "accepted_quantity": 10, "unit": "EA"}]
         }]
         result = signal.analyze(data)
@@ -189,6 +190,67 @@ class SupplyChainSignalTests(unittest.TestCase):
         result = signal.analyze(data)
         self.assertIsNone(result["shipments"][0]["actual_delivery_at"])
         self.assertTrue(any(row["category"] == "future_event" for row in result["exceptions"]))
+
+
+    def test_wrong_shipment_grn_is_excluded_from_accepted_quantity(self):
+        data = self.data()
+        data["as_of"] = "2026-12-21T12:00:00+05:30"
+        data["receipts"] = [{
+            "receipt_id": "GRN-WRONG", "po_number": "PO-SYN-1001",
+            "supplier_id": "SUP-SYN-01", "shipment_id": "SHP-WRONG",
+            "accepted_at": "2026-12-20T12:00:00+05:30",
+            "lines": [{"po_line_id": "10", "accepted_quantity": 10, "unit": "EA"}]
+        }]
+        result = signal.analyze(data)
+        self.assertEqual(result["purchase_orders"][0]["lines"][0]["accepted_quantity"], "0")
+
+    def test_wrong_supplier_grn_is_excluded(self):
+        data = self.data()
+        data["receipts"] = [{
+            "receipt_id": "GRN-WRONG", "po_number": "PO-SYN-1001",
+            "supplier_id": "SUP-OTHER", "shipment_id": "SHP-SYN-01",
+            "accepted_at": "2026-12-20T12:00:00+05:30",
+            "lines": [{"po_line_id": "10", "accepted_quantity": 10, "unit": "EA"}]
+        }]
+        result = signal.analyze(data)
+        self.assertEqual(result["purchase_orders"][0]["lines"][0]["accepted_quantity"], "0")
+
+    def test_duplicate_receipt_id_excludes_all_copies(self):
+        data = self.complete_receipt(self.data())
+        data["receipts"].append(copy.deepcopy(data["receipts"][0]))
+        result = signal.analyze(data)
+        self.assertEqual(result["purchase_orders"][0]["lines"][0]["accepted_quantity"], "0")
+        self.assertTrue(any(x["category"] == "duplicate_receipt" for x in result["exceptions"]))
+
+    def test_duplicate_po_makes_otif_unavailable(self):
+        data = self.data()
+        data["purchase_orders"].append(copy.deepcopy(data["purchase_orders"][0]))
+        result = signal.analyze(data)
+        self.assertIsNone(result["summary"]["otif_percent_of_due_orders"])
+        self.assertEqual(result["summary"]["otif_calculation_status"], "INCOMPLETE INPUT")
+
+    def test_same_event_id_in_different_shipments_not_global_duplicate(self):
+        data = self.data()
+        second = copy.deepcopy(data["shipments"][0])
+        second["shipment_id"] = "SHP-SYN-02"
+        data["shipments"].append(second)
+        result = signal.analyze(data)
+        self.assertFalse(any(x["category"] == "duplicate_event" for x in result["exceptions"]))
+
+
+    def test_duplicate_po_line_ids_make_otif_unavailable(self):
+        data = self.data()
+        data["purchase_orders"][0]["lines"].append(copy.deepcopy(data["purchase_orders"][0]["lines"][0]))
+        result = signal.analyze(data)
+        self.assertIsNone(result["summary"]["otif_percent_of_due_orders"])
+        self.assertEqual(result["summary"]["otif_calculation_status"], "INCOMPLETE INPUT")
+
+    def test_missing_po_line_id_makes_otif_unavailable(self):
+        data = self.data()
+        data["purchase_orders"][0]["lines"][0].pop("po_line_id")
+        result = signal.analyze(data)
+        self.assertIsNone(result["summary"]["otif_percent_of_due_orders"])
+        self.assertEqual(result["summary"]["otif_calculation_status"], "INCOMPLETE INPUT")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

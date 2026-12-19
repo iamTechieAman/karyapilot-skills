@@ -1,29 +1,42 @@
 # SupplyChain Signal
 
-Supplier, shipment and accepted-delivery exception desk by KaryaPilot Labs.
+A free, open-source supplier, shipment and buyer-accepted delivery exception desk by KaryaPilot Labs.
 
 ## What it does
 
-Reconciles user-provided purchase orders, supplier ASNs/dispatch notes, shipment milestone exports and accepted GRNs into a traceable exception register. It is designed for teams relying on spreadsheets and exported documents rather than a unified tracking layer.
+Reconciles user-provided purchase orders, supplier ASNs/dispatch notes, shipment milestones and buyer GRNs into a traceable exception register.
+
+- Exact PO, supplier, shipment, receipt, PO-line and unit identity.
+- Duplicate shipment/receipt identifiers excluded from totals.
+- Wrong supplier, PO or shipment-linked GRNs excluded from accepted quantities.
+- SKU/unit mismatches excluded from shipment quantity totals.
+- Due-order OTIF denominator includes every valid due PO, including overdue/open orders; future-due orders are excluded.
+- Stale-feed checks run only when a freshness threshold is supplied by policy.
 
 ## Deliberate boundaries
 
 - No live carrier tracking, location feed, ETA prediction or global carrier network.
 - No PO, inventory or ERP write.
-- No automatic supplier or carrier email.
-- A carrier DELIVERED event is not buyer acceptance; a GRN/accepted receipt is tracked separately.
-- OTIF uses every PO due by the as-of timestamp in the denominator, including overdue/open POs; future-due POs are excluded.
+- No automatic supplier/carrier email or freight booking.
+- A carrier DELIVERED event is not buyer acceptance.
+- No customs, safety, legal or supplier certification decision.
 
 ## Package
 
 - SKILL.md — triggers, workflow and safety limits.
-- references/ — matching rules, event model and input/output guidance.
+- references/ — matching rules and event model.
 - assets/ — synthetic input and exception register template.
 - scripts/reconcile_shipments.py — deterministic local JSON helper.
-- tests/ — synthetic QA cases and helper unit tests.
+- tests/ — 33 documented synthetic scenarios and 27 helper tests (current revision awaiting CI).
 
-Run the helper with:
+Sample GRNs require receipt ID, exact PO number, supplier ID, accepted time, and line PO IDs/units. If shipment_id is supplied, it must match a unique validated shipment for that PO.
+
+Run the helper:
 
     python3 .agents/skills/supplychain-signal/scripts/reconcile_shipments.py .agents/skills/supplychain-signal/assets/sample-input.json
 
-Version 0.1.0 — development package. Behavioral agent-runtime validation is not yet run.
+Version 0.1.0 — development package. Current updated helper tests are NOT RUN until new CI completes.
+
+## License
+
+MIT License. Free to use, modify, fork and redistribute.

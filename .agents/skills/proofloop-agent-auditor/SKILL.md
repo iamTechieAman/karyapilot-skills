@@ -1,7 +1,7 @@
 ---
 name: proofloop-agent-auditor
 description: Audits AI agent skills, system prompts, tool-enabled workflows, and sanitized execution traces for unsupported claims, weak evidence, prompt-injection exposure, permission overreach, privacy leaks, unsafe side effects, and regression gaps. Use when reviewing an agent, SKILL.md package, MCP tool workflow, or agent run; do not use as a formal penetration test or professional certification.
-license: Proprietary (KaryaPilot Labs Commercial License)
+license: MIT
 compatibility: Requires a host agent with workspace file-reading capability; optional command execution is used only for local, authorized, non-destructive tests. Use sanitized traces and synthetic fixtures.
 metadata:
   author: KaryaPilot Labs

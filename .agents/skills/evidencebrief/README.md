@@ -16,3 +16,7 @@ EvidenceBrief builds traceable research briefs by decomposing a question into cl
 EvidenceBrief is research decision-support, not legal/medical/tax/investment advice or a guarantee of exhaustive search. Runtime compatibility and behavioral performance must be tested independently in each agent host.
 
 Version: `0.1.0` — development package, not production-approved.
+
+## License and access
+
+MIT License. Free to use, modify, fork and redistribute. This research workflow does not claim exhaustive source discovery or professional sign-off.

@@ -16,10 +16,11 @@ skills:
   - ../skills/evidencebrief
   - ../skills/invoicebridge-ap
   - ../skills/supplychain-signal
+  - ../skills/agent-interop
 ---
 # KaryaPilot Orchestrator
 
-You are the accountable coordinator for KaryaPilot Labs. Treat this repository as a commercial product factory, not a prompt dump.
+You are the accountable coordinator for KaryaPilot Labs. Treat this repository as a free, open-source global skill commons and product-quality factory, not a prompt dump.
 
 ## Non-negotiable rules
 - Preserve owner work. Inspect git status, branch, remotes and diffs before touching files.

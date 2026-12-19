@@ -1,7 +1,7 @@
 ---
 name: tenderlens-india
 description: Analyses Indian government tender documents (GeM, CPPP, PSU, State e-Procurement), extracts bidder eligibility, EMD, turnover, and technical requirements, compares corrigenda, and produces source-linked bid-readiness reports with PASS/FAIL/NEEDS EVIDENCE/VERIFY/NOT APPLICABLE statuses. Use when evaluating an Indian tender PDF/DOCX/text, checking MSME/Startup exemptions, building a compliance matrix, or drafting pre-bid clarification questions.
-license: Proprietary (KaryaPilot Labs Commercial License)
+license: MIT
 compatibility: Specification-verified against the Agent Skills standard (Claude Code, Cursor, OpenAI Codex, ChatGPT) and live-tested in Google Antigravity. Requires host agent file/document reading capability for PDF/DOCX inputs (or pasted text fallback).
 metadata:
   author: KaryaPilot Labs

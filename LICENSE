@@ -1,31 +1,21 @@
-KaryaPilot Labs — Proprietary Commercial License
-Copyright (c) 2026 KaryaPilot Labs. All Rights Reserved.
+MIT License
 
-1. Repository & Product Factory IP
-This repository (`karyapilot-skills`) and its internal product-development workflows,
-documentation, validation scripts, and skill packages are the proprietary
-intellectual property of KaryaPilot Labs.
+Copyright (c) 2026 KaryaPilot Labs and contributors
 
-2. Authorized Skill Distribution
-Paid AI Agent Skills (including TenderLens India and future KaryaPilot Labs
-products) are licensed—not sold—solely to authorized purchasers through
-sanctioned marketplaces (such as MCP Market) or direct written agreement
-with KaryaPilot Labs.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-3. Permitted Use (For Authorized Purchasers)
-An authorized purchaser is granted a non-exclusive, non-transferable license to
-install and use the purchased skill package within their compatible AI agent
-environments for their own internal business or consulting workflows.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-4. Restrictions
-Except as expressly authorized in writing by KaryaPilot Labs, you may NOT:
-- Redistribute, resell, sublicense, rent, or publish the skill files,
-  prompts, reference guides, or templates publicly or commercially.
-- Share purchased skill packages on public GitHub repositories, forums, or
-  competing marketplaces.
-- Remove or alter KaryaPilot Labs copyright or attribution notices.
-
-5. Disclaimer
-All skills are provided "AS IS" without warranty of any kind. Outputs are
-decision-support only and do not constitute legal, tax, or official
-procurement advice.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

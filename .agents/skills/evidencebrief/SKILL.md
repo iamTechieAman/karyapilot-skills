@@ -1,7 +1,7 @@
 ---
 name: evidencebrief
 description: Builds evidence-led research briefs from user questions, documents, web sources, datasets, and draft reports. Tracks claims, primary sources, dates, jurisdiction, contradictions, uncertainty, and unsupported conclusions. Use for due diligence, policy and market research, technical research, report verification, or citation audits; not for regulated professional sign-off.
-license: Proprietary (KaryaPilot Labs Commercial License)
+license: MIT
 compatibility: Requires an agent with file reading and, for live research, web-search capability. Network access is optional; use supplied material only when unavailable.
 metadata:
   author: KaryaPilot Labs

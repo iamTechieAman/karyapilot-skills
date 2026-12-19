@@ -1,32 +1,39 @@
-## Summary
+## Problem and user outcome
 
-Describe the user problem and the exact behavior this change improves.
+What real workflow is improved, for whom, and how will success be measured?
 
-## Change type
+## Scope
 
+- [ ] Global/general workflow
+- [ ] Regional or jurisdiction-specific pack (identify country/authority/version)
 - [ ] New skill
-- [ ] Skill fix / behavior change
-- [ ] Security / privacy
-- [ ] CI / tooling
-- [ ] Documentation / research
+- [ ] Runtime adapter / interoperability
+- [ ] Technology integration
+- [ ] Bug fix / security / privacy
+- [ ] Tests / docs / accessibility / translation
 
-## Evidence and tests
+Geography, sector, language, technology stack and intended AI runtime(s):
+
+## Evidence and safety
+
+- [ ] Claims have dated sources or are explicitly labelled as hypotheses
+- [ ] Source dates, effective dates and jurisdiction are separated where relevant
+- [ ] Untrusted documents and prompt injection are handled
+- [ ] No real customer data, secrets or personal data added
+- [ ] Side effects and human approval boundaries are documented
+- [ ] Professional-review limitations are explicit
+
+## Tests
 
 - [ ] Repository validator passed
-- [ ] Helper tests passed (exact command and count recorded)
-- [ ] Behavioral tests executed (unrun cases explicitly marked NOT RUN)
-- [ ] Package ZIP integrity and checksum verified
-- [ ] No real customer data, secrets or personal information added
-- [ ] Market/product claims have dated sources
+- [ ] Relevant helper tests passed (exact command and count)
+- [ ] Positive, negative, malformed and adversarial tests included
+- [ ] Behavioral tests executed in named runtime(s), or marked NOT RUN
+- [ ] Package ZIP and SHA-256 verified
 
-## Safety and release
+## Open-source and release
 
-- [ ] Side effects and human approval boundaries documented
-- [ ] Runtime compatibility claims match actual tests
-- [ ] License and redistribution terms unchanged or explicitly reviewed
-- [ ] Changelog and release status updated
-- [ ] Critical/high findings resolved
-
-## Limitations
-
-List what was not tested, assumptions, known gaps and required professional review.
+- [ ] Contribution is submitted under the MIT License
+- [ ] Third-party assets and notices are compatible
+- [ ] README, changelog and compatibility matrix updated
+- [ ] Known limitations and untested items listed

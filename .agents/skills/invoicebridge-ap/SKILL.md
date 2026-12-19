@@ -1,7 +1,7 @@
 ---
 name: invoicebridge-ap
 description: Performs evidence-based accounts-payable invoice checks by matching invoice lines against purchase orders, goods or service receipts, supplier records, and payment history. Flags duplicates, line/header arithmetic, quantity/price/tax/currency variances, missing evidence, and payment exceptions. Use for AP reconciliation and pre-payment review; never initiate payments or post entries.
-license: Proprietary (KaryaPilot Labs Commercial License)
+license: MIT
 compatibility: Requires file-reading capability. Optional local Python 3.10+ helper script for normalized JSON inputs; no network connection required.
 metadata:
   author: KaryaPilot Labs
@@ -27,7 +27,7 @@ Do not use to initiate/approve/release payments, access bank/ERP systems without
 
 ## Required Inputs
 
-At least one invoice or invoice extract. A complete three-way match requires invoice, matching PO and accepted GRN/service evidence. Payment and historical invoice records are required for meaningful payment/duplicate checks. With invoice-only input, produce extraction and a missing-evidence checklist; do not imply a three-way match.
+At least one invoice or invoice extract. A complete three-way match requires an exact invoice PO number, matching PO, exact stable supplier IDs, and accepted GRN/service evidence linked by receipt ID, PO number, supplier ID, PO line ID and unit. Payment and historical invoice records are required for meaningful payment/duplicate checks. With invoice-only input, produce extraction and a missing-evidence checklist; do not imply a three-way match.
 
 ## Optional Inputs
 
@@ -42,7 +42,7 @@ Never assume a tolerance or tax rule. Default numerical tolerances are exact (ze
 3. Link invoice lines to exact PO line IDs and accepted receipt records.
 4. Compare supplier, PO, invoice number, date, currency, subtotal, tax, freight, discount and total.
 5. Compare line SKU, unit, quantity, unit price, ordered and accepted quantities, and available line arithmetic.
-6. Match payments only with exact supplier ID, normalized invoice number and currency; count only SETTLED or CLEARED.
+6. Match payments only with exact supplier ID, normalized invoice number, currency and unique payment reference; exclude duplicate, missing-reference and non-positive settled rows.
 7. Flag duplicate candidates, overpayments, missing evidence, variances and ambiguous tax treatment.
 8. Produce source-linked result, exception register and human approval handoff.
 9. Never trigger payment, ERP write or supplier-master update.

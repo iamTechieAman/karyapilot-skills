@@ -1,20 +1,39 @@
-# MCP Market Submission & GitHub Sync Guide — TenderLens India (`v1.0.0`)
+# Free Community Distribution Guide — TenderLens India
 
-Follow these exact steps when ready to publish after owner review:
+This replaces the historical commercial MCP Market submission guide. KaryaPilot skills are free and open source under MIT; no paid-per-install listing is authorized.
 
-## Step 1: Push to Private GitHub Repository
-1. Ensure all changes in `karyapilot-skills` are committed locally on `main`.
-2. Create a **PRIVATE** GitHub repository named `karyapilot-skills` (default branch: `main`).
-3. Push `main` to the private remote (do **not** make the repository public).
+## 1. Canonical source
 
-## Step 2: Add Skill to MCP Market (`https://mcpmarket.com/sell`)
-1. Sign in to your **MCP Market Seller Workspace** (`https://app.mcpmarket.com/`).
-2. Choose **Add / Sell Skill**:
-   - **Option A (Private GitHub Sync — Check Availability):** During GitHub authorization, verify whether your MCP Market Seller account supports syncing from a **private** repository (`.agents/skills/tenderlens-india/SKILL.md`).
-   - **Option B (Authorized Archive / Bundle Upload — Recommended if Private Sync Unavailable):** Upload `releases/tenderlens-india/tenderlens-india-v1.0.0.zip` (or ensure all `references/` and `assets/` files are included alongside `SKILL.md` so buyers receive the complete package without exposing your private factory repo).
-3. Paste the listing copy from `releases/tenderlens-india/v1.0.0/marketplace-listing.md`:
-   - Name: `TenderLens India`
-   - Tagline, Short Description, Full Description, Category, and Tags.
-4. Set pricing to **\$19 USD** (introductory launch) / **\$29 USD** (standard) — **do not publish without explicit separate owner authorization for external publication**.
-5. Upload preview cards created from the Listing Preview Image Brief.
-6. Click **Publish** to transition status from `READY TO PUBLISH` → `PUBLISHED`.
+- Repository: https://github.com/iamTechieAman/karyapilot-skills
+- Skill path: \`.agents/skills/tenderlens-india/\`
+- License: MIT
+- Regional scope: India public procurement
+- Current release status: development/community package; historical v1.0.0 test evidence is dated 2 December 2026.
+
+## 2. Distribution options
+
+1. Link to the GitHub skill folder and installation instructions.
+2. Attach a ZIP built by \`scripts/package_skill.py\` to a GitHub Release or CI artifact.
+3. Submit a free community listing only where the destination supports free/open-source distribution and allows MIT licensing.
+4. Do not enter a paid price, paid-only tier or sponsor gate.
+5. Verify the destination's current terms before submitting. No marketplace submission or publication is recorded by this guide.
+
+## 3. Listing material
+
+Use \`marketplace-listing.md\` as draft free listing copy. Include:
+- India-only geographic scope.
+- Source-linked tender/corrigendum workflow.
+- File-reading prerequisites and host capability dependencies.
+- Human review and no-portal-login limitations.
+- MIT License and zero KaryaPilot access fee.
+
+## 4. Before publication
+
+- Run current repository CI and package integrity checks.
+- Confirm that the ZIP includes the current MIT LICENSE and no superseded commercial notices.
+- Test the exact target AI runtime and version using synthetic fixtures.
+- Update compatibility claims with real evidence.
+- Obtain maintainer authorization for external publication.
+- Ensure any external directory listing remains free.
+
+This document is a preparation guide, not evidence of marketplace submission or publication.

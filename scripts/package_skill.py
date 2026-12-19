@@ -12,15 +12,28 @@ FIXED_ZIP_TIME=(1980,1,1,0,0,0)
 
 def package(skill_dir: Path,out_dir: Path)->tuple[Path,str]:
     skill_dir=skill_dir.resolve()
-    if not (skill_dir/"SKILL.md").is_file():
-        raise SystemExit(f"Missing SKILL.md: {skill_dir/'SKILL.md'}")
+    if not skill_dir.is_dir() or not (skill_dir/"SKILL.md").is_file():
+        raise SystemExit("Skill directory must contain SKILL.md")
+    out_dir=out_dir.resolve()
+    try:
+        out_dir.relative_to(skill_dir)
+    except ValueError:
+        pass
+    else:
+        raise SystemExit("Output directory must be outside the skill source directory")
     out_dir.mkdir(parents=True,exist_ok=True)
     zip_path=out_dir/f"{skill_dir.name}.zip"
     with zipfile.ZipFile(zip_path,"w") as archive:
         for path in sorted(skill_dir.rglob("*")):
-            if any(part in EXCLUDE for part in path.parts): continue
-            if path.is_symlink(): raise SystemExit(f"Refusing symlink: {path}")
-            if not path.is_file(): continue
+            relative_to_skill=path.relative_to(skill_dir)
+            if path.is_symlink():
+                raise SystemExit("Refusing symlink inside skill package")
+            if any(part in EXCLUDE for part in relative_to_skill.parts):
+                continue
+            if path.is_dir():
+                continue
+            if not path.is_file():
+                raise SystemExit("Refusing non-regular file in skill package")
             relative=path.relative_to(skill_dir.parent).as_posix()
             pure=PurePosixPath(relative)
             if pure.is_absolute() or ".." in pure.parts or "\\" in relative:

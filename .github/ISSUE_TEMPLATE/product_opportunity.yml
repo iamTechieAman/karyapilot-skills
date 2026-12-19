@@ -1,32 +1,45 @@
-name: Product opportunity
-description: Propose a real workflow problem or improvement with evidence.
+name: Global product opportunity
+description: Propose a real workflow problem in any country, industry, language or technology.
 title: "[Opportunity]: "
 labels: ["enhancement", "discovery"]
 body:
   - type: textarea
-    id: user
+    id: problem
     attributes:
-      label: User and buyer
-      description: Who experiences the problem and who owns the budget?
+      label: User, beneficiary and problem
+      description: Who experiences the problem? What job are they trying to complete?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Geography, industry and technology
+      description: Country/region, sector, language, technology stack and runtime if relevant. Say global only when evidence supports it.
     validations:
       required: true
   - type: textarea
     id: workflow
     attributes:
       label: Current workflow and failure
-      description: Include frequency, current workaround and cost of failure where known.
+      description: Frequency, current workaround, pain, and consequence. Separate observations from assumptions.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Evidence and sources
-      description: Include dated source links or anonymized workflow observations. Separate facts from assumptions.
+      description: Dated public sources or anonymized workflow observations. Do not include confidential information.
     validations:
       required: true
+  - type: textarea
+    id: ai_runtime
+    attributes:
+      label: AI/runtime and tool requirements
+      description: Which AI clients, models, tools, file formats, APIs or offline capabilities matter? Avoid assuming universal support.
   - type: textarea
     id: boundaries
     attributes:
       label: Data, safety and human approval boundaries
+      description: Sensitive data, side effects, regulated decisions, failure behavior and required human checks.
     validations:
       required: true

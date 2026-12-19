@@ -15,7 +15,8 @@ SEVERITY = {
     "line_mapping": "MEDIUM", "price_variance": "MEDIUM",
     "amount_arithmetic": "MEDIUM", "tax_review": "MEDIUM",
     "duplicate_suspected": "MEDIUM", "payment_identity_missing": "MEDIUM",
-    "payment_supplier_mismatch": "MEDIUM",
+    "payment_supplier_mismatch": "MEDIUM", "po_mismatch": "HIGH",
+    "duplicate_receipt": "HIGH", "duplicate_payment_reference": "HIGH", "payment_amount_invalid": "MEDIUM", "receipt_reference": "HIGH",
 }
 
 def decimal_value(value, field):
@@ -73,17 +74,32 @@ def match_bundle(data):
 
     supplier_id = invoice.get("supplier_id")
     currency = invoice.get("currency")
+    invoice_po_number = invoice.get("purchase_order_number")
+    po_number_match = supplier_match = currency_match = False
     if po is None:
         add("po_missing", "Purchase order was not supplied; three-way match cannot complete.", ["invoice"])
     else:
+        if not invoice_po_number or not po.get("po_number"):
+            add("po_missing", "Invoice or PO is missing its stable PO number; exact linkage cannot be verified.", ["invoice", "purchase_order"])
+        elif invoice_po_number != po.get("po_number"):
+            add("po_mismatch", "Invoice PO number does not exactly match the supplied purchase order; PO comparisons are disabled.", ["invoice", "purchase_order"], invoice_po_number, po.get("po_number"))
+        else:
+            po_number_match = True
         if not supplier_id or not po.get("supplier_id"):
             add("supplier_missing", "Stable supplier ID is missing from invoice or PO; display-name similarity is not identity proof.", ["invoice", "purchase_order"])
         elif supplier_id != po.get("supplier_id"):
-            add("supplier_mismatch", "Invoice supplier ID does not exactly match PO supplier ID.", ["invoice", "purchase_order"], supplier_id, po.get("supplier_id"))
+            add("supplier_mismatch", "Invoice supplier ID does not exactly match PO supplier ID; PO comparisons are disabled.", ["invoice", "purchase_order"], supplier_id, po.get("supplier_id"))
+        else:
+            supplier_match = True
         if not currency or not po.get("currency"):
             add("currency_missing", "Currency code is missing from invoice or PO.", ["invoice", "purchase_order"])
         elif currency != po.get("currency"):
-            add("currency_mismatch", "Invoice and PO currencies differ; do not aggregate unlike currencies.", ["invoice", "purchase_order"], currency, po.get("currency"))
+            add("currency_mismatch", "Invoice and PO currencies differ; PO price comparisons are disabled.", ["invoice", "purchase_order"], currency, po.get("currency"))
+        else:
+            currency_match = True
+
+    po_identity_valid = po is not None and po_number_match and supplier_match
+    po_price_comparison_valid = po_identity_valid and currency_match
 
     header_fields = ("subtotal", "tax", "freight", "discount", "total")
     header_complete = all(field in invoice for field in header_fields)
@@ -104,21 +120,66 @@ def match_bundle(data):
     if not invoice_lines:
         add("line_mapping", "Invoice contains no line items; line-level reconciliation is unavailable.", ["invoice"])
 
-    po_lines = {
-        str(item.get("po_line_id")): item
-        for item in (po or {}).get("lines", [])
-        if isinstance(item, dict) and item.get("po_line_id") is not None
-    }
+    po_lines = {}
+    if po_identity_valid:
+        raw_po_lines = po.get("lines") or []
+        if not isinstance(raw_po_lines, list) or not all(isinstance(row, dict) for row in raw_po_lines):
+            raise ValueError("purchase_order.lines must be an array of objects")
+        po_line_counts = {}
+        for item in raw_po_lines:
+            key = str(item.get("po_line_id") or "")
+            if key:
+                po_line_counts[key] = po_line_counts.get(key, 0) + 1
+        duplicate_po_lines = {key for key, count in po_line_counts.items() if count > 1}
+        for item in raw_po_lines:
+            key = str(item.get("po_line_id") or "")
+            if key and key not in duplicate_po_lines:
+                po_lines[key] = item
+        if duplicate_po_lines:
+            add("line_mapping", "Purchase order contains duplicate line IDs; ambiguous lines were excluded.", ["purchase_order"], sorted(duplicate_po_lines))
+
+    raw_receipts = data.get("receipts") or []
+    if not isinstance(raw_receipts, list) or not all(isinstance(row, dict) for row in raw_receipts):
+        raise ValueError("receipts must be an array of objects")
+    receipt_id_counts = {}
+    for row in raw_receipts:
+        key = str(row.get("receipt_id") or "")
+        if key:
+            receipt_id_counts[key] = receipt_id_counts.get(key, 0) + 1
+    duplicate_receipt_ids = {key for key, count in receipt_id_counts.items() if count > 1}
     receipt_totals = {}
-    for receipt in data.get("receipts") or []:
-        if not isinstance(receipt, dict):
+    accepted_receipt_ids = []
+    for receipt in raw_receipts:
+        receipt_id = str(receipt.get("receipt_id") or "")
+        if not receipt_id:
+            add("receipt_reference", "Receipt without a stable receipt ID was excluded.", ["receipts"])
             continue
-        key = str(receipt.get("po_line_id", ""))
-        if key and "accepted_quantity" in receipt:
-            accepted = decimal_value(receipt["accepted_quantity"], "accepted_quantity")
+        if receipt_id in duplicate_receipt_ids:
+            if not any(x["category"] == "duplicate_receipt" and x["observed"] == receipt_id for x in exceptions):
+                add("duplicate_receipt", "Duplicate receipt ID detected; all copies were excluded.", ["receipts"], receipt_id)
+            continue
+        if not po_identity_valid:
+            continue
+        if receipt.get("po_number") != invoice_po_number or receipt.get("supplier_id") != supplier_id:
+            add("receipt_reference", "Receipt PO or supplier identity does not match the invoice and PO; accepted quantity was excluded.", ["receipts", "invoice", "purchase_order"], receipt.get("po_number"), invoice_po_number)
+            continue
+        receipt_lines = receipt.get("lines") or []
+        if not isinstance(receipt_lines, list) or not all(isinstance(row, dict) for row in receipt_lines):
+            raise ValueError(f"{receipt_id}.lines must be an array of objects")
+        receipt_has_valid_quantity = False
+        for line in receipt_lines:
+            key = str(line.get("po_line_id") or "")
+            po_line = po_lines.get(key)
+            if po_line is None or not line.get("unit") or line.get("unit") != po_line.get("unit"):
+                add("line_mapping", "Receipt line has an unknown PO line or unit mismatch; accepted quantity was excluded.", ["receipts", "purchase_order"], key)
+                continue
+            accepted = decimal_value(line.get("accepted_quantity"), "accepted_quantity")
             if accepted < 0:
                 raise ValueError("accepted_quantity cannot be negative")
             receipt_totals[key] = receipt_totals.get(key, Decimal("0")) + accepted
+            receipt_has_valid_quantity = receipt_has_valid_quantity or accepted > 0
+        if receipt_has_valid_quantity:
+            accepted_receipt_ids.append(receipt_id)
 
     seen_po_lines = set()
     calculated_net_lines = []
@@ -176,13 +237,16 @@ def match_bundle(data):
             mark("MISSING EVIDENCE", "Invoice quantity or unit price is missing; line arithmetic is incomplete.")
         else:
             price = decimal_value(inv_line["unit_price"], "invoice unit_price")
-            po_price = decimal_value(po_line["unit_price"], "PO unit_price") if po_line.get("unit_price") is not None else None
-            if po_price is None:
-                mark("MISSING EVIDENCE", "PO unit price is missing.")
-                add("line_mapping", f"PO unit price is missing for line {line_id}.", ["purchase_order"])
-            elif abs(price - po_price) > price_tolerance:
-                mark("VARIANCE", "Invoice unit price differs from PO.")
-                add("price_variance", f"Unit price differs for PO line {line_id}.", ["invoice", "purchase_order"], price, po_price)
+            if po_price_comparison_valid:
+                po_price = decimal_value(po_line["unit_price"], "PO unit_price") if po_line.get("unit_price") is not None else None
+                if po_price is None:
+                    mark("MISSING EVIDENCE", "PO unit price is missing.")
+                    add("line_mapping", f"PO unit price is missing for line {line_id}.", ["purchase_order"])
+                elif abs(price - po_price) > price_tolerance:
+                    mark("VARIANCE", "Invoice unit price differs from PO.")
+                    add("price_variance", f"Unit price differs for PO line {line_id}.", ["invoice", "purchase_order"], price, po_price)
+            elif po_line is not None:
+                mark("MANUAL REVIEW", "PO identity or currency is not verified; PO unit-price comparison was not performed.")
             net_calculated = money(quantity * price, places)
             calculated_net_lines.append(net_calculated)
             if "line_net_amount" in inv_line:
@@ -198,7 +262,7 @@ def match_bundle(data):
             mark("VARIANCE", "Invoiced quantity exceeds accepted receipt quantity.")
             add("quantity_overage", f"Invoice quantity exceeds accepted receipt quantity for PO line {line_id}.", ["invoice", "receipts"], quantity, receipt_totals[line_id])
 
-        if inv_line.get("tax_rate") != po_line.get("tax_rate"):
+        if po_identity_valid and inv_line.get("tax_rate") != po_line.get("tax_rate"):
             mark("MANUAL REVIEW", "Tax rate differs or is not evidenced; finance/tax review required.")
             add("tax_review", f"Tax rate differs or is missing for PO line {line_id}; no legal tax conclusion is made.", ["invoice", "purchase_order"], inv_line.get("tax_rate"), po_line.get("tax_rate"))
 
@@ -247,7 +311,26 @@ def match_bundle(data):
     supplier_mismatch_rows = [row for row in candidate_payments if supplier_id and row.get("supplier_id") and row.get("supplier_id") != supplier_id]
     for row in supplier_mismatch_rows:
         add("payment_supplier_mismatch", "A payment record with this invoice number belongs to a different supplier and was excluded.", ["payments", "invoice"], row.get("supplier_id"), supplier_id)
-    pay_rows = [row for row in candidate_payments if supplier_id and row.get("supplier_id") == supplier_id]
+    matching_supplier_rows = [row for row in candidate_payments if supplier_id and row.get("supplier_id") == supplier_id]
+    ref_counts = {}
+    for row in data.get("payments") or []:
+        reference = str(row.get("reference") or "")
+        if reference:
+            ref_counts[reference] = ref_counts.get(reference, 0) + 1
+    duplicate_refs = {ref for ref, count in ref_counts.items() if count > 1}
+    pay_rows, duplicate_payment_count, missing_reference_count = [], 0, 0
+    for row in matching_supplier_rows:
+        reference = str(row.get("reference") or "")
+        if not reference:
+            missing_reference_count += 1
+            add("payment_identity_missing", "Payment row has no stable reference and was excluded to prevent duplicate counting.", ["payments", "invoice"])
+            continue
+        if reference in duplicate_refs:
+            duplicate_payment_count += 1
+            if not any(x["category"] == "duplicate_payment_reference" and x["observed"] == reference for x in exceptions):
+                add("duplicate_payment_reference", "Duplicate payment reference detected; all copies were excluded.", ["payments"], reference)
+            continue
+        pay_rows.append(row)
     settled = [row for row in pay_rows if str(row.get("status", "")).upper() in {"SETTLED", "CLEARED"}]
     non_settled = [row for row in pay_rows if row not in settled]
     paid = Decimal("0")
@@ -258,7 +341,11 @@ def match_bundle(data):
         elif row.get("currency") != currency:
             cross_currency.append(row)
         else:
-            paid += decimal_value(row.get("amount", 0), "payment amount")
+            amount = decimal_value(row.get("amount"), "payment amount")
+            if amount <= 0:
+                add("payment_amount_invalid", "Non-positive settled payment amount was excluded pending refund/reversal review.", ["payments", "invoice"], amount, "> 0")
+                continue
+            paid += amount
     if cross_currency:
         add("currency_mismatch", "Settled payment record uses a different currency and was excluded from the total.", ["payments", "invoice"])
     paid = money(paid, places)
@@ -281,12 +368,18 @@ def match_bundle(data):
     )
     supplier_status = "MISSING EVIDENCE" if not po or not supplier_id or not po.get("supplier_id") else ("MATCH" if supplier_id == po.get("supplier_id") else "VARIANCE")
     currency_status = "MISSING EVIDENCE" if not po or not currency or not po.get("currency") else ("MATCH" if currency == po.get("currency") else "VARIANCE")
+    po_number_status = "MISSING EVIDENCE" if not po or not invoice_po_number or not po.get("po_number") else ("MATCH" if invoice_po_number == po.get("po_number") else "VARIANCE")
     return {
         "overall_status": overall,
         "invoice_number": invoice.get("invoice_number"),
+        "purchase_order_number": invoice_po_number,
         "currency": currency,
-        "header_checks": {"supplier_id": supplier_status, "currency": currency_status},
+        "header_checks": {"purchase_order_number": po_number_status, "supplier_id": supplier_status, "currency": currency_status},
         "line_checks": line_checks,
+        "receipt_summary": {
+            "accepted_receipt_count": len(accepted_receipt_ids),
+            "excluded_duplicate_receipt_ids": len(duplicate_receipt_ids),
+        },
         "payment_summary": {
             "status": payment_status,
             "settled_amount": str(paid),
@@ -296,12 +389,14 @@ def match_bundle(data):
             "non_settled_records": len(non_settled),
             "excluded_unknown_supplier_records": len(payment_identity_missing),
             "excluded_different_supplier_records": len(supplier_mismatch_rows),
+            "excluded_duplicate_reference_records": duplicate_payment_count,
+            "excluded_missing_reference_records": missing_reference_count,
         },
         "exceptions": exceptions,
         "limitations": [
             "Document authenticity is not established.",
             "Tax treatment requires qualified finance/tax review.",
-            "Payments are counted only when supplier ID, invoice number, and currency match.",
+            "Payments are counted only when supplier ID, normalized invoice number, currency and a unique payment reference match.",
             "No payment, ERP posting, supplier-master change, bank action, or external network operation is performed.",
         ],
     }
