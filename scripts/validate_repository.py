@@ -1,126 +1,142 @@
 #!/usr/bin/env python3
-"""KaryaPilot repository-wide static validator. Does not test model behavior."""
+"""Repository-wide static validation for KaryaPilot skills and Antigravity agents."""
 from __future__ import annotations
 import argparse, re, sys
+from pathlib import Path
 try:
     import yaml
 except ImportError:
     yaml = None
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REQUIRED = ["## Purpose", "## When to Use", "## When Not to Use", "## Required Inputs", "## Optional Inputs", "## Workflow", "## Analysis Rules", "## Output Format", "## Error Handling", "## Security and Privacy", "## Limitations", "## Examples"]
+AGENT_FIELDS = {"name","description","tools","excludeDefaultComponents","mainAgent","subagent","model","commandExecutionPolicy","permissionMode","mcpServers","skills","plugins","rules","agents","hooks"}
+AGENT_TOOLS = {"read_file","edit_file","write_file","run_command","search_web","send_message"}
+MODELS = {"inherit","flash","pro"}
+COMMAND_POLICIES = {"off","auto","eager","sandbox"}
+EXCLUDED_DIRS = {".git",".venv","venv","__pycache__",".pytest_cache",".mypy_cache","node_modules","dist","coverage"}
+TEXT_SUFFIXES = {".md",".txt",".csv",".json",".yaml",".yml",".py",".toml",".ini",".cfg",".sh"}
 SECRET_PATTERNS = [
-    (re.compile(r"(?i)\bsk-[A-Za-z0-9_-]{24,}\b"), "possible API secret"),
+    (re.compile(r"(?i)\bsk-(?:proj-)?[A-Za-z0-9_-]{24,}\b"), "possible API secret"),
     (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b"), "possible GitHub token"),
+    (re.compile(r"\bgithub_pat_[A-Za-z0-9_]{30,}\b"), "possible GitHub token"),
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "possible AWS access key"),
+    (re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"), "possible Google API key"),
+    (re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{20,}\b"), "possible Slack token"),
     (re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"), "private key block"),
 ]
-AGENT_ALLOWED_FIELDS = {
-    'name', 'description', 'tools', 'excludeDefaultComponents', 'mainAgent',
-    'subagent', 'model', 'commandExecutionPolicy', 'permissionMode', 'mcpServers',
-    'skills', 'plugins', 'rules', 'agents', 'hooks',
-}
-AGENT_ALLOWED_TOOLS = {'read_file', 'write_file', 'run_command', 'search_web', 'send_message'}
-AGENT_MODELS = {'inherit', 'flash', 'pro'}
-AGENT_COMMAND_POLICIES = {'off', 'auto', 'eager', 'sandbox'}
-REQUIRED = ["## Purpose", "## When to Use", "## When Not to Use", "## Required Inputs", "## Optional Inputs", "## Workflow", "## Analysis Rules", "## Output Format", "## Error Handling", "## Security and Privacy", "## Limitations", "## Examples"]
 
-def parse_frontmatter(text: str):
-    if not text.startswith('---\n'):
-        raise ValueError('file must begin with YAML frontmatter')
-    end = text.find('\n---\n', 4)
-    if end < 0:
-        raise ValueError('closing frontmatter delimiter missing')
-    if yaml is None:
-        raise ValueError('PyYAML is required for strict frontmatter validation; install requirements-dev.txt')
-    fields = yaml.safe_load(text[4:end]) or {}
-    if not isinstance(fields, dict):
-        raise ValueError('frontmatter must be a YAML mapping')
-    return fields, text[end+5:]
+def parse_frontmatter(text):
+    if not text.startswith("---\n"): raise ValueError("YAML frontmatter missing")
+    end = text.find("\n---\n", 4)
+    if end < 0: raise ValueError("closing frontmatter delimiter missing")
+    if yaml is None: raise ValueError("install requirements-dev.txt for PyYAML")
+    data = yaml.safe_load(text[4:end]) or {}
+    if not isinstance(data, dict): raise ValueError("frontmatter must be a mapping")
+    return data, text[end+5:]
 
-def validate_skill(folder: Path):
-    errs=[]; warns=[]
-    skill=folder/'SKILL.md'
-    if not skill.is_file(): return [f'{folder}: missing SKILL.md'], warns
-    try: fm, body = parse_frontmatter(skill.read_text(encoding='utf-8'))
-    except Exception as e: return [f'{skill}: {e}'], warns
-    name=fm.get('name',''); desc=fm.get('description','')
-    if not isinstance(name,str) or not name: errs.append(f'{skill}: name missing')
-    elif len(name)>64 or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name): errs.append(f'{skill}: invalid name {name!r}')
-    if name != folder.name: errs.append(f'{skill}: name {name!r} does not match folder {folder.name!r}')
-    if not isinstance(desc,str) or not desc or len(desc)>1024: errs.append(f'{skill}: description missing or >1024 chars')
-    compat=fm.get('compatibility','')
-    if isinstance(compat,str) and len(compat)>500: errs.append(f'{skill}: compatibility >500 chars')
+def validate_skill(folder):
+    errors, warnings = [], []
+    file = folder / "SKILL.md"
+    if not file.is_file(): return [f"{folder}: missing SKILL.md"], warnings
+    try: meta, body = parse_frontmatter(file.read_text(encoding="utf-8"))
+    except Exception as e: return [f"{file}: {e}"], warnings
+    name, desc = meta.get("name"), meta.get("description")
+    if not isinstance(name, str) or not name.strip() or len(name)>64 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name or ""):
+        errors.append(f"{file}: invalid or missing skill name")
+    if name != folder.name: errors.append(f"{file}: skill name does not match directory")
+    if not isinstance(desc, str) or not desc.strip() or len(desc)>1024: errors.append(f"{file}: description missing or >1024 chars")
+    if "compatibility" in meta and (not isinstance(meta["compatibility"], str) or not meta["compatibility"].strip() or len(meta["compatibility"])>500):
+        errors.append(f"{file}: compatibility must be 1-500 chars")
+    metadata = meta.get("metadata", {})
+    if metadata is not None and (not isinstance(metadata,dict) or not all(isinstance(k,str) and isinstance(v,str) for k,v in metadata.items())):
+        errors.append(f"{file}: metadata must map strings to strings")
     for heading in REQUIRED:
-        if heading not in body: errs.append(f'{skill}: missing heading {heading}')
-    for md in folder.rglob('*.md'):
-        txt=md.read_text(encoding='utf-8')
-        for target in re.findall(r'\[[^\]]+\]\(([^)]+)\)', txt):
-            target=target.split('#',1)[0].strip()
-            if not target or target.startswith(('http://','https://','mailto:','file://')): continue
-            if not (md.parent/target).resolve().exists(): errs.append(f'{md}: broken link {target!r}')
-    testcases=folder/'tests'/'test-cases.md'
-    if testcases.exists():
-        count=len(re.findall(r'^\|\s*(?:[A-Z]{2,}-)?\d{2,3}\s*\|', testcases.read_text(encoding='utf-8'), re.M))
-        if count < 8: warns.append(f'{folder}: only {count} listed test scenarios')
-    else: warns.append(f'{folder}: no tests/test-cases.md')
-    for p in folder.rglob('*'):
-        if p.is_file() and p.suffix.lower() in {'.md','.txt','.csv','.json','.yaml','.yml','.py','.toml'}:
-            content=p.read_text(encoding='utf-8', errors='ignore')
-            for rx,label in SECRET_PATTERNS:
-                if rx.search(content): errs.append(f'{p}: {label}')
-    return errs,warns
+        if heading not in body: errors.append(f"{file}: missing {heading}")
+    for md in folder.rglob("*.md"):
+        source = md.read_text(encoding="utf-8")
+        for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", source):
+            target = target.split("#",1)[0].split("?",1)[0].strip()
+            if target and not target.startswith(("http://","https://","mailto:","file://")) and not (md.parent/target).resolve().exists():
+                errors.append(f"{md}: broken relative link {target!r}")
+    cases = folder/"tests"/"test-cases.md"
+    if not cases.exists(): warnings.append(f"{folder}: no documented test cases")
+    elif len(re.findall(r"^\|\s*(?:[A-Z]{2,}-)?\d{2,3}\s*\|", cases.read_text(encoding="utf-8"), re.M)) < 8:
+        warnings.append(f"{folder}: fewer than 8 documented test cases")
+    return errors, warnings
 
-def validate_agents(root: Path):
-    errors=[]; agents_dir=root/'.agents'/'agents'
-    if not agents_dir.is_dir(): return [f'missing custom agents directory: {agents_dir}']
-    for file in sorted(agents_dir.glob('*.md')):
-        try: fm,_=parse_frontmatter(file.read_text(encoding='utf-8'))
+def validate_agents(root):
+    errors, main_count = [], 0
+    folder = root/".agents"/"agents"
+    if not folder.is_dir(): return [f"missing agent folder: {folder}"]
+    for file in sorted(folder.glob("*.md")):
+        try: meta, _ = parse_frontmatter(file.read_text(encoding="utf-8"))
         except Exception as e:
-            errors.append(f'{file}: invalid frontmatter: {e}'); continue
-        if not isinstance(fm.get('name'),str) or not fm.get('name'): errors.append(f'{file}: agent name required')
-        if not isinstance(fm.get('description'),str) or not fm.get('description'): errors.append(f'{file}: agent description required')
-        agent_name=fm.get('name')
-        if not isinstance(agent_name,str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',agent_name): errors.append(f'{file}: invalid agent name {agent_name!r}')
-        elif agent_name != file.stem: errors.append(f'{file}: agent name {agent_name!r} does not match filename {file.stem!r}')
-        unknown_fields=set(fm)-AGENT_ALLOWED_FIELDS
-        if unknown_fields: errors.append(f'{file}: unknown/unreviewed Antigravity frontmatter fields {sorted(unknown_fields)}')
-        for flag in ('mainAgent','subagent','excludeDefaultComponents'):
-            if flag in fm and not isinstance(fm[flag],bool): errors.append(f'{file}: {flag} must be a YAML boolean')
-        if 'model' in fm and fm['model'] not in AGENT_MODELS: errors.append(f'{file}: model must be one of {sorted(AGENT_MODELS)}')
-        if 'commandExecutionPolicy' in fm and fm['commandExecutionPolicy'] not in AGENT_COMMAND_POLICIES: errors.append(f'{file}: invalid commandExecutionPolicy {fm["commandExecutionPolicy"]!r}')
-        if 'skills' in fm:
-            linked=fm['skills']
-            if not isinstance(linked,list) or not all(isinstance(x,str) for x in linked): errors.append(f'{file}: skills must be a YAML list of path strings')
-            else:
-                for item in linked:
-                    if item.startswith(('http://','https://','/')): errors.append(f'{file}: linked skill path must be repository-relative: {item!r}')
-                    elif not (file.parent/item).resolve().is_dir(): errors.append(f'{file}: linked skill path does not exist: {item!r}')
-        if 'tools' in fm:
-            tools=fm['tools']
-            if not isinstance(tools,list) or not all(isinstance(x,str) for x in tools): errors.append(f'{file}: tools must be a YAML list of strings')
-            else:
-                unknown=set(tools)-AGENT_ALLOWED_TOOLS
-                if unknown: errors.append(f'{file}: unknown/unreviewed tools {sorted(unknown)}')
+            errors.append(f"{file}: {e}")
+            continue
+        name, desc = meta.get("name"), meta.get("description")
+        if not isinstance(name,str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name or "") or name != file.stem:
+            errors.append(f"{file}: agent name must match kebab-case filename")
+        if not isinstance(desc,str) or not desc.strip(): errors.append(f"{file}: missing description")
+        unknown = set(meta)-AGENT_FIELDS
+        if unknown: errors.append(f"{file}: unsupported frontmatter fields {sorted(unknown)}")
+        if meta.get("mainAgent") is True: main_count += 1
+        for key in ("mainAgent","subagent","excludeDefaultComponents"):
+            if key in meta and not isinstance(meta[key],bool): errors.append(f"{file}: {key} must be boolean")
+        if "model" in meta and meta["model"] not in MODELS: errors.append(f"{file}: invalid model tier")
+        if "commandExecutionPolicy" in meta and meta["commandExecutionPolicy"] not in COMMAND_POLICIES: errors.append(f"{file}: invalid command execution policy")
+        tools = meta.get("tools", [])
+        if not isinstance(tools,list) or not all(isinstance(x,str) for x in tools): errors.append(f"{file}: tools must be a list of strings")
+        elif set(tools)-AGENT_TOOLS: errors.append(f"{file}: unknown tools {sorted(set(tools)-AGENT_TOOLS)}")
+        skills = meta.get("skills", [])
+        if not isinstance(skills,list) or not all(isinstance(x,str) for x in skills): errors.append(f"{file}: skills must be a list of relative paths")
+        else:
+            for skill in skills:
+                if skill.startswith(("/", "http://", "https://")) or not (file.parent/skill).resolve().is_dir():
+                    errors.append(f"{file}: unresolved relative skill path {skill!r}")
+    if main_count != 1: errors.append(f"exactly one agent must have mainAgent: true; found {main_count}")
+    return errors
+
+def scan_repository_secrets(root):
+    errors = []
+    for path in root.rglob("*"):
+        if not path.is_file() or any(part in EXCLUDED_DIRS for part in path.parts): continue
+        rel = path.relative_to(root)
+        if path.name in {".env",".env.local",".env.production","credentials.json"}:
+            errors.append(f"{rel}: sensitive file must not be committed")
+            continue
+        if path.suffix.lower() in {".pem",".key",".p12",".pfx"}:
+            errors.append(f"{rel}: private key/certificate file must not be committed")
+            continue
+        if path.suffix.lower() not in TEXT_SUFFIXES or path.stat().st_size > 3_000_000: continue
+        try: content = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError,OSError): continue
+        for pattern,label in SECRET_PATTERNS:
+            if pattern.search(content): errors.append(f"{rel}: {label}")
     return errors
 
 def main():
-    ap=argparse.ArgumentParser()
-    ap.add_argument('--root',type=Path,default=ROOT)
-    args=ap.parse_args(); root=args.root.resolve(); base=root/'.agents'/'skills'
-    if not base.is_dir(): print(f'ERROR: skills directory missing: {base}'); return 2
-    skills=sorted(p for p in base.iterdir() if p.is_dir())
-    errors=[]; warnings=[]
-    for skill in skills:
-        e,w=validate_skill(skill); errors.extend(e); warnings.extend(w)
-        print(f"{'FAIL' if e else 'PASS'}  {skill.name}")
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--root",type=Path,default=ROOT)
+    root=parser.parse_args().root.resolve()
+    skill_root=root/".agents"/"skills"
+    if not skill_root.is_dir():
+        print(f"ERROR: missing {skill_root}")
+        return 2
+    errors, warnings = [], []
+    skills=sorted(x for x in skill_root.iterdir() if x.is_dir())
+    for folder in skills:
+        e,w=validate_skill(folder)
+        errors.extend(e); warnings.extend(w)
+        print(f"{'FAIL' if e else 'PASS'}  {folder.name}")
     errors.extend(validate_agents(root))
-    agent_count=len(list((root/'.agents'/'agents').glob('*.md')))
-    print(f'\nSkills checked: {len(skills)} | Agent files checked: {agent_count} | Errors: {len(errors)} | Warnings: {len(warnings)}')
-    for w in warnings: print('WARN:',w)
-    for e in errors: print('ERROR:',e)
-    for required in (root/'README.md',root/'LICENSE',root/'CHANGELOG.md'):
-        if not required.exists(): warnings.append(f'missing repository file: {required.name}')
+    errors.extend(scan_repository_secrets(root))
+    for required in ("README.md","LICENSE","CHANGELOG.md","CONTRIBUTING.md"):
+        if not (root/required).is_file(): errors.append(f"missing repository file {required}")
+    agent_count=len(list((root/".agents"/"agents").glob("*.md")))
+    print(f"\nSkills: {len(skills)} | Agents: {agent_count} | Errors: {len(errors)} | Warnings: {len(warnings)}")
+    for warning in warnings: print("WARN:", warning)
+    for error in errors: print("ERROR:", error)
     return 1 if errors else 0
 
-if __name__ == '__main__': sys.exit(main())
+if __name__ == "__main__": sys.exit(main())
