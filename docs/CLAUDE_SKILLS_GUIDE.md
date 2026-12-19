@@ -7,19 +7,17 @@ This repository uses the open Agent Skills folder format for portable workflows.
 
 ## Claude Code — project installation
 
-1. Clone the KaryaPilot repository.
-2. Copy the selected skill directory, preserving its full folder structure, into your project's `.claude/skills/` directory.
-3. Keep `SKILL.md`, `references/`, `assets/`, tests and scripts together when present.
-4. Open Claude Code in that project and confirm the skill appears/discovers when its description matches the task.
-5. Run a synthetic happy-path case and a negative/missing-capability case.
-6. Record the exact Claude Code version, model, OS, date and observed result before calling it LIVE-TESTED.
-
-Example:
+From the cloned repository root:
 
 ```bash
-mkdir -p .claude/skills
-cp -R .agents/skills/evidencebrief .claude/skills/evidencebrief
+python3 -m pip install -r requirements-dev.txt
+python3 scripts/export_claude_code.py --check
+python3 scripts/export_claude_code.py --install
 ```
+
+The exporter generates all canonical skills under `.claude/skills/` and the 13 specialist definitions under `.claude/agents/`. It preserves linked resources, maps known tool declarations, and omits source-host-specific policy that cannot safely transfer. It writes only generated files; if a destination differs from the expected export, it refuses to overwrite unless `--force` is supplied.
+
+The canonical files remain in `.agents/skills/` and `.agents/agents/`. Re-export after those sources change. Generated local files are git-ignored.
 
 ## Claude Code — personal installation
 
