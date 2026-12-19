@@ -73,24 +73,22 @@ All packages are free and open. Development status means the package is availabl
 
 ## Latest completed CI verification
 
-<sub>Latest successful code-validation snapshot: 19 December 2026. Subsequent documentation/governance cleanup commits are being re-validated by the live PR checks.</sub>
+**Verified PR head:** `3f5586b69ddf57029f88678c32de79aaae38692d` · **19 December 2026**
 
-**Quality CI: PASS** · **CodeQL workflow: PASS**
-
-Last fully tested snapshot: `a7a422c57f0d7b471d06e1965292e55a55d154d5`
-
-- Repository validator: **6 skills, 13 agents, 0 errors, 0 warnings**.
+- **Quality CI: PASS** — [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005009).
+- **CodeQL workflow: PASS** — [run #27](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005038).
+- Repository validator: **7 skills, 13 agents, 0 errors, 0 warnings**.
 - Factory regression tests: **16 passed**.
-- InvoiceBridge AP deterministic helper tests: **26 passed**.
-- SupplyChain Signal deterministic helper tests: **27 passed**.
-- All six standalone skill ZIPs and SHA-256 sidecars were generated and uploaded.
-- [Latest Quality CI run #13](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779209).
-- [Latest CodeQL workflow run #11](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779228).
-- Combined package artifact: `karyapilot-free-open-skill-packages`, artifact ID `17308100698`, expires **18 January 2027**.
+- Agent catalog configuration tests: **4 tests passed**, covering all 13 definitions and their skill mappings.
+- Prompt/blueprint integrity tests: **9 passed**, covering 112 prompts and 112 blueprints across 28 domains, unique IDs and near-duplicate hygiene.
+- Claude Code export tests: **6 passed**; static export check confirmed **7 skills and 13 subagents**. No files were installed and no live Claude Code runtime was launched.
+- InvoiceBridge AP helper tests: **26 passed**; SupplyChain Signal helper tests: **27 passed**.
+- All **7 skill ZIPs** and SHA-256 sidecars were built and uploaded.
+- Artifact: `karyapilot-free-open-skill-packages`, ID `17308693937`, digest `sha256:55992430e42d59d01938cac389eaa62b73fd760cd5fe04807ebe41a246615e00`, expires **18 January 2027**.
 
-The successful CodeQL workflow run is not a security certification and does not prove that the repository has zero open alerts. Check the live [pull request checks](https://github.com/iamTechieAman/karyapilot-skills/pull/1) for the latest documentation-cleanup commit. A historical clear-text logging review thread is marked resolved/outdated; the current alert inventory still requires a maintainer review.
+A successful CodeQL workflow is not a security certification and does not prove that the repository has zero open alerts. Review GitHub Security alerts separately. ProofLoop, EvidenceBrief, Agent Interop and PromptFoundry behavior evaluation, InvoiceBridge/SupplyChain AI-agent behavior, named-runtime compatibility, customer pilots and professional sign-off remain untested.
 
-These are static/helper tests. ProofLoop, EvidenceBrief and Agent Interop behavioral evaluation, AI-agent behavior for InvoiceBridge/SupplyChain, live runtime compatibility and production/domain sign-off remain untested. See [release readiness](docs/RELEASE_READINESS_2026-12-19.md) and [repository operations map](docs/REPOSITORY_MAP.md).
+See [agent validation matrix](docs/AGENT_VALIDATION_MATRIX.md), [release readiness](docs/RELEASE_READINESS_2026-12-19.md) and [repository map](docs/REPOSITORY_MAP.md).
 
 ## Prompt and skill catalogues
 
