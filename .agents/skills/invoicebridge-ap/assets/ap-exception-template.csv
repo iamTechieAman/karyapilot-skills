@@ -1,0 +1,1 @@
+exception_id,invoice_number,supplier_id,po_number,line_id,category,severity,observed_value,expected_value,source_refs,required_action,owner,status

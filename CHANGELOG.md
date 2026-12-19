@@ -1,16 +1,33 @@
 # Changelog
 
-All notable changes to KaryaPilot Labs skills and factory tooling will be documented in this file.
+All notable changes to KaryaPilot Labs skills and factory tooling are documented here.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format follows Keep a Changelog and Semantic Versioning where applicable.
 
-## [Unreleased]
+## [Unreleased] — Global open-source transition
 
-## [1.0.0] - 2026-12-02
+### Changed
+- Added a fieldwise library of 112 original prompt templates across 28 domains and a registry of 112 proposed skill blueprints; these are explicitly not represented as 100,000 or as shipped/validated skills.
+- Added Claude Skills installation guidance, AI intelligence playbook, and an explicit test/runtime matrix for all 13 workspace agents.
+- Mapped all workspace agents to relevant existing skill packages and added automated static configuration and catalog integrity tests to CI.
+- Replaced the proprietary commercial license with the MIT License across the repository and bundled skills.
+- Made the entire portfolio free to use, copy, modify, fork and redistribute; removed per-install pricing and paid-only feature boundaries.
+- Repositioned KaryaPilot as a global, multi-domain and technology-neutral community project. TenderLens India remains an explicitly regional pack.
+- Added open contribution, sponsorship, global domain taxonomy and AI runtime compatibility policies.
+- Added Agent Interop, a portable skill for runtime capability mapping and compatibility evidence.
 
-### Added
-- Initialized KaryaPilot Labs Skill Product Factory repository structure, SOP playbook (`docs/product-factory-playbook.md`), portfolio roadmap (`docs/portfolio-roadmap.md`), and automated validator (`scripts/validate_skill.py`).
-- Added **TenderLens India (`tenderlens-india` v1.0.0)** — Government Tender Bid-Readiness Copilot for Indian MSMEs, GeM sellers, manufacturers, service providers, and tender consultants.
-- Added reference specifications, CSV templates (`compliance-matrix-template.csv`, `document-checklist.csv`), sample report (`sample-report.md`), 14 synthetic QA test cases, market research report, marketplace listing package, pre-publication audit report, and release ZIP (`releases/tenderlens-india/tenderlens-india-v1.0.0.zip`).
-- Recorded owner approval (2026-12-02): \$19 USD introductory / \$29 USD standard pricing and marketplace listing copy approved; status set to `READY TO PUBLISH` (awaiting separate publication authorization).
+### Community
+- GitHub Sponsors funding configuration added for the maintainer; account approval and repository Sponsor-button activation remain separate steps.
+- Contributions are welcome under the MIT License. Sponsorship is optional and does not change access, priority or roadmap influence.
+
+- Repository navigation, branch-protection runbook and GitHub integration evidence refreshed against the latest PR head.
+- Corrected issue-form defaults to use labels that exist in the repository.
+
+### Verification note
+- Previous helper and CI results are historical evidence for the exact commits and environments recorded in prior reports. Changes in this release candidate must pass fresh CI before they are described as verified.
+- No new runtime compatibility or customer-demand claims are made by this policy change.
+
+## [1.0.0] - 2026-12-02 (Historical TenderLens India regional package)
+
+- Original TenderLens India package and synthetic test evidence created before the repository-wide MIT/open-source transition.
+- Earlier commercial pricing and private marketplace submission plans are superseded and no longer apply.

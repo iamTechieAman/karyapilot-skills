@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability reporting
+    url: https://github.com/iamTechieAman/karyapilot-skills/security/advisories/new
+    about: Privately report security vulnerabilities. Do not post credentials or customer data in public issues.
+  - name: Contribution guide
+    url: https://github.com/iamTechieAman/karyapilot-skills/blob/main/CONTRIBUTING.md
+    about: Read how to contribute skills, adapters, documentation and tests.

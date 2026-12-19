@@ -16,7 +16,7 @@ TenderLens India is a portable, evidence-grounded AI Agent Skill for Indian MSME
 ## Package Contents
 
 - `SKILL.md` — Core skill instructions and Agent Skills specification metadata.
-- `LICENSE` — KaryaPilot Labs Proprietary Commercial License.
+- `LICENSE` — MIT License; free to use, modify and redistribute.
 - `references/workflow.md` — Detailed 6-step execution workflow.
 - `references/evaluation-rules.md` — Deterministic status assignment and MSME/turnover/experience rules.
 - `references/output-schema.md` — Standard report structure and table schemas.
@@ -27,11 +27,16 @@ TenderLens India is a portable, evidence-grounded AI Agent Skill for Indian MSME
 - `assets/sample-report.md` — Example output report on a synthetic GeM tender.
 - `tests/` — 12+ QA test scenarios, synthetic fixtures, and verification results.
 
-## Compatibility
+## Compatibility (dated evidence)
 
-- **Live-Tested:** Google Antigravity (`agy 1.4.2`) using synthetic Markdown tender fixtures.
-- **Specification-Verified (Not Live-Executed):** Claude Code (`SKILL.md` standard), Cursor, OpenAI Codex, and ChatGPT. For binary PDF/DOCX files, document reading depends on the host agent's built-in file tools (or plain-text/OCR fallback).
+- **Historical live test:** Google Antigravity (`agy 1.4.2`) using synthetic Markdown tender fixtures on 2026-12-02.
+- **Not live-tested for this portfolio:** Claude Code, Cursor, OpenAI Codex, and ChatGPT. For binary PDF/DOCX files, document reading depends on the host agent's built-in file tools (or plain-text/OCR fallback).
 
 ## Version
 
-`1.0.0` (2026-12-02)
+`1.0.0` (2026-12-02; historical regional package)
+
+
+## License and access
+
+This skill is free and open source under the repository MIT License. It is an India-specific regional pack within a global project.
