@@ -37,7 +37,7 @@ The repository quality workflow parses and validates every agent's YAML frontmat
 | SupplyChain Signal | PASS | PASS — 27 tests | NOT RUN in target AI runtimes |
 | TenderLens India | PASS | Historical checks only | New runtime behavior NOT RUN; historical Antigravity evidence dated 2 December 2026 |
 | Agent Interop | PASS | No dedicated deterministic helper suite | NOT RUN — 15 scenarios documented |
-| PromptFoundry | Added in follow-up PR; CI validation pending | Prompt catalogue tested separately | NOT RUN — 15 scenarios documented |
+| PromptFoundry | PASS — static/package validation in CI run #29 | Prompt catalogue tested separately | NOT RUN — 15 scenarios documented |
 
 ## Runtime support status
 
@@ -54,5 +54,5 @@ Record the agent/skill version, product and exact client version, model/provider
 
 ## Follow-up status
 
-PromptFoundry is the seventh skill package in the follow-up branch. Three agents—karyapilot-orchestrator, skill-architect and technical-writer—reference it for orchestration, prompt design and documentation work. The follow-up CI suite statically validates those links. This does not mean those three agents have run PromptFoundry or that any Claude/Antigravity runtime behavior has been live-tested.
+PromptFoundry is the seventh skill package in the follow-up branch. Three agents—karyapilot-orchestrator, skill-architect and technical-writer—reference it for orchestration, prompt design and documentation work. The follow-up CI suite statically validates those links; the 4-group agent configuration suite passed on PR #3 head. This does not mean those three agents have run PromptFoundry or that any Claude/Antigravity runtime behavior has been live-tested.
 
