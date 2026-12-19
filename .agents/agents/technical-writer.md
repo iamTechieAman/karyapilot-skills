@@ -1,6 +1,9 @@
 ---
 name: technical-writer
 description: Independently reviews skill documentation, onboarding, examples, error messages, output schemas, release notes, and installation clarity for professional usability.
+skills:
+  - ../skills/evidencebrief
+  - ../skills/agent-interop
 model: inherit
 mainAgent: false
 subagent: true
