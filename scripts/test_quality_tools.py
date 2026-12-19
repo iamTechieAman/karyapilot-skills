@@ -52,11 +52,11 @@ class FactoryValidatorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             folder = Path(temp_dir) / "legacy-skill"
             (folder / "tests").mkdir(parents=True)
-            headings = "\\n".join(validator.REQUIRED)
-            skill_text = "---\\nname: legacy-skill\\ndescription: a sufficiently long description for the legacy fixture.\\n---\\n" + headings
+            headings = "\n".join(validator.REQUIRED)
+            skill_text = "---\nname: legacy-skill\ndescription: a sufficiently long description for the legacy fixture.\n---\n" + headings
             (folder / "SKILL.md").write_text(skill_text, encoding="utf-8")
             tick = chr(96)
-            rows = "\\n".join("| " + tick + f"TC-{i:02d}" + tick + " | synthetic legacy case | expected result |" for i in range(1, 11))
+            rows = "\n".join("| " + tick + f"TC-{i:02d}" + tick + " | synthetic legacy case | expected result |" for i in range(1, 11))
             (folder / "tests" / "test-cases.md").write_text(rows, encoding="utf-8")
             errors, warnings = validator.validate_skill(folder)
             self.assertEqual(errors, [])
