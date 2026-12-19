@@ -23,6 +23,18 @@ For an Agent Skills-compatible host, preserve this structure:
 
 If the host uses a different folder or manifest, use its adapter instructions in docs/AI_RUNTIME_COMPATIBILITY.md. Do not assume copying a folder is enough for every client.
 
+## Claude Code project setup
+
+KaryaPilot keeps canonical source under `.agents/`. To generate project-local Claude Code skill and specialist-agent files:
+
+    python3 -m pip install -r requirements-dev.txt
+    python3 scripts/export_claude_code.py --check
+    python3 scripts/export_claude_code.py --install
+
+The exporter creates `.claude/skills/` for all portable skills and `.claude/agents/` for all 13 specialist definitions. It refuses to overwrite differing local files unless `--force` is supplied. Review local changes before using `--force`.
+
+This is a static format export, not proof of live Claude Code behaviour. Follow [Claude Skills Guide](docs/CLAUDE_SKILLS_GUIDE.md) and record runtime/version-specific tests before claiming compatibility.
+
 ## Local setup for deterministic helpers
 
 The helper scripts do not require model API keys, network access, or a cloud service.
