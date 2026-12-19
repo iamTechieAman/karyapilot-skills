@@ -44,6 +44,7 @@ Optional sponsorship helps maintainers pay for research, testing, infrastructure
 | Global domains and runtime support | [Domain taxonomy](docs/GLOBAL_DOMAIN_TAXONOMY.md) · [Runtime compatibility](docs/AI_RUNTIME_COMPATIBILITY.md) |
 | Releases and verification | [Release readiness](docs/RELEASE_READINESS_2026-12-19.md) · [Build report](BUILD_REPORT_2026-12-19.md) |
 | Repository governance | [Repository map](docs/REPOSITORY_MAP.md) · [Branch protection runbook](docs/GITHUB_BRANCH_PROTECTION_AND_SECURITY.md) |
+| Prompt and skill catalogues | [112 prompt templates](prompt-library/README.md) · [112 skill blueprints](catalog/README.md) · [Growth strategy](docs/PROMPT_AND_SKILL_CATALOG_STRATEGY.md) |
 
 ## Skills, prompts and AI capability library
 
@@ -68,6 +69,7 @@ All packages are free and open. Development status means the package is availabl
 | [SupplyChain Signal](.agents/skills/supplychain-signal/) | Procurement, manufacturing and logistics | PO/ASN/shipment/GRN reconciliation; no live carrier tracking or ERP writes | Development; 27 deterministic helper tests passed; AI behavior not run |
 | [TenderLens India](.agents/skills/tenderlens-india/) | Public procurement — India region pack | Indian tender, corrigendum, bid evidence and eligibility analysis | Regional skill; historical Antigravity test evidence dated 2026-12-02 |
 | [Agent Interop](.agents/skills/agent-interop/) | AI tooling and interoperability | Skill portability, runtime capability mapping, adapter design and compatibility evidence | Development; behavioral suite not yet executed |
+| [PromptFoundry](.agents/skills/promptfoundry/) | Prompt engineering and evaluation | Human-centred prompts, structured task contracts, safety and evaluation plans | Development; runtime behavior not yet executed |
 
 ## Latest completed CI verification
 
@@ -89,6 +91,13 @@ Last fully tested snapshot: `a7a422c57f0d7b471d06e1965292e55a55d154d5`
 The successful CodeQL workflow run is not a security certification and does not prove that the repository has zero open alerts. Check the live [pull request checks](https://github.com/iamTechieAman/karyapilot-skills/pull/1) for the latest documentation-cleanup commit. A historical clear-text logging review thread is marked resolved/outdated; the current alert inventory still requires a maintainer review.
 
 These are static/helper tests. ProofLoop, EvidenceBrief and Agent Interop behavioral evaluation, AI-agent behavior for InvoiceBridge/SupplyChain, live runtime compatibility and production/domain sign-off remain untested. See [release readiness](docs/RELEASE_READINESS_2026-12-19.md) and [repository operations map](docs/REPOSITORY_MAP.md).
+
+## Prompt and skill catalogues
+
+- **112 original prompt templates** across 28 professional domains: [browse the prompt library](prompt-library/README.md).
+- **112 skill blueprints** across 28 domains: [browse the blueprint registry](catalog/README.md). Blueprints are proposals, not shipped skills.
+- Catalogue status, originality limits and the long-term 100,000-entry capacity roadmap: [catalogue strategy](docs/PROMPT_AND_SKILL_CATALOG_STRATEGY.md).
+- PromptFoundry provides reusable prompt design and evaluation instructions. It does not guarantee model quality or runtime compatibility.
 
 ## Global domain coverage
 
@@ -113,7 +122,7 @@ The portable skill package is the source of truth. Host-specific files are optio
 |---|---|
 | Agent Skills open format | Used as the portable package structure |
 | Google Antigravity | Workspace specialist-agent definitions included; TenderLens has historical synthetic live-test evidence; new skills not live-tested here |
-| Claude Code | Not live-tested for this portfolio |
+| Claude Code | Static export for 7 skills and 13 subagents is in CI; live runtime NOT TESTED |
 | Cursor | Not live-tested for this portfolio |
 | OpenAI Codex | Not live-tested for this portfolio |
 | ChatGPT | Not live-tested for this portfolio |
@@ -123,11 +132,14 @@ Read [AI Runtime Compatibility](docs/AI_RUNTIME_COMPATIBILITY.md). Do not interp
 
 ## Repository engineering
 
-- .agents/skills/ — portable Agent Skills and supporting files.
+- .agents/skills/ — portable Agent Skills and supporting files (including PromptFoundry).
 - .agents/agents/ — optional Antigravity workspace specialists.
 - scripts/validate_repository.py — repository, skill, agent, link and secret-hygiene checks.
 - scripts/package_skill.py — safe reproducible ZIP packaging and SHA-256 generation.
 - scripts/test_quality_tools.py — validator and packager regression tests.
+- scripts/test_agent_catalog.py — static checks for all 13 workspace agent definitions.
+- scripts/test_knowledge_catalog.py — prompt/blueprint integrity, uniqueness and near-duplicate checks.
+- scripts/export_claude_code.py — creates Claude Code skills and 13 subagent files from canonical sources; static export is not a live runtime test.
 - .github/workflows/skill-quality.yml — pull-request tests and free installable ZIP artifacts.
 - .github/workflows/codeql.yml — scheduled and pull-request static analysis.
 - .github/dependabot.yml — dependency update proposals.
