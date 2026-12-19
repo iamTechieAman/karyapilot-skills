@@ -9,6 +9,18 @@
 | SupplyChain Signal 0.1.0 | Validator and package passed; helper suite 27/27 passed | AI skill behavior NOT RUN | UNDER DEVELOPMENT |
 | Agent Interop 0.1.0 | Validator and package passed | 15 scenarios documented, NOT RUN | UNDER DEVELOPMENT |
 
+## Latest verification — current PR head
+
+Current head: `a7a422c57f0d7b471d06e1965292e55a55d154d5`
+
+- Quality CI: **SUCCESS** — [run #13](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779209).
+- CodeQL workflow: **SUCCESS** — [run #11](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779228).
+- Repository validator: 6 skills, 13 agents, 0 errors, 0 warnings.
+- Factory: 16 tests passed; InvoiceBridge: 26 helper tests passed; SupplyChain: 27 helper tests passed.
+- All six packages and SHA-256 manifests generated; artifact ID `17308100698`, expires 18 January 2027.
+
+A successful CodeQL workflow does not certify absence of security alerts. The maintainer must review the current Security alert inventory; a historical clear-text logging review thread is marked resolved/outdated.
+
 ## CI evidence
 
 - Quality CI: SUCCESS — commit `7908f84cc4872bb4fdb3e65366c840a219577ac2`, run [50482274906](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274906).
