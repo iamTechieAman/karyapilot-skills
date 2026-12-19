@@ -1,7 +1,7 @@
 # Agent Configuration and Skill Support Matrix
 
 **Review:** 19 December 2026  
-**Scope:** 13 workspace agent definition files under `.agents/agents/`.
+**Scope:** 13 workspace agent definition files under `.agents/agents/`. PromptFoundry is an additional skill package and is linked to the orchestrator, skill architect and technical writer.
 
 ## What PASS means
 
@@ -13,7 +13,7 @@ The repository quality workflow parses and validates every agent's YAML frontmat
 
 | Workspace agent | Intended responsibility | Linked skill packages | Static configuration test |
 |---|---|---|---|
-| accessibility-reviewer | Accessibility, inclusive language, assistive use and output usability | Agent Interop | PASS after CI |
+| accessibility-reviewer | Accessibility, inclusive language, assistive use and output usability | Agent Interop | STATIC CHECK INCLUDED; current follow-up CI pending |
 | customer-discovery | User interviews, workflow evidence and demand validation planning | EvidenceBrief | PASS after CI |
 | data-governance-reviewer | Data minimization, privacy boundary and governance review | ProofLoop, Agent Interop | PASS after CI |
 | domain-researcher | Standards, official sources and jurisdiction-specific research | EvidenceBrief | PASS after CI |
@@ -37,6 +37,7 @@ The repository quality workflow parses and validates every agent's YAML frontmat
 | SupplyChain Signal | PASS | PASS — 27 tests | NOT RUN in target AI runtimes |
 | TenderLens India | PASS | Historical checks only | New runtime behavior NOT RUN; historical Antigravity evidence dated 2 December 2026 |
 | Agent Interop | PASS | No dedicated deterministic helper suite | NOT RUN — 15 scenarios documented |
+| PromptFoundry | Added in follow-up PR; CI validation pending | Prompt catalogue tested separately | NOT RUN — 15 scenarios documented |
 
 ## Runtime support status
 
@@ -49,3 +50,9 @@ The repository quality workflow parses and validates every agent's YAML frontmat
 ## Evidence required to upgrade a status to LIVE-TESTED
 
 Record the agent/skill version, product and exact client version, model/provider, OS, fixture hash, test ID, date, actual tool capabilities exposed, observed output, negative test, run evidence and known limitations. A static parser, README statement or vendor's generic format support is not a live behavior test.
+
+
+## Follow-up status
+
+PromptFoundry is the seventh skill package in the follow-up branch. Three agents—karyapilot-orchestrator, skill-architect and technical-writer—reference it for orchestration, prompt design and documentation work. The follow-up CI suite statically validates those links. This does not mean those three agents have run PromptFoundry or that any Claude/Antigravity runtime behavior has been live-tested.
+
