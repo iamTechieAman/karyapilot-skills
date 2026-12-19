@@ -1,7 +1,7 @@
 name: Bug report
 description: Report a reproducible defect in a KaryaPilot skill or repository tool.
 title: "[Bug]: "
-labels: ["bug", "needs-triage"]
+labels: ["bug"]
 body:
   - type: input
     id: component
