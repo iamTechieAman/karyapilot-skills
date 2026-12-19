@@ -58,13 +58,13 @@ All packages are free and open. Development status means the package is availabl
 | [TenderLens India](.agents/skills/tenderlens-india/) | Public procurement — India region pack | Indian tender, corrigendum, bid evidence and eligibility analysis | Regional skill; historical Antigravity test evidence dated 2026-12-02 |
 | [Agent Interop](.agents/skills/agent-interop/) | AI tooling and interoperability | Skill portability, runtime capability mapping, adapter design and compatibility evidence | Development; behavioral suite not yet executed |
 
-## Latest CI verification
+## Latest completed CI verification
 
-<sub>Verified against the current pull-request head on 19 December 2026.</sub>
+<sub>Latest successful code-validation snapshot: 19 December 2026. Subsequent documentation/governance cleanup commits are being re-validated by the live PR checks.</sub>
 
 **Quality CI: PASS** · **CodeQL workflow: PASS**
 
-Current PR head: `a7a422c57f0d7b471d06e1965292e55a55d154d5`
+Last fully tested snapshot: `a7a422c57f0d7b471d06e1965292e55a55d154d5`
 
 - Repository validator: **6 skills, 13 agents, 0 errors, 0 warnings**.
 - Factory regression tests: **16 passed**.
@@ -75,7 +75,7 @@ Current PR head: `a7a422c57f0d7b471d06e1965292e55a55d154d5`
 - [Latest CodeQL workflow run #11](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779228).
 - Combined package artifact: `karyapilot-free-open-skill-packages`, artifact ID `17308100698`, expires **18 January 2027**.
 
-The successful CodeQL workflow run is not a security certification and does not prove that the repository has zero open alerts. A historical clear-text logging review thread is marked resolved/outdated; the current alert inventory still requires a maintainer review.
+The successful CodeQL workflow run is not a security certification and does not prove that the repository has zero open alerts. Check the live [pull request checks](https://github.com/iamTechieAman/karyapilot-skills/pull/1) for the latest documentation-cleanup commit. A historical clear-text logging review thread is marked resolved/outdated; the current alert inventory still requires a maintainer review.
 
 These are static/helper tests. ProofLoop, EvidenceBrief and Agent Interop behavioral evaluation, AI-agent behavior for InvoiceBridge/SupplyChain, live runtime compatibility and production/domain sign-off remain untested. See [release readiness](docs/RELEASE_READINESS_2026-12-19.md) and [repository operations map](docs/REPOSITORY_MAP.md).
 
