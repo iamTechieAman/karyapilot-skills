@@ -9,11 +9,15 @@
 - Default branch: main.
 - Repository metadata reports admin/maintain/push permissions for the connected account.
 - GitHub App installation selection is set to all repositories.
-- The repository rulesets list endpoint returned an empty array at review time.
+- A previous repository rulesets listing returned an empty array; this alone does not establish whether classic branch protection is active.
 - The classic branch-protection endpoint for main returned HTTP 403 because the current connected GitHub App does not expose the Administration permission required to read that endpoint.
 - No native branch-protection write operation is available through the connected GitHub tool set.
 
 **Conclusion:** Main-branch protection is NOT CONFIRMED. An empty rulesets list does not prove that classic branch protection is absent. Do not claim main is protected until GitHub settings show an active rule and an API read confirms it.
+
+## Latest verification note — 19 December 2026
+
+The connected GitHub App returned HTTP 403 (`Resource not accessible by integration`) when reading `branches/main/protection`. Repository metadata reports admin access, but the managed GitHub App connection does not expose the Administration permission required by this endpoint. The available GitHub connector actions do not include a native branch-protection/ruleset write action. Therefore this runbook is the exact manual configuration plan; no rule is claimed to have been applied.
 
 ## Permission required
 
