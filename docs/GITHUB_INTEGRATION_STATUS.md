@@ -25,7 +25,7 @@ The follow-up PR adds:
 - A Claude Code static export bridge for canonical skills and 13 subagent definitions.
 - CI packaging and per-skill SHA-256 artifacts for PromptFoundry.
 
-Do not mark those follow-up checks passed until the exact current PR-head workflow completes successfully. A successful CodeQL workflow is not a security certification or a zero-alert guarantee. The current code-scanning alert inventory still requires maintainer review.
+Follow-up Quality CI and CodeQL passed on PR #3 head `3f5586b69ddf57029f88678c32de79aaae38692d`: Quality run #29 and CodeQL run #27. Quality verified 7 skills/13 agents with zero errors/warnings; factory 16, agent config 4, catalogue 9, Claude export 6, InvoiceBridge 26 and SupplyChain 27 tests passed. Seven ZIPs/checksums were uploaded as artifact `17308693937`, expiring 18 January 2027. PR #3 remains a draft pending review/merge. A successful CodeQL workflow is not a security certification or zero-alert guarantee. A successful CodeQL workflow is not a security certification or a zero-alert guarantee. The current code-scanning alert inventory still requires maintainer review.
 
 ## Runtime and behavior limits
 
