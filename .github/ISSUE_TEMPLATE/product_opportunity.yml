@@ -1,7 +1,7 @@
 name: Global product opportunity
 description: Propose a real workflow problem in any country, industry, language or technology.
 title: "[Opportunity]: "
-labels: ["enhancement", "discovery"]
+labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
