@@ -9,19 +9,18 @@
 | SupplyChain Signal 0.1.0 | Validator and package passed; helper suite 27/27 passed | AI skill behavior NOT RUN | UNDER DEVELOPMENT |
 | Agent Interop 0.1.0 | Validator and package passed | 15 scenarios documented, NOT RUN | UNDER DEVELOPMENT |
 
-## Latest verification — current follow-up PR head
+## Latest verification — merged main release
 
-Current head: `3f5586b69ddf57029f88678c32de79aaae38692d`
-
-- Quality CI: **SUCCESS** — [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005009).
-- CodeQL workflow: **SUCCESS** — [run #27](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005038).
-- Repository validator: 7 skills, 13 agents, 0 errors, 0 warnings.
-- Factory: 16 passed; agent configs: 4 passed; catalog integrity: 9 passed; Claude export: 6 passed.
+- Main commit: `5f38af8c79192f33e722d504be7217e035f2f6c0`.
+- PR #1 (global/open-source expansion) and PR #3 (PromptFoundry/Claude export) are merged.
+- Quality CI: **SUCCESS** — [PR #3 head run #31](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159906).
+- CodeQL: **SUCCESS** — [PR #3 head run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159908).
+- Main push quality: **SUCCESS** — [run 50486300255](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300255).
+- Main push CodeQL: [run 50486300314](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300314); check live status before calling it complete.
+- Validator: 7 skills, 13 agents, 0 errors, 0 warnings.
+- Factory: 16 passed; agent configs: 4 passed; catalogue: 9 passed; Claude export: 6 passed.
 - InvoiceBridge: 26 helper tests passed; SupplyChain: 27 helper tests passed.
-- All seven packages built; artifact ID `17308693937`, expires 18 January 2027.
-- PromptFoundry behavior and live Claude runtime execution remain NOT RUN.
-
-A successful CodeQL workflow does not certify absence of security alerts. Review the current Security alert inventory separately.
+- All seven package ZIPs built; artifact ID `17309102634`, expires 18 January 2027.
 
 ## CI evidence
 
@@ -48,6 +47,6 @@ All packages are distributed free under MIT. Sponsorship is optional and does no
 3. Perform independent security, data-governance, domain and accessibility reviews where relevant.
 4. Test each advertised runtime/client/model combination; do not infer support from file format.
 5. Complete GitHub Sponsors account onboarding and enable repository Sponsorship if the owner wants the Sponsor button live.
-6. Confirm native `main` branch protection in GitHub settings/API before merge.
+6. Configure and verify native `main` branch protection before future production merges; current state remains NOT CONFIRMED.
 
 A successful static/helper CI run does not mean all skills are production-ready or universally runtime-compatible.
