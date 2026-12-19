@@ -55,6 +55,18 @@ A successful CodeQL workflow is not a security certification or a proof that all
 - Follow-up CI now includes the workspace agent configuration suite, prompt/blueprint catalogue integrity and near-duplicate hygiene tests, Claude exporter tests and PromptFoundry ZIP packaging.
 - Follow-up validation must be judged from the current follow-up PR head, not from the earlier six-package artifact.
 
+## Follow-up CI verification — current head
+
+Verified PR head: `3f5586b69ddf57029f88678c32de79aaae38692d`
+
+- Quality CI: PASS — [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005009).
+- CodeQL workflow: PASS — [run #27](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486005038).
+- Repository validator: 7 skills, 13 agents, 0 errors, 0 warnings.
+- Factory: 16 passed; agent configuration suite: 4 passed; prompt/blueprint integrity suite: 9 passed; Claude export suite: 6 passed.
+- InvoiceBridge helper: 26 passed; SupplyChain helper: 27 passed.
+- Seven ZIPs and SHA-256 sidecars built; artifact ID `17308693937`, expires 18 January 2027.
+- Claude exporter confirmed a static export plan for 7 skills and 13 subagents; no Claude runtime was launched.
+
 ## Outstanding evidence
 
 - ProofLoop 21 behavioral scenarios: NOT RUN.
