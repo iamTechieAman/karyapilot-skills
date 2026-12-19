@@ -1,61 +1,89 @@
 # GitHub Integration and Governance Status
 
 **Repository:** `iamTechieAman/karyapilot-skills`  
-**Review date:** 19 December 2026  
 **Default branch:** `main`  
-**Merged PR #1:** https://github.com/iamTechieAman/karyapilot-skills/pull/1  
-**Follow-up branch:** `feat/promptfoundry-claude-code-export`
+**Current main commit:** `5f38af8c79192f33e722d504be7217e035f2f6c0`  
+**Review date:** 19 December 2026
 
-## Repository and main-branch status
+## Main-branch delivery status
 
-- Repository is public; default branch is `main`.
-- The global open-source expansion, 6 initial skill packages, 13 specialist-agent definitions, 112 prompt templates and 112 skill blueprints are now merged into `main`.
-- PR #1 was merged at commit `9e396db9cfe0a433a0e88a92bc8efa14c3cbeabf`.
-- PromptFoundry, the Claude Code export bridge, expanded CI checks and catalogue governance are being delivered in a separate follow-up PR to avoid replaying the already merged large change.
-- Follow the live [repository](https://github.com/iamTechieAman/karyapilot-skills) and [pull requests](https://github.com/iamTechieAman/karyapilot-skills/pulls) for exact current refs.
+The global/open-source expansion is merged to `main`.
 
-## Quality and security evidence
+- [PR #1 — global open-source expansion](https://github.com/iamTechieAman/karyapilot-skills/pull/1): MERGED.
+- [PR #3 — PromptFoundry and Claude Code export](https://github.com/iamTechieAman/karyapilot-skills/pull/3): MERGED.
+- Main commit: `5f38af8c79192f33e722d504be7217e035f2f6c0`.
 
-The initial merged main release passed quality and CodeQL workflows on its PR head. The initial quality test evidence covered 6 skills, 13 workspace-agent configurations, 16 factory tests, 26 InvoiceBridge helper tests and 27 SupplyChain helper tests; the exact CI run and artifact are listed in the merged PR #1.
+## Current catalogue inventory
 
-The follow-up PR adds:
-- PromptFoundry as the seventh skill package.
-- Static configuration tests for all workspace-agent definitions.
-- Prompt and blueprint count, schema, ID and similarity-hygiene checks.
-- A Claude Code static export bridge for canonical skills and 13 subagent definitions.
-- CI packaging and per-skill SHA-256 artifacts for PromptFoundry.
+| Asset type | Count | Meaning |
+|---|---:|---|
+| Portable Agent Skill packages | 7 | Six original packages plus PromptFoundry |
+| Workspace specialist agents | 13 | Antigravity/workspace agent definitions; statically validated, not all live-run |
+| Prompt templates | 112 | 28 domains × 4 starter prompt patterns |
+| Skill blueprints | 112 | 28 domains × 4 proposals; not installable skills |
+| Claude Code export | 7 skills + 13 subagents | Static local export bridge; not live runtime proof |
 
-Follow-up Quality CI and CodeQL passed on PR #3 head `3f5586b69ddf57029f88678c32de79aaae38692d`: Quality run #29 and CodeQL run #27. Quality verified 7 skills/13 agents with zero errors/warnings; factory 16, agent config 4, catalogue 9, Claude export 6, InvoiceBridge 26 and SupplyChain 27 tests passed. Seven ZIPs/checksums were uploaded as artifact `17308693937`, expiring 18 January 2027. PR #3 remains a draft pending review/merge. A successful CodeQL workflow is not a security certification or zero-alert guarantee. A successful CodeQL workflow is not a security certification or a zero-alert guarantee. The current code-scanning alert inventory still requires maintainer review.
+The project does **not** claim 100,000 items. The long-term catalogue strategy requires distinct workflows, provenance, tests and maintenance before adding more entries.
 
-## Runtime and behavior limits
+## Latest successful follow-up validation
+
+Verified on PR #3 head `49db32308887bf6b629ee1d99fed124e16e417cc`, merged unchanged into main:
+
+- Quality CI: **SUCCESS** — [run #31](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159906).
+- CodeQL workflow: **SUCCESS** — [run #29](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486159908).
+- Repository validator: 7 skills, 13 agents, 0 errors, 0 warnings.
+- Factory regression: 16 passed.
+- Agent configuration suite: 4 passed.
+- Prompt/blueprint catalogue integrity suite: 9 passed.
+- Claude export suite: 6 passed; static export check found 7 skills and 13 subagents.
+- InvoiceBridge AP helper: 26 passed; SupplyChain Signal helper: 27 passed.
+- All 7 packages and SHA-256 sidecars built.
+
+Artifact: `karyapilot-free-open-skill-packages`, ID `17309102634`, digest `sha256:ec06cb757110eb6e1d67f96692ef82e5d47676c7456ea47410e30d40c3aa99ef`, expires **18 January 2027**.
+
+The main-branch push also triggered fresh CI: Quality run [50486300255](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300255) is SUCCESS. CodeQL run [50486300314](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50486300314) was still in progress at the time of this review; see its live status.
+
+## Runtime behavior and product-readiness boundaries
 
 - ProofLoop: 21 behavioral scenarios NOT RUN.
 - EvidenceBrief: 18 behavioral scenarios NOT RUN.
 - Agent Interop: 15 behavioral scenarios NOT RUN.
 - PromptFoundry: 15 behavioral scenarios NOT RUN.
-- InvoiceBridge/SupplyChain AI-agent behavior NOT RUN; only deterministic helper suites have pass evidence.
-- The 13 Antigravity agent definitions can be statically configuration-tested; this is not proof each agent has run live.
-- Claude Code export files are generated locally from canonical sources. Static export validation is not live Claude Code behavior testing.
-- New portfolio live compatibility is not established for Claude Code, claude.ai, Claude API, Cursor, Codex, ChatGPT, Gemini or all other hosts.
-- Customer interviews, observed pilots, professional sign-off and marketplace publication are not claimed.
+- InvoiceBridge and SupplyChain AI-agent behavior NOT RUN; their deterministic helper suites passed.
+- The 13 agents' YAML, tool contracts and skill references are statically validated. This is not evidence that each agent was launched or completed a task.
+- Claude exporter creates local `.claude/skills/` and `.claude/agents/` files. Static export tests passed; Claude Code itself was not launched.
+- New portfolio live compatibility is not established for Claude Code, claude.ai, Claude API, Antigravity, Cursor, Codex, ChatGPT, Gemini or all other hosts.
+- Customer interviews, observed pilots, domain-professional sign-off and marketplace publication are not claimed.
 
 ## Main branch protection — NOT CONFIRMED
 
-The classic branch-protection API read for `main` returned HTTP 403 because the connected GitHub App does not expose the Administration permission needed to inspect that endpoint. The available GitHub connector has no native branch-protection write operation.
+The classic branch-protection API read for `main` returned HTTP 403 because the connected GitHub App does not expose the Administration permission needed to inspect this endpoint. The available integration has no native branch-ruleset write action.
 
-Do not report `main` as protected until an active ruleset is confirmed in GitHub settings or through an authorized API. Use [the branch protection runbook](GITHUB_BRANCH_PROTECTION_AND_SECURITY.md) for the exact configuration.
+Do not claim `main` is protected until an active ruleset is verified in GitHub Settings or through an authorized API. Configure protection before future production merges:
+- Require a pull request.
+- Require `static-quality` and `CodeQL analysis`.
+- Require conversations to be resolved.
+- Block force pushes and branch deletion.
+- Include administrators / prevent bypass.
+- Require an independent approval only when a second reviewer is available.
 
-## Sponsorship — configured, not live-confirmed
+Exact steps: [Branch Protection and Security Runbook](GITHUB_BRANCH_PROTECTION_AND_SECURITY.md).
 
-- `.github/FUNDING.yml` is on `main` after PR #1.
-- Repository Sponsorship must still be enabled in GitHub settings.
+## Sponsorship — configured, activation pending
+
+- `.github/FUNDING.yml` is now present on `main`.
+- Repository Sponsorship feature must be enabled in GitHub settings.
 - The maintainer's GitHub Sponsors profile must complete approval and payout/tax onboarding.
-- Optional sponsorship never gates skill access, contributions, review priority or roadmap influence.
+- Sponsorship remains optional and never gates product access or contributions.
 
-## Remaining maintainer controls
+## Repository About panel
 
-1. Configure and verify native rules for `main`.
-2. Review current GitHub Security alerts and resolve active findings with evidence.
-3. Complete GitHub Sponsors onboarding and repository Sponsorship activation if desired.
-4. Run all remaining behavioral and named-runtime tests before production release.
-5. Obtain independent review for security, domain, data governance and accessibility work where appropriate.
+The repository description, website and topics are GitHub metadata separate from README content. They still require editing in the repository About gear; see the handoff details in the final maintainer notes. The README itself is already globally positioned.
+
+## Maintainer follow-through
+
+1. Enable and verify native branch rules.
+2. Review the current GitHub Security alert inventory separately; a passing CodeQL workflow is not proof of zero alerts.
+3. Complete GitHub Sponsors onboarding and repository Sponsor-button activation if desired.
+4. Execute outstanding behavioral and named-runtime tests before production releases.
+5. Obtain independent security, domain, data-governance and accessibility reviews where relevant.
