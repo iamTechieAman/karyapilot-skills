@@ -45,6 +45,17 @@ Optional sponsorship helps maintainers pay for research, testing, infrastructure
 | Releases and verification | [Release readiness](docs/RELEASE_READINESS_2026-12-19.md) · [Build report](BUILD_REPORT_2026-12-19.md) |
 | Repository governance | [Repository map](docs/REPOSITORY_MAP.md) · [Branch protection runbook](docs/GITHUB_BRANCH_PROTECTION_AND_SECURITY.md) |
 
+## Skills, prompts and AI capability library
+
+- [Claude Skills installation guide](docs/CLAUDE_SKILLS_GUIDE.md) — install portable skill folders in Claude Code and understand claude.ai/API requirements.
+- [Agent validation matrix](docs/AGENT_VALIDATION_MATRIX.md) — configuration-test scope and runtime evidence for all 13 workspace agents.
+- [AI intelligence playbook](docs/AI_INTELLIGENCE_PLAYBOOK.md) — how context, evidence, tools, validation and human judgement improve AI task performance.
+- [Fieldwise Prompt Library](prompt-library/README.md) — **112 original prompt templates** spanning 28 professional domains.
+- [Global Skill Blueprint Registry](catalog/README.md) — **112 skill blueprints** across the same 28 domains; these are proposals, not shipped skills.
+- [Prompt dataset](prompt-library/prompts.json) · [Skill blueprint dataset](catalog/skill-blueprints.json).
+
+The current library is a curated starting collection, not 100,000 complete, tested skills. New work is accepted when it has distinct purpose, source/license hygiene, safety boundaries and tests.
+
 ## Current skill portfolio
 
 All packages are free and open. Development status means the package is available for evaluation and contributions; it does not imply production certification or live compatibility with every AI client.
@@ -89,6 +100,10 @@ The product factory is open to opportunities from all fields, not just business 
 - **Human and knowledge sectors:** healthcare administration, education, research, HR, media, design, retail, hospitality and personal productivity.
 
 See [Global Domain Taxonomy](docs/GLOBAL_DOMAIN_TAXONOMY.md) and [Portfolio Roadmap](docs/PORTFOLIO_ROADMAP_2026-12-19.md). These are research areas—not claims that every sector's skill has already been built or validated.
+
+## Agent configuration test status
+
+All 13 workspace agent definitions now have explicit relevant skill links. CI checks their YAML identity, description, tool/model policy, and the existence of each linked skill folder. This is a **static configuration test**, not a live LLM runtime test. See [Agent Validation Matrix](docs/AGENT_VALIDATION_MATRIX.md) for the exact meaning of PASS and the unrun behavior tests.
 
 ## AI runtime and technology compatibility
 
