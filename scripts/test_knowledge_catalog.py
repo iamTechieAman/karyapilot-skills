@@ -40,6 +40,20 @@ class KnowledgeCatalogTests(unittest.TestCase):
                 self.assertIn("NOT_LIVE_TESTED", item["runtime_status"])
                 self.assertIn("human", item["prompt"].lower())
 
+    def test_near_duplicate_prompts_are_flagged(self):
+        # A conservative token-set Jaccard check catches very close copies.
+        # It is catalogue hygiene, not a plagiarism or copyright certification.
+        token_sets = [
+            set(re.findall(r"[a-z0-9]+", item["prompt"].lower()))
+            for item in PROMPTS["entries"]
+        ]
+        for i, left in enumerate(token_sets):
+            for j in range(i + 1, len(token_sets)):
+                right = token_sets[j]
+                union = left | right
+                similarity = len(left & right) / len(union) if union else 1.0
+                self.assertLess(similarity, 0.90, f"near-duplicate prompts: {PROMPTS['entries'][i]['id']} / {PROMPTS['entries'][j]['id']}")
+
     def test_every_domain_has_multiple_prompts(self):
         counts = Counter(x["domain"] for x in PROMPTS["entries"])
         self.assertGreaterEqual(len(counts), 20)
