@@ -1,48 +1,63 @@
-# GitHub Integration Status
+# GitHub Integration and Governance Status
 
 **Repository:** `iamTechieAman/karyapilot-skills`  
 **Review date:** 19 December 2026  
-**Verified commit:** `7908f84cc4872bb4fdb3e65366c840a219577ac2`
+**Default branch:** `main`  
+**Working branch:** `feat/karyapilot-foundry-expansion`  
+**Current PR head:** `a7a422c57f0d7b471d06e1965292e55a55d154d5`
 
-## Confirmed repository integration
+## Repository identity and access
 
-- Repository is public and available to the connected GitHub App.
-- Feature branch: `feat/karyapilot-foundry-expansion`.
-- Open draft PR #1: https://github.com/iamTechieAman/karyapilot-skills/pull/1
-- 11 commits ahead of `main`; the default branch has not been changed.
-- Root and each of the six standalone skill packages have MIT LICENSE files.
-- Six portable skills form the proposed global portfolio: ProofLoop, EvidenceBrief, InvoiceBridge AP, SupplyChain Signal, TenderLens India (regional pack), and Agent Interop.
+- Visibility: Public.
+- Default branch: `main`.
+- The connected GitHub account reports admin, maintain, push and pull permissions.
+- Current change set is in draft PR #1; `main` has not been changed.
+- Comparison: 13 commits ahead, 0 behind; 113 files changed.
+- PR: https://github.com/iamTechieAman/karyapilot-skills/pull/1
 
-## Latest checks
+## Current CI evidence — exact current PR head
 
-- Quality CI: SUCCESS — run [50482274906](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274906).
-- CodeQL Security Analysis: SUCCESS — run [50482274918](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274918).
+- Quality CI: **SUCCESS** — run [50482779209](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779209).
+- CodeQL Security Analysis workflow: **SUCCESS** — run [50482779228](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779228).
+- Repository validator: 6 skills, 13 agents, 0 errors, 0 warnings.
 - Factory regression tests: 16 passed.
 - InvoiceBridge AP helper tests: 26 passed.
 - SupplyChain Signal helper tests: 27 passed.
-- All six installable ZIPs and SHA-256 manifests were built and uploaded.
-- Combined artifact: `karyapilot-free-open-skill-packages`, artifact ID `17308055033`, expires 18 January 2027.
+- All six ZIP packages and SHA-256 files built and uploaded.
+- Combined artifact: `karyapilot-free-open-skill-packages`, artifact ID `17308100698`, expires 18 January 2027.
 
-## Sponsorship state
+A passing CodeQL workflow is not a security certification or a zero-alert guarantee. A historical clear-text logging review thread on `scripts/validate_repository.py` is marked resolved and outdated. The current code-scanning alert inventory has not been verified through this connection and must be reviewed by the maintainer in GitHub Security.
 
-**Configuration prepared; sponsor button not yet confirmed live.**
+## Main branch protection — NOT CONFIRMED
 
-The `FUNDING.yml` file is present on the feature branch. It must reach the default branch before GitHub can use it for the repository Sponsor button. The repository's Sponsorship feature must also be enabled and the maintainer's GitHub Sponsors profile must complete account-level review/onboarding. A funding file does not complete the personal application, payout/tax onboarding or approval process.
+The classic branch-protection API read for `main` returned HTTP 403: the connected GitHub App does not have the Administration permission required to inspect that endpoint. A previous ruleset listing was empty, but that does not establish classic branch-protection state. The connector also has no native branch-protection write action.
 
-The official project remains free. Sponsorship is optional and never unlocks skills, updates, priority review or support guarantees. Costs from third-party AI providers, APIs, cloud hosts and software are outside this repository's control.
+**Do not report `main` as protected until the settings page or an authorized API confirms an active rule.**
 
-## Branch protection state
+Recommended rule configuration and manual setup are documented in [GITHUB_BRANCH_PROTECTION_AND_SECURITY.md](GITHUB_BRANCH_PROTECTION_AND_SECURITY.md).
 
-Native `main` protection remains **NOT CONFIRMED**:
-- Rulesets listing returned an empty list at the last check.
-- Classic branch-protection read returned HTTP 403 because the connected GitHub App lacks the Administration permission needed for that endpoint.
-- Selecting "all repositories" does not grant Administration permission.
+## Sponsorship — configured, not live-confirmed
 
-See [GITHUB_BRANCH_PROTECTION_AND_SECURITY.md](GITHUB_BRANCH_PROTECTION_AND_SECURITY.md) for the permission request and exact target rules.
+- `.github/FUNDING.yml` contains `github: [iamTechieAman]` on the feature branch.
+- The file must be merged into `main`.
+- Repository Sponsorship must be enabled in GitHub settings.
+- The maintainer must complete and receive approval for the GitHub Sponsors profile and payout/tax onboarding.
+- Optional sponsorship never gates access, skills, contribution, support priority or roadmap influence.
 
-## Pending owner actions
+No account-level approval or live Sponsor button is claimed.
 
-1. Complete GitHub Sponsors profile review and enable the repository Sponsorship feature.
-2. Enable/re-authorize GitHub App Administration read/write if native branch protection is to be automated through the connector.
-3. Review and merge the draft PR when the owner is satisfied with remaining behavior/runtime and independent-review gates.
-4. Publish packages only to directories that permit free MIT-licensed distribution; no marketplace submission is recorded.
+## Open-source and contribution controls
+
+- Root repository and six standalone skill folders include MIT LICENSE files.
+- CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CODEOWNERS, pull request template, issue forms, Dependabot and CI workflows are present in the proposed branch.
+- Issue forms use existing repository labels only; verify label names before adding new form defaults.
+- CODEOWNERS records the owner as a reviewer, but does not replace native branch protection or independent review.
+
+## Remaining owner actions
+
+1. Enable a native ruleset for `main` using the runbook.
+2. Review current Security alerts; resolve any active finding with code evidence, not only a passing workflow.
+3. Complete GitHub Sponsors account approval/onboarding and enable repository Sponsorship if desired.
+4. Run outstanding behavioral and runtime tests listed in the release-readiness report.
+5. Obtain independent review where available, then mark the PR ready and merge when satisfied.
+
