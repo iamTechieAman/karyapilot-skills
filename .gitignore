@@ -41,3 +41,26 @@ dist/
 coverage/
 .pytest_cache/
 .mypy_cache/
+
+# Generated local Claude Code exports (canonical source remains under .agents/)
+.claude/agents/accessibility-reviewer.md
+.claude/agents/customer-discovery.md
+.claude/agents/data-governance-reviewer.md
+.claude/agents/domain-researcher.md
+.claude/agents/karyapilot-orchestrator.md
+.claude/agents/market-intelligence.md
+.claude/agents/problem-miner.md
+.claude/agents/product-strategist.md
+.claude/agents/qa-evaluator.md
+.claude/agents/release-growth-auditor.md
+.claude/agents/security-redteam.md
+.claude/agents/skill-architect.md
+.claude/agents/technical-writer.md
+.claude/skills/agent-interop/
+.claude/skills/evidencebrief/
+.claude/skills/invoicebridge-ap/
+.claude/skills/proofloop-agent-auditor/
+.claude/skills/promptfoundry/
+.claude/skills/supplychain-signal/
+.claude/skills/tenderlens-india/
+.claude/karyapilot-export-manifest.json
