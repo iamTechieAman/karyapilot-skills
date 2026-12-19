@@ -43,7 +43,7 @@ Optional sponsorship helps maintainers pay for research, testing, infrastructure
 | Product lifecycle and QA | [Factory operating system](docs/FACTORY_OPERATING_SYSTEM.md) · [Quality gates](docs/FACTORY_QUALITY_GATES.md) |
 | Global domains and runtime support | [Domain taxonomy](docs/GLOBAL_DOMAIN_TAXONOMY.md) · [Runtime compatibility](docs/AI_RUNTIME_COMPATIBILITY.md) |
 | Releases and verification | [Release readiness](docs/RELEASE_READINESS_2026-12-19.md) · [Build report](BUILD_REPORT_2026-12-19.md) |
-| Repository governance | [Repository map](docs/REPOSITORY_MAP.md) · [Branch protection runbook](docs/GITHUB_BRANCH_PROTECTION_AND_SECURITY.md) |
+| Repository governance | [Repository map](docs/REPOSITORY_MAP.md) · [Agent validation matrix](docs/AGENT_VALIDATION_MATRIX.md) · [Branch protection runbook](docs/GITHUB_BRANCH_PROTECTION_AND_SECURITY.md) |
 | Prompt and skill catalogues | [112 prompt templates](prompt-library/README.md) · [112 skill blueprints](catalog/README.md) · [Growth strategy](docs/PROMPT_AND_SKILL_CATALOG_STRATEGY.md) |
 
 ## Skills, prompts and AI capability library
