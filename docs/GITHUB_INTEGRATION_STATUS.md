@@ -4,7 +4,7 @@
 **Review date:** 19 December 2026  
 **Default branch:** `main`  
 **Working branch:** `feat/karyapilot-foundry-expansion`  
-**Current PR head:** `a7a422c57f0d7b471d06e1965292e55a55d154d5`
+**Last fully CI-verified snapshot:** `a7a422c57f0d7b471d06e1965292e55a55d154d5`
 
 ## Repository identity and access
 
@@ -12,10 +12,10 @@
 - Default branch: `main`.
 - The connected GitHub account reports admin, maintain, push and pull permissions.
 - Current change set is in draft PR #1; `main` has not been changed.
-- Comparison: 13 commits ahead, 0 behind; 113 files changed.
+- PR file/commit counts change as the branch is updated; use the live PR for authoritative counts.
 - PR: https://github.com/iamTechieAman/karyapilot-skills/pull/1
 
-## Current CI evidence — exact current PR head
+## Latest completed CI evidence — tested snapshot
 
 - Quality CI: **SUCCESS** — run [50482779209](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779209).
 - CodeQL Security Analysis workflow: **SUCCESS** — run [50482779228](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779228).
@@ -26,7 +26,7 @@
 - All six ZIP packages and SHA-256 files built and uploaded.
 - Combined artifact: `karyapilot-free-open-skill-packages`, artifact ID `17308100698`, expires 18 January 2027.
 
-A passing CodeQL workflow is not a security certification or a zero-alert guarantee. A historical clear-text logging review thread on `scripts/validate_repository.py` is marked resolved and outdated. The current code-scanning alert inventory has not been verified through this connection and must be reviewed by the maintainer in GitHub Security.
+Documentation/governance cleanup commits were added after this tested snapshot and triggered fresh CI/CodeQL runs; check the live PR checks for their completion. A passing CodeQL workflow is not a security certification or a zero-alert guarantee. A historical clear-text logging review thread on `scripts/validate_repository.py` is marked resolved and outdated. The current code-scanning alert inventory has not been verified through this connection and must be reviewed by the maintainer in GitHub Security.
 
 ## Main branch protection — NOT CONFIRMED
 
