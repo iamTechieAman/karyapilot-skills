@@ -135,8 +135,10 @@ def main():
         if not (root/required).is_file(): errors.append(f"missing repository file {required}")
     agent_count=len(list((root/".agents"/"agents").glob("*.md")))
     print(f"\nSkills: {len(skills)} | Agents: {agent_count} | Errors: {len(errors)} | Warnings: {len(warnings)}")
-    for warning in warnings: print("WARN:", warning)
-    for error in errors: print("ERROR:", error)
+    if warnings:
+        print(f"WARN: {len(warnings)} non-blocking checks; details are suppressed from CI logs.")
+    if errors:
+        print(f"ERROR: {len(errors)} validation checks failed. Detailed paths and matched content are intentionally not echoed to avoid leaking sensitive identifiers.")
     return 1 if errors else 0
 
 if __name__ == "__main__": sys.exit(main())

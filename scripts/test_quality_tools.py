@@ -61,6 +61,7 @@ class FactoryValidatorTests(unittest.TestCase):
             errors, warnings = validator.validate_skill(folder)
             self.assertEqual(errors, [])
             self.assertFalse(any("fewer than 8" in warning for warning in warnings))
+
     def test_agent_unknown_tool_rejected(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             agent_dir = Path(temp_dir) / ".agents" / "agents"
