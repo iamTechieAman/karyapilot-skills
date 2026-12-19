@@ -31,6 +31,20 @@ Optional sponsorship helps maintainers pay for research, testing, infrastructure
 4. Run it first with the included synthetic sample.
 5. Report issues with a safe reproduction; never upload private customer data or credentials.
 
+## Repository navigation
+
+| Need | Start here |
+|---|---|
+| First-time use | [Installation](INSTALLATION.md) |
+| Contribute or open a PR | [Contribution guide](CONTRIBUTING.md) · [PR template](.github/pull_request_template.md) |
+| Report a bug or propose a product | [Issue forms](.github/ISSUE_TEMPLATE/) |
+| Security disclosure | [Security policy](SECURITY.md) |
+| Community standards | [Code of Conduct](CODE_OF_CONDUCT.md) |
+| Product lifecycle and QA | [Factory operating system](docs/FACTORY_OPERATING_SYSTEM.md) · [Quality gates](docs/FACTORY_QUALITY_GATES.md) |
+| Global domains and runtime support | [Domain taxonomy](docs/GLOBAL_DOMAIN_TAXONOMY.md) · [Runtime compatibility](docs/AI_RUNTIME_COMPATIBILITY.md) |
+| Releases and verification | [Release readiness](docs/RELEASE_READINESS_2026-12-19.md) · [Build report](BUILD_REPORT_2026-12-19.md) |
+| Repository governance | [Repository map](docs/REPOSITORY_MAP.md) · [Branch protection runbook](docs/GITHUB_BRANCH_PROTECTION_AND_SECURITY.md) |
+
 ## Current skill portfolio
 
 All packages are free and open. Development status means the package is available for evaluation and contributions; it does not imply production certification or live compatibility with every AI client.
@@ -46,18 +60,24 @@ All packages are free and open. Development status means the package is availabl
 
 ## Latest CI verification
 
-**Quality CI: PASS** · **CodeQL Security Analysis: PASS**
+<sub>Verified against the current pull-request head on 19 December 2026.</sub>
 
-Validated on commit `7908f84cc4872bb4fdb3e65366c840a219577ac2` on 19 December 2026:
-- Repository validator and packager checks passed.
-- Factory tests: 16 passed.
-- InvoiceBridge AP helper tests: 26 passed.
-- SupplyChain Signal helper tests: 27 passed.
-- All six standalone skill ZIPs were built and included their own MIT LICENSE.
-- Combined free package artifact: [GitHub Actions run #11](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274906).
-- CodeQL: [successful run #9](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482274918).
+**Quality CI: PASS** · **CodeQL workflow: PASS**
 
-These are static/helper tests. ProofLoop, EvidenceBrief and Agent Interop behavioral evaluation, AI-agent behavior for InvoiceBridge/SupplyChain, live runtime compatibility and production/domain sign-off remain untested.
+Current PR head: `a7a422c57f0d7b471d06e1965292e55a55d154d5`
+
+- Repository validator: **6 skills, 13 agents, 0 errors, 0 warnings**.
+- Factory regression tests: **16 passed**.
+- InvoiceBridge AP deterministic helper tests: **26 passed**.
+- SupplyChain Signal deterministic helper tests: **27 passed**.
+- All six standalone skill ZIPs and SHA-256 sidecars were generated and uploaded.
+- [Latest Quality CI run #13](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779209).
+- [Latest CodeQL workflow run #11](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50482779228).
+- Combined package artifact: `karyapilot-free-open-skill-packages`, artifact ID `17308100698`, expires **18 January 2027**.
+
+The successful CodeQL workflow run is not a security certification and does not prove that the repository has zero open alerts. A historical clear-text logging review thread is marked resolved/outdated; the current alert inventory still requires a maintainer review.
+
+These are static/helper tests. ProofLoop, EvidenceBrief and Agent Interop behavioral evaluation, AI-agent behavior for InvoiceBridge/SupplyChain, live runtime compatibility and production/domain sign-off remain untested. See [release readiness](docs/RELEASE_READINESS_2026-12-19.md) and [repository operations map](docs/REPOSITORY_MAP.md).
 
 ## Global domain coverage
 
