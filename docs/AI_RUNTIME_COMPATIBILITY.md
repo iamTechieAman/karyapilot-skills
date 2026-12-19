@@ -12,12 +12,18 @@ A common SKILL.md structure is a portability aid—not a certification or guaran
 |---|---|
 | Agent Skills open format | Used as the portable package structure |
 | Google Antigravity | Workspace specialist-agent definitions included; TenderLens has historical synthetic live-test evidence; new skills not live-tested here |
-| Claude Code | Not live-tested for this portfolio |
+| Claude Code | Skill-install guide added; this portfolio not live-tested in Claude Code |
 | Cursor | Not live-tested for this portfolio |
 | OpenAI Codex | Not live-tested for this portfolio |
 | ChatGPT | Not live-tested for this portfolio |
 | MCP-compatible hosts | A skill directory is not itself an MCP server; a separate MCP server/adapter is required for tool integrations |
 | Other providers and local models | No universal execution contract |
+
+## Claude-specific installation note
+
+For Claude Code, Anthropic documents project-level custom skills in `.claude/skills/` and personal skills in `~/.claude/skills/`. claude.ai supports custom skill ZIP uploads on eligible plans with code execution enabled; Claude API skills use API-managed skill IDs and the documented execution container. These are different product surfaces with different setup requirements.
+
+KaryaPilot's [Claude Skills Guide](CLAUDE_SKILLS_GUIDE.md) explains the installation process. Documentation coverage is not live compatibility evidence: a KaryaPilot skill/client pair remains NOT LIVE-TESTED until that exact workflow is run and recorded.
 
 ## Portable-core rules
 
