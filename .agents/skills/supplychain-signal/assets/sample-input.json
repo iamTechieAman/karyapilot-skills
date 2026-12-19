@@ -1,0 +1,36 @@
+{
+  "as_of": "2026-12-19T12:00:00+05:30",
+  "policy": {
+    "quantity_tolerance": 0,
+    "late_tolerance_hours": 0,
+    "stale_update_hours": 48,
+    "required_documents": ["ASN", "PACKING_LIST"]
+  },
+  "purchase_orders": [{
+    "po_number": "PO-SYN-1001",
+    "supplier_id": "SUP-SYN-01",
+    "requested_delivery_at": "2026-12-20T17:00:00+05:30",
+    "lines": [
+      {"po_line_id": "10", "sku": "SKU-SYN-A", "unit": "EA", "ordered_quantity": 10},
+      {"po_line_id": "20", "sku": "SKU-SYN-B", "unit": "BOX", "ordered_quantity": 5}
+    ]
+  }],
+  "shipments": [{
+    "shipment_id": "SHP-SYN-01",
+    "po_number": "PO-SYN-1001",
+    "supplier_id": "SUP-SYN-01",
+    "estimated_arrival_at": "2026-12-20T12:00:00+05:30",
+    "milestones": [
+      {"event_id": "EV-SYN-01", "code": "DISPATCHED", "occurred_at": "2026-12-18T09:00:00+05:30", "source": "Synthetic supplier dispatch note"}
+    ],
+    "lines": [
+      {"po_line_id": "10", "sku": "SKU-SYN-A", "unit": "EA", "quantity": 10},
+      {"po_line_id": "20", "sku": "SKU-SYN-B", "unit": "BOX", "quantity": 5}
+    ],
+    "documents": [
+      {"type": "ASN", "status": "VERIFIED", "reference": "ASN-SYN-01"},
+      {"type": "PACKING_LIST", "status": "PRESENT", "reference": "PL-SYN-01"}
+    ]
+  }],
+  "receipts": []
+}

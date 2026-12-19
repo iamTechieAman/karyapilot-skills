@@ -1,36 +1,45 @@
-# KaryaPilot Foundry — Build & Verification Report
+# KaryaPilot Foundry — Build and Verification Report
 
 **Build date:** 19 December 2026  
-**Repository:** `iamTechieAman/karyapilot-skills`  
-**Integration branch:** `feat/karyapilot-foundry-expansion`  
-**Scope:** Three Agent Skills, 13 Antigravity agents, QA tooling, CI, market and release documentation.
+**Repository:** iamTechieAman/karyapilot-skills  
+**Review branch:** feat/karyapilot-foundry-expansion  
+**Scope:** Four new Agent Skills, 13 optional Antigravity agents, QA tooling, CI, CodeQL, and product/market/security documentation.
 
-## Implemented
+## Implemented in the review branch
 
-- ProofLoop (`proofloop-agent-auditor`) v0.1.0: evidence-led agent reliability, tool permission, prompt-injection, privacy and failure-mode audit workflow.
-- EvidenceBrief (`evidencebrief`) v0.1.0: claim ledger, source-quality, date verification, contradiction and citation audit workflow.
-- InvoiceBridge AP (`invoicebridge-ap`) v0.1.0: invoice/PO/accepted-receipt matching, duplicate checks, payment ledger cross-check and deterministic JSON helper. The helper never approves a payment, posts an ERP entry or performs a bank action.
-- 13 optional workspace agents with explicit least-privilege tool allowlists and links to relevant skills.
-- Repository-wide static validator, reproducible ZIP packager, SHA-256 outputs, 8 factory regression tests, 9 InvoiceBridge helper tests and GitHub Actions CI. CI uploads installable skill ZIPs and checksums as a workflow artifact.
-- Updated root README, changelog and roadmap; added dated market research, product opportunities, operating system, quality gates, growth plan, Antigravity compatibility, installation and integration-status documentation.
+- ProofLoop v0.1.0: evidence-led AI-agent reliability, permission, injection, privacy and failure-mode audit.
+- EvidenceBrief v0.1.0: claim ledger, source quality, date verification, contradiction and citation audit.
+- InvoiceBridge AP v0.1.1: three-way AP matching, supplier-bound payment reconciliation, line/header arithmetic and overpayment exception. Helper has no network, ERP or payment actions.
+- SupplyChain Signal v0.1.0: PO/ASN/shipment/receipt reconciliation, split shipment, timestamp freshness and due-order OTIF. Helper has no live tracking, carrier booking, ERP or email actions.
+- 13 optional Antigravity agent definitions with narrow per-role tool allowlists.
+- Repository-wide validator with skill/agent schema checks, internal links, repository secret patterns and sensitive file checks.
+- Reproducible ZIP packager with safe path checks and SHA-256 output.
+- GitHub Actions quality workflow, CodeQL v4, Dependabot, issue templates, PR template, CODEOWNERS and branch-protection runbook.
 
-## Local verification
+## Verification status
 
-| Check | Result | Scope |
-|---|---|---|
-| `python3 scripts/validate_repository.py` | PASS | 3 new skill packages + 13 agent definitions; 0 errors, 0 warnings |
-| `python3 scripts/test_quality_tools.py` | PASS | 8 validator, agent-schema and reproducible-packaging tests |
-| InvoiceBridge helper `unittest` suite | PASS | 9 deterministic tests with synthetic fixtures |
-| Python `compileall` | PASS | Factory tooling and InvoiceBridge helper/tests |
-| Skill ZIP integrity | PASS | 3 archives tested for integrity and unsafe paths |
+A prior CI run passed on the earlier three-skill integration commit. This expanded revision still needs its own GitHub Actions run before its new helper/validator results can be claimed.
 
-## Not run / not claimed
+| Check | Current status |
+|---|---|
+| Repository static validator on expanded revision | PENDING CI |
+| Factory QA utility tests on expanded revision | PENDING CI |
+| InvoiceBridge AP 18 helper tests | PENDING CI |
+| SupplyChain Signal 18 helper tests | PENDING CI |
+| ZIP package integrity and SHA-256 for four skills | PENDING CI |
+| CodeQL on expanded revision | PENDING CI |
+| ProofLoop behavioral tests | NOT RUN |
+| EvidenceBrief behavioral tests | NOT RUN |
+| InvoiceBridge agent-level behavior | NOT RUN |
+| SupplyChain agent-level behavior | NOT RUN |
+| Live Antigravity / Claude Code / Cursor / Codex / ChatGPT runtime tests | NOT RUN |
+| Customer interviews, observed pilots and professional sign-off | NOT RUN |
+| Marketplace submission / publication | NOT PERFORMED |
 
-- ProofLoop behavioural tests (21 scenarios): NOT RUN.
-- EvidenceBrief behavioural tests (18 scenarios): NOT RUN.
-- InvoiceBridge skill-level behavioural tests: NOT RUN; only its deterministic helper tests passed.
-- Live compatibility in Antigravity, Claude Code, Cursor, Codex or ChatGPT: NOT RUN.
-- Independent penetration test, legal/accounting professional sign-off, real customer interviews, paid pilots and production use: NOT RUN.
-- Marketplace submissions/publication: NOT performed.
+## Branch and protection status
 
-Static QA does not establish model behaviour, security certification, factual accuracy, customer demand or regulatory compliance. All three new products remain UNDER DEVELOPMENT.
+All changes are intended for a feature branch and pull request. Main is not force-updated. GitHub repository rulesets query returned an empty list. The classic branch-protection endpoint returned 403 because the current connected GitHub App does not expose the required Administration scope. Therefore, main-branch protection is NOT CONFIRMED. See docs/GITHUB_BRANCH_PROTECTION_AND_SECURITY.md.
+
+## Release status
+
+All four new products remain UNDER DEVELOPMENT. Static CI is a necessary gate, not proof of model behavior, security certification, regulatory compliance, customer demand or production readiness.

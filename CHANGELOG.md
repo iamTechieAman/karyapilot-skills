@@ -2,27 +2,29 @@
 
 All notable changes to KaryaPilot Labs skills and factory tooling will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on Keep a Changelog and this project adheres to Semantic Versioning.
 
 ## [Unreleased]
 
 ### Added
-- Added ProofLoop (`proofloop-agent-auditor`) v0.1.0 development package for evidence-led AI-agent reliability, security, permission, privacy, and failure-mode audits.
-- Added EvidenceBrief (`evidencebrief`) v0.1.0 development package for claim-ledger research, source-quality review, date verification, contradiction handling, and citation audits.
-- Added InvoiceBridge AP (`invoicebridge-ap`) v0.1.0 development package for three-way invoice/PO/accepted-receipt matching, duplicate detection, payment-ledger cross-checks, and exception reporting.
-- Added 13 Antigravity workspace specialist-agent definitions, repository-wide static validation, deterministic safe ZIP packaging, SHA-256 manifests, regression tests, and GitHub Actions quality workflow.
-- Added dated market research, problem-led portfolio roadmap, factory operating system, release quality gates, and growth/distribution documentation.
+- ProofLoop v0.1.0: evidence-led AI-agent reliability, prompt-injection, permissions, privacy and failure-mode audit.
+- EvidenceBrief v0.1.0: claim-ledger research, source quality, date verification, contradictions and citation audit.
+- InvoiceBridge AP v0.1.1: stricter supplier-bound payment matching, line/header arithmetic checks, overpayment exception and expanded deterministic tests.
+- SupplyChain Signal v0.1.0: file-based PO/ASN/shipment/receipt reconciliation, split-shipment quantities, milestone freshness and due-order OTIF.
+- 13 optional Antigravity workspace specialist agents with explicit tool allowlists and linked skill references.
+- Repository-wide static validator, reproducible ZIP packager, SHA-256 output, regression tests, GitHub Actions quality workflow and CodeQL analysis.
+- Security policy, pull-request template, issue forms, Dependabot configuration, branch-protection runbook and dated market research.
 
-### Verified
-- Repository static validation: 3 new skill packages and 13 agent definitions, 0 errors and 0 warnings.
-- Factory QA utility tests: 8 passed. InvoiceBridge deterministic helper tests: 9 passed.
-- ProofLoop and EvidenceBrief model-behavior tests remain NOT RUN; all three new products remain development-stage and are not marketplace-published by this change.
+### Verification status
+- Initial KaryaPilot Skill Quality CI run passed on the earlier three-skill integration commit.
+- The expanded InvoiceBridge AP and SupplyChain Signal deterministic suites are pending CI on this revision.
+- ProofLoop and EvidenceBrief model-behavior scenarios remain NOT RUN.
+- External agent-runtime tests and marketplace publication remain NOT RUN / NOT PERFORMED.
 
 ## [1.0.0] - 2026-12-02
 
 ### Added
-- Initialized KaryaPilot Labs Skill Product Factory repository structure, SOP playbook (`docs/product-factory-playbook.md`), portfolio roadmap (`docs/portfolio-roadmap.md`), and automated validator (`scripts/validate_skill.py`).
-- Added **TenderLens India (`tenderlens-india` v1.0.0)** — Government Tender Bid-Readiness Copilot for Indian MSMEs, GeM sellers, manufacturers, service providers, and tender consultants.
-- Added reference specifications, CSV templates (`compliance-matrix-template.csv`, `document-checklist.csv`), sample report (`sample-report.md`), 14 synthetic QA test cases, market research report, marketplace listing package, pre-publication audit report, and release ZIP (`releases/tenderlens-india/tenderlens-india-v1.0.0.zip`).
-- Recorded owner approval (2026-12-02): $19 USD introductory / $29 USD standard price and listing copy approved; status set to `READY TO PUBLISH` (awaiting separate publication authorization).
+- Initialized KaryaPilot Labs Skill Product Factory repository structure, product playbook, portfolio roadmap and automated validator.
+- Added TenderLens India v1.0.0 for source-linked Indian government tender bid-readiness workflows.
+- Added tender reference specifications, CSV templates, sample report, synthetic QA test cases, market research, listing package, audit reports and release ZIP.
+- Recorded owner approval of introductory and standard pricing and listing copy; marketplace listing remains subject to separate publication confirmation.

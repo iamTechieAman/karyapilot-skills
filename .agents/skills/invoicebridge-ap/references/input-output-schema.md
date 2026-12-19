@@ -1,46 +1,27 @@
 # InvoiceBridge AP JSON Input/Output Contract
 
-## Input bundle
+The sample identifiers below are synthetic. Tolerances are explicit organization policy inputs; defaults are exact equality, not industry advice.
 
-```json
-{
-  "policy": {
-    "quantity_tolerance": 0,
-    "unit_price_tolerance": 0,
-    "amount_tolerance": 0,
-    "currency_minor_units": 2
-  },
-  "invoice": {
-    "supplier_id": "SUP-001",
-    "invoice_number": "INV-1001",
-    "invoice_date": "2026-12-01",
-    "currency": "USD",
-    "subtotal": 200.00,
-    "tax": 20.00,
-    "freight": 0,
-    "discount": 0,
-    "total": 220.00,
-    "lines": [{"po_line_id":"10","sku":"SKU-A","unit":"EA","quantity":2,"unit_price":100.00,"tax_rate":10,"line_total":220.00}]
-  },
-  "purchase_order": {
-    "po_number":"PO-9001",
-    "supplier_id":"SUP-001",
-    "currency":"USD",
-    "lines":[{"po_line_id":"10","sku":"SKU-A","unit":"EA","ordered_quantity":2,"unit_price":100.00,"tax_rate":10}]
-  },
-  "receipts": [{"po_line_id":"10","accepted_quantity":2,"receipt_id":"GRN-88"}],
-  "payments": [{"invoice_number":"INV-1001","currency":"USD","amount":220.00,"status":"SETTLED","reference":"PAY-77"}],
-  "prior_invoices": []
-}
-```
+## Input fields
 
-The above is a schema example with synthetic identifiers. `policy` values are organization-approved inputs; do not silently assume they apply globally.
+- policy: quantity_tolerance, unit_price_tolerance, amount_tolerance, currency_minor_units.
+- invoice: supplier_id, invoice_number, currency, header totals and lines.
+- purchase_order: po_number, supplier_id, currency and PO lines.
+- receipts: PO line ID, accepted quantity and receipt ID.
+- payments: supplier_id, invoice_number, currency, amount and settlement status.
+- prior_invoices: supplier ID and invoice number.
+
+Invoice line arithmetic may include line_net_amount, line_tax_amount and line_gross_amount. These are checked only when supplied.
 
 ## Output contract
 
-- `overall_status`: `MATCHED` | `EXCEPTIONS FOUND` | `INSUFFICIENT EVIDENCE`.
-- `header_checks`: checks with field, invoice value, comparison value, status and evidence refs.
-- `line_checks`: invoice line, PO line, ordered and accepted quantity, unit price, unit, tax and status.
-- `payment_summary`: settled total, due/overpaid amount and currency, or missing evidence.
-- `exceptions`: ID, category, severity, source IDs, observed variance, required action and owner.
-- `limitations`: unverified authenticity, tax/legal interpretations, missing system integrations and human approval needs.
+- overall_status: MATCHED | EXCEPTIONS FOUND | INSUFFICIENT EVIDENCE.
+- header_checks: supplier and currency status.
+- line_checks: PO line mapping, ordered/accepted quantities, unit price and arithmetic.
+- payment_summary: settled, outstanding and overpaid amounts; currency; excluded-record counts.
+- exceptions: stable ID, category, severity, source references, observed and expected values.
+- limitations: authenticity, tax/professional review, missing source records and required human approvals.
+
+## Payment identity rule
+
+A payment row counts only when supplier ID, normalized invoice number and currency all match. Rows with missing or mismatched supplier identifiers are excluded and reported. Only SETTLED and CLEARED statuses count as paid.

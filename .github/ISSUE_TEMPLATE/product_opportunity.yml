@@ -1,0 +1,32 @@
+name: Product opportunity
+description: Propose a real workflow problem or improvement with evidence.
+title: "[Opportunity]: "
+labels: ["enhancement", "discovery"]
+body:
+  - type: textarea
+    id: user
+    attributes:
+      label: User and buyer
+      description: Who experiences the problem and who owns the budget?
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Current workflow and failure
+      description: Include frequency, current workaround and cost of failure where known.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and sources
+      description: Include dated source links or anonymized workflow observations. Separate facts from assumptions.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Data, safety and human approval boundaries
+    validations:
+      required: true

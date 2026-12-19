@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   static-quality:
+    name: static-quality
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -18,21 +19,23 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Install validator dependency
         run: python -m pip install -r requirements-dev.txt
-      - name: Validate all skill packages
+      - name: Validate all skill packages, agent configs and repository secrets
         run: python3 scripts/validate_repository.py
       - name: Run factory validator and packaging regression tests
         run: python3 scripts/test_quality_tools.py
-      - name: Verify ProofLoop ZIP packaging
-        run: python3 scripts/package_skill.py .agents/skills/proofloop-agent-auditor --out dist
-      - name: Verify EvidenceBrief ZIP packaging
-        run: python3 scripts/package_skill.py .agents/skills/evidencebrief --out dist
-      - name: Test InvoiceBridge deterministic helper
+      - name: Test InvoiceBridge AP deterministic helper
         run: python3 -m unittest discover -s .agents/skills/invoicebridge-ap/tests -p "test_*.py"
-      - name: Verify InvoiceBridge ZIP packaging
-        run: python3 scripts/package_skill.py .agents/skills/invoicebridge-ap --out dist
+      - name: Test SupplyChain Signal deterministic helper
+        run: python3 -m unittest discover -s .agents/skills/supplychain-signal/tests -p "test_*.py"
+      - name: Package and verify all non-legacy skills
+        run: |
+          python3 scripts/package_skill.py .agents/skills/proofloop-agent-auditor --out dist
+          python3 scripts/package_skill.py .agents/skills/evidencebrief --out dist
+          python3 scripts/package_skill.py .agents/skills/invoicebridge-ap --out dist
+          python3 scripts/package_skill.py .agents/skills/supplychain-signal --out dist
       - name: Upload installable skill packages
         uses: actions/upload-artifact@v4
         with:

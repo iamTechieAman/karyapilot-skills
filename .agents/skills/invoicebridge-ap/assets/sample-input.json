@@ -2,14 +2,14 @@
   "policy": {"quantity_tolerance": 0, "unit_price_tolerance": 0, "amount_tolerance": 0, "currency_minor_units": 2},
   "invoice": {
     "supplier_id": "SUP-SYN-001", "invoice_number": "INV-SYN-1001", "invoice_date": "2026-12-01", "currency": "USD",
-    "subtotal": 200.0, "tax": 20.0, "freight": 0.0, "discount": 0.0, "total": 220.0,
-    "lines": [{"po_line_id": "10", "sku": "SKU-SYN-A", "unit": "EA", "quantity": 2, "unit_price": 100.0, "tax_rate": 10, "line_total": 220.0}]
+    "subtotal": 200.00, "tax": 20.00, "freight": 0.00, "discount": 0.00, "total": 220.00,
+    "lines": [{"po_line_id":"10","sku":"SKU-SYN-A","unit":"EA","quantity":2,"unit_price":100.00,"line_net_amount":200.00,"line_tax_amount":20.00,"line_gross_amount":220.00,"tax_rate":10}]
   },
   "purchase_order": {
-    "po_number": "PO-SYN-9001", "supplier_id": "SUP-SYN-001", "currency": "USD",
-    "lines": [{"po_line_id": "10", "sku": "SKU-SYN-A", "unit": "EA", "ordered_quantity": 2, "unit_price": 100.0, "tax_rate": 10}]
+    "po_number":"PO-SYN-9001", "supplier_id":"SUP-SYN-001", "currency":"USD",
+    "lines":[{"po_line_id":"10","sku":"SKU-SYN-A","unit":"EA","ordered_quantity":2,"unit_price":100.00,"tax_rate":10}]
   },
-  "receipts": [{"po_line_id": "10", "accepted_quantity": 2, "receipt_id": "GRN-SYN-88"}],
-  "payments": [{"invoice_number": "INV-SYN-1001", "currency": "USD", "amount": 100.0, "status": "SETTLED", "reference": "PAY-SYN-77"}],
-  "prior_invoices": []
+  "receipts":[{"po_line_id":"10","accepted_quantity":2,"unit":"EA","receipt_id":"GRN-SYN-88"}],
+  "payments":[{"supplier_id":"SUP-SYN-001","invoice_number":"INV-SYN-1001","currency":"USD","amount":100.00,"status":"SETTLED","reference":"PAY-SYN-77"}],
+  "prior_invoices":[]
 }

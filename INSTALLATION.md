@@ -1,25 +1,35 @@
-# KaryaPilot Foundry — branch integration notes
+# KaryaPilot Foundry — Installation and verification
 
-The implementation is being staged directly on `feat/karyapilot-foundry-expansion` in the public `iamTechieAman/karyapilot-skills` repository. Review the pull request diff rather than copying an overlay over an existing workspace.
+The current implementation is proposed on the review branch feat/karyapilot-foundry-expansion. Review the GitHub pull request diff before merge. The existing proprietary LICENSE and TenderLens package remain unchanged.
 
-## Local verification
+## Local setup
 
-```bash
-python3 -m pip install -r requirements-dev.txt
-python3 scripts/validate_repository.py
-python3 scripts/test_quality_tools.py
-python3 -m unittest discover -s .agents/skills/invoicebridge-ap/tests -p 'test_*.py'
-```
+    python3 -m pip install -r requirements-dev.txt
+    python3 scripts/validate_repository.py
+    python3 scripts/test_quality_tools.py
+    python3 -m unittest discover -s .agents/skills/invoicebridge-ap/tests -p "test_*.py"
+    python3 -m unittest discover -s .agents/skills/supplychain-signal/tests -p "test_*.py"
 
-## What is included
+## New skill packages
 
-- Three development-stage portable Agent Skills: ProofLoop, EvidenceBrief, and InvoiceBridge AP.
-- Thirteen optional Antigravity custom agents in `.agents/agents/`; their documented tool allowlists are intentionally narrow.
-- Repository-wide validation, safe reproducible ZIP packaging, eight factory tests, nine InvoiceBridge helper tests, and GitHub Actions CI.
-- Market research, problem-led roadmap, factory operating system, quality gates, installation, and ethical growth documentation.
+- ProofLoop — AI-agent reliability and risk audit.
+- EvidenceBrief — claim and source verification.
+- InvoiceBridge AP — AP reconciliation helper and workflow.
+- SupplyChain Signal — file-based supplier/shipment/receipt exception workflow.
+
+## Packaging
+
+    python3 scripts/package_skill.py .agents/skills/proofloop-agent-auditor --out dist
+    python3 scripts/package_skill.py .agents/skills/evidencebrief --out dist
+    python3 scripts/package_skill.py .agents/skills/invoicebridge-ap --out dist
+    python3 scripts/package_skill.py .agents/skills/supplychain-signal --out dist
+
+Each package includes a SHA-256 file. GitHub Actions also uploads the skill ZIPs as a workflow artifact.
+
+## Runtime claims
+
+Static/spec checks do not equal live runtime compatibility. ProofLoop and EvidenceBrief behavioral tests are not run. InvoiceBridge AP and SupplyChain Signal helper tests will be reported only after CI executes on the latest revision. No marketplace listing is published by this change.
 
 ## Release safety
 
-ProofLoop and EvidenceBrief behavior tests remain `NOT RUN`; InvoiceBridge skill behavior tests are also `NOT RUN`. Only its deterministic Python helper unit tests have passed. No marketplace listing is published by this branch. Keep the existing proprietary `LICENSE` unchanged unless the owner separately decides otherwise.
-
-Merge the pull request only after reviewing its changes and CI results. Marketplace publication remains a separate action requiring explicit owner approval.
+Do not merge or publish while critical/high issues remain or behavioral evidence is missing. Keep LICENSE unchanged unless the owner separately decides otherwise.

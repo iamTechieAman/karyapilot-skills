@@ -1,0 +1,1 @@
+exception_id,as_of,po_number,supplier_id,shipment_id,po_line_id,category,severity,source_refs,observed,expected,recommended_action,owner,status
