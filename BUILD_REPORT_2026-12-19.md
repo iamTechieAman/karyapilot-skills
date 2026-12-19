@@ -9,14 +9,14 @@
 
 ## Scope of this revision
 
-- Replace the proprietary commercial license with MIT across the root repository and all six independently distributed skill packages.
+- Replace the proprietary commercial license with MIT across the root repository and all initially delivered skill packages.
 - Make every skill free to use, fork, modify, redistribute and contribute to; no paid tier, per-install fee or sponsor gate.
 - Configure optional GitHub Sponsors support. Account-level approval and default-branch settings remain separate.
 - Expand KaryaPilot's scope globally across industries, professions, programming languages, technology stacks, AI runtimes and model providers.
 - Keep TenderLens India as a dated India-specific regional pack, not as the global product scope.
 - Add Agent Interop for runtime capability and portability evidence.
 - Harden InvoiceBridge and SupplyChain identity reconciliation.
-- Update package validator, safe packager, six-skill CI workflow and free community release documents.
+- Update package validator, safe packager, skill CI workflow and free community release documents.
 
 ## Latest completed CI verification — tested snapshot
 
@@ -37,8 +37,8 @@ Follow-up documentation/governance commits were pushed after this tested snapsho
 | Factory regression tests | PASS — 16 tests | Quality CI run #11 |
 | InvoiceBridge AP helper | PASS — 26 tests | Quality CI run #11 |
 | SupplyChain Signal helper | PASS — 27 tests | Quality CI run #11 |
-| Package creation | PASS — 6 standalone ZIPs | Quality CI run #11 |
-| Standalone license inclusion | PASS — 6/6 ZIPs include MIT LICENSE | Artifact inspected |
+| Package creation | PASS — 6 initial standalone ZIPs | Quality CI run #11 |
+| Standalone license inclusion | PASS — 6/6 initial ZIPs include MIT LICENSE | Artifact inspected |
 | ZIP checksum creation | PASS — SHA-256 sidecars generated | Quality CI run #11 |
 | CodeQL Security Analysis workflow | SUCCESS | CodeQL run #9 |
 
@@ -47,6 +47,13 @@ CodeQL run: https://github.com/iamTechieAman/karyapilot-skills/actions/runs/5048
 Combined artifact ID: 17308055033, `karyapilot-free-open-skill-packages`, expires 18 January 2027.
 
 A successful CodeQL workflow is not a security certification or a proof that all possible findings are absent.
+
+## Follow-up additions — PromptFoundry and Claude Code export
+
+- PromptFoundry is a seventh skill package in the follow-up branch; its behavior scenarios are documented but NOT RUN.
+- Claude Code exporter creates local `.claude/skills/` and `.claude/agents/` from canonical source files; export/static checks do not launch Claude Code.
+- Follow-up CI now includes the workspace agent configuration suite, prompt/blueprint catalogue integrity and near-duplicate hygiene tests, Claude exporter tests and PromptFoundry ZIP packaging.
+- Follow-up validation must be judged from the current follow-up PR head, not from the earlier six-package artifact.
 
 ## Outstanding evidence
 
