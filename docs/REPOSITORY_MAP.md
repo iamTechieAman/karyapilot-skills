@@ -18,6 +18,8 @@ This document is the maintainer and contributor index for the repository. It exp
 | `.github/FUNDING.yml` | Optional GitHub Sponsors destination | Sponsor button also requires default-branch presence and account/repository setup |
 | `scripts/` | Repository validation, safe packaging and regression tests | Add tests for every validator/packager security rule |
 | `docs/` | Product system, governance, domain taxonomy, runtime evidence and roadmaps | Date external facts and distinguish plans from verified behavior |
+| `catalog/` | Global skill blueprint registry | Blueprints are not shipped skills; implement and test before release |
+| `prompt-library/` | Original fieldwise prompt templates | Review, adapt, cite facts and test outputs before high-impact use |
 | `releases/` | Versioned release notes and publication material | Do not label a package published without destination evidence |
 | `requirements-dev.txt` | Development-only Python dependencies | Update through reviewed Dependabot PRs |
 | `README.md` | Public project landing page | Keep the entry point concise and link to authoritative details |
@@ -112,7 +114,7 @@ KaryaPilot accepts opportunities across countries, sectors, languages and techno
 
 Compatibility claims must name the actual AI host, model/provider, version, tools and execution evidence. Claude Code, Cursor, Codex, ChatGPT, Antigravity and MCP hosts are not interchangeable merely because a skill uses a common file format.
 
-See [Global Domain Taxonomy](GLOBAL_DOMAIN_TAXONOMY.md) and [AI Runtime Compatibility](AI_RUNTIME_COMPATIBILITY.md).
+See [Global Domain Taxonomy](GLOBAL_DOMAIN_TAXONOMY.md), [AI Runtime Compatibility](AI_RUNTIME_COMPATIBILITY.md), [Claude Skills Guide](CLAUDE_SKILLS_GUIDE.md), and [AI Intelligence Playbook](AI_INTELLIGENCE_PLAYBOOK.md).
 
 ## 8. Branch and merge governance
 
