@@ -10,8 +10,8 @@
 
 ## CI evidence
 
-- KaryaPilot Skill Quality: [PASS](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738864)
-- CodeQL analysis workflow: [PASS](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738816)
+- KaryaPilot Skill Quality: [PASS](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060335)
+- CodeQL analysis workflow: [PASS](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060330)
 - Quality run includes 5 skill packages, 13 workspace agents, 12 factory tests, 19 InvoiceBridge helper tests, 20 SupplyChain helper tests, and four installable skill ZIPs with checksums.
 
 ## Before publication

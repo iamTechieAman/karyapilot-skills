@@ -16,7 +16,7 @@ The format is based on Keep a Changelog and this project adheres to Semantic Ver
 - GitHub Actions upgraded to Node 24-compatible checkout v7, setup-python v7 and upload-artifact v7.
 
 ### Verified on 2026-12-19
-- KaryaPilot Skill Quality workflow: SUCCESS on implementation commit `7ffa0fe7ff55e13059757c1ae05b83cdf8a67dcb`. Repository validator checked 5 skill packages and 13 agents with 0 errors and 0 warnings.
+- KaryaPilot Skill Quality workflow: SUCCESS on implementation commit `f7a3d5af365e1f85042c93bbb4107652277629d0`. Repository validator checked 5 skill packages and 13 agents with 0 errors and 0 warnings.
 - Factory QA: 12 tests PASS. InvoiceBridge AP helper: 19 tests PASS. SupplyChain Signal helper: 20 tests PASS.
 - Four new skill ZIPs and SHA-256 manifests passed package checks and were uploaded as `karyapilot-skill-packages` artifact.
 - CodeQL workflow: SUCCESS on the same implementation commit. This states the analysis workflow completed successfully; it is not a blanket security certification or a claim that all possible findings are absent.

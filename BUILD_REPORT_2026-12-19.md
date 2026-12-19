@@ -3,8 +3,8 @@
 **Report date:** 19 December 2026  
 **Repository:** iamTechieAman/karyapilot-skills  
 **Review branch:** feat/karyapilot-foundry-expansion  
-**Verified implementation commit:** `7ffa0fe7ff55e13059757c1ae05b83cdf8a67dcb`  
-**Documentation sync:** subsequent commit changes documentation/test-results only; no tested helper or workflow code changed.
+**Verified implementation commit:** `f7a3d5af365e1f85042c93bbb4107652277629d0`  
+**Documentation sync:** subsequent documentation-only commit changes test-result/build records only; the tested helpers and CI workflows are unchanged.
 
 ## Implemented in the review branch
 
@@ -28,8 +28,8 @@
 | SupplyChain Signal deterministic helper tests | PASS | 20 tests |
 | Four skill ZIP packages | PASS | ZIP integrity/path-safety checks and SHA-256 manifests |
 | Workflow artifact upload | PASS | `karyapilot-skill-packages`, artifact ID `17306351066` |
-| KaryaPilot Skill Quality | PASS | [Workflow run #10](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738864) |
-| CodeQL analysis workflow | PASS | [Workflow run #10](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738816) |
+| KaryaPilot Skill Quality | PASS | [Workflow run #10](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060335) |
+| CodeQL analysis workflow | PASS | [Workflow run #10](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060330) |
 
 ### Package checksums
 
@@ -39,7 +39,7 @@
 - SupplyChain Signal: `8c88545706de527633e92ee48fb6bfd346fd143c27dacde6ca2458a15e40b13d`
 - Combined uploaded artifact SHA-256: `342f501ea2b6a144ac2c9788379c01db723892e4d3ca532319d99f74fd914c40`
 
-The artifact is available from the [successful workflow run](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738864) until its recorded expiry (18 January 2027).
+The artifact is available from the [successful workflow run](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060335) until its recorded expiry (18 January 2027).
 
 ## Not run / not claimed
 

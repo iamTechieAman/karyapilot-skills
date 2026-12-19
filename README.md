@@ -30,21 +30,21 @@ KaryaPilot Labs builds portable Agent Skills for repeatable real-world work acro
 
 ## Verified CI snapshot
 
-On 19 December 2026, the KaryaPilot Skill Quality workflow passed for implementation commit `7ffa0fe7ff55e13059757c1ae05b83cdf8a67dcb`:
+On 19 December 2026, the KaryaPilot Skill Quality workflow passed for implementation commit `f7a3d5af365e1f85042c93bbb4107652277629d0`:
 - 5 skill packages and 13 workspace agents: 0 errors, 0 warnings.
 - Factory QA: 12 tests passed.
 - InvoiceBridge AP helper: 19 tests passed.
 - SupplyChain Signal helper: 20 tests passed.
 - Four new skill ZIPs passed package integrity checks; SHA-256 manifests were uploaded.
 
-[View successful quality workflow](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738864) · [View successful CodeQL workflow](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738816)
+[View successful quality workflow](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060335) · [View successful CodeQL workflow](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060330)
 
 These checks do not prove model behavior, customer demand, formal security certification or live runtime compatibility.
 
 ## Downloadable skill packages
 
 The four new ZIP packages and their SHA-256 files are available in the `karyapilot-skill-packages` workflow artifact for 30 days from the run:
-[Download from GitHub Actions](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50478738864)
+[Download from GitHub Actions](https://github.com/iamTechieAman/karyapilot-skills/actions/runs/50479060335)
 
 Package an individual skill locally:
 
