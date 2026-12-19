@@ -1,6 +1,9 @@
 ---
 name: skill-architect
 description: Designs and builds portable Agent Skills with clear triggers, deterministic workflows, references, templates, synthetic fixtures, output schemas, and versioned release materials.
+skills:
+  - ../skills/agent-interop
+  - ../skills/proofloop-agent-auditor
 model: inherit
 mainAgent: false
 subagent: true
